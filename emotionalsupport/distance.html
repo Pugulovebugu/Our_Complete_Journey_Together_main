@@ -4,288 +4,282 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Pugu ❤️ Bugu — Distance Between Us</title>
-
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#3a3038;--muted:#927d89;--pink:#c85a91}
+*{box-sizing:border-box}
+a,a:visited,a:hover,a:active{color:inherit;text-decoration:none}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;font-family:'DM Sans',sans-serif;color:var(--ink);
+  background:#f7f2f6;text-align:center
+}
+body:before{
+  content:"";position:fixed;inset:-25%;z-index:-10;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 16%,rgba(255,132,190,.30),transparent 24%),
+    radial-gradient(circle at 86% 12%,rgba(146,129,229,.27),transparent 25%),
+    radial-gradient(circle at 88% 82%,rgba(110,178,228,.25),transparent 24%),
+    radial-gradient(circle at 18% 88%,rgba(255,186,126,.22),transparent 22%),
+    radial-gradient(circle at 50% 48%,rgba(255,255,255,.78),transparent 40%);
+  animation:aurora 20s ease-in-out infinite alternate
+}
+body:after{content:"";position:fixed;inset:0;z-index:-9;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.46),transparent 45%,rgba(255,255,255,.25))}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-3;filter:blur(4px)}
+.orb-one{width:240px;height:240px;left:-140px;top:16%;background:rgba(241,113,176,.15);animation:orb1 12s ease-in-out infinite}
+.orb-two{width:300px;height:300px;right:-170px;bottom:6%;background:rgba(111,143,222,.14);animation:orb2 15s ease-in-out infinite}
+.orb-three{width:150px;height:150px;right:14%;top:28%;background:rgba(232,160,120,.10);animation:orb3 11s ease-in-out infinite}
 
-/* Soft romantic background */
-body {
-    margin: 0;
-    padding: 20px;
-    background: linear-gradient(135deg, #ffe6f2, #fff0fa, #ffe9f8);
-    background-size: 300% 300%;
-    animation: bgFlow 14s ease-in-out infinite;
-    font-family: "Poppins", sans-serif;
-    text-align: center;
-    overflow-x: hidden;
+.page{width:min(100%,820px);margin:auto;padding:20px 24px 60px;position:relative;z-index:1}
+.top{animation:fadeDown 1s cubic-bezier(.2,.8,.2,1) both}
+.signature{
+  width:max-content;margin:4px auto 26px;padding:8px 18px 8px;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid rgba(255,255,255,.62);border-radius:30px;background:rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white;
+  transition:transform .35s ease
+}
+.signature:hover{transform:translateY(-2px)}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.15rem;line-height:1;color:#b64f83;letter-spacing:.5px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
+.signature-heart{font-family:serif;color:#d56b9d;font-size:1rem;margin:0 3px;vertical-align:middle}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
+
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.61rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
+.eyebrow span{width:28px;height:1px;background:linear-gradient(90deg,transparent,#c886a5)}
+.eyebrow span:last-child{background:linear-gradient(90deg,#c886a5,transparent)}
+h1{
+  margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(3.1rem,7.6vw,5.1rem);
+  line-height:.9;font-weight:600;color:#352b32;letter-spacing:-1.5px
+}
+h1 em{
+  font-style:italic;font-weight:500;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;
+  animation:gradientShift 7s ease-in-out infinite alternate
+}
+.subtitle{max-width:540px;margin:14px auto 0;color:#8d7984;font-size:.9rem;line-height:1.8}
+
+.map-shell{
+  position:relative;margin:30px auto 0;width:min(100%,480px);padding:14px;
+  border:1px solid rgba(255,255,255,.85);border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,255,255,.64),rgba(255,255,255,.28));
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 22px 54px rgba(72,49,65,.10),inset 0 1px 0 white;
+  animation:cardIn .85s cubic-bezier(.2,.8,.2,1) both
+}
+#mapSmall{width:100%;height:clamp(260px,52vw,330px);border-radius:20px;overflow:hidden;z-index:1}
+
+.pinkMarker{
+  background:#c64f8b;width:14px;height:14px;border-radius:50%;border:2px solid white;
+  box-shadow:0 0 12px rgba(198,79,139,.6);position:absolute;transform:translate(-50%,-50%)
+}
+.markerLabel{
+  background:rgba(255,255,255,.92);padding:3px 9px;border-radius:999px;font-size:.7rem;
+  color:#b64f83;font-weight:600;white-space:nowrap;border:1px solid rgba(200,90,145,.25);
+  box-shadow:0 6px 16px rgba(72,49,65,.12);transform:translate(8px,-22px)
 }
 
-@keyframes bgFlow {
-    0% { background-position: left; }
-    100% { background-position: right; }
+.stats-grid{
+  margin:20px auto 0;max-width:480px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
 }
-
-/* Hearts floating */
-.heart {
-    position: fixed;
-    font-size: 1.4rem;
-    animation: floatUp 6s infinite ease-in-out;
-    opacity: 0.55;
+.stat-card{
+  padding:18px 16px;border:1px solid rgba(255,255,255,.8);border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(255,255,255,.24));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 16px 40px rgba(72,49,65,.07),inset 0 1px 0 white;
+  animation:cardIn .9s .12s cubic-bezier(.2,.8,.2,1) both
 }
-@keyframes floatUp {
-    0% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-20px) scale(1.15); }
-    100% { transform: translateY(0) scale(1); }
+.stat-label{font-size:.55rem;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#a0788d}
+.stat-val{margin-top:6px;font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:600;color:#b64f83;line-height:1.1}
+.stat-sub{margin-top:5px;font-size:.74rem;color:#8d7984}
+
+.quote-card{
+  margin:14px auto 0;max-width:480px;padding:18px 22px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.8);border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.56),rgba(255,255,255,.22));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 16px 40px rgba(72,49,65,.07),inset 0 1px 0 white;
+  animation:cardIn .95s .2s cubic-bezier(.2,.8,.2,1) both;transition:transform .3s ease
 }
-.heart:nth-child(1) { top: 10%; left: 8%; }
-.heart:nth-child(2) { top: 20%; left: 85%; animation-delay: .5s; }
-.heart:nth-child(3) { top: 70%; left: 12%; animation-delay: 1s; }
-.heart:nth-child(4) { top: 65%; left: 80%; animation-delay: .8s; }
+.quote-card:hover{transform:translateY(-2px)}
+#randomQuote{margin:0;color:#5a4652;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.22rem;line-height:1.5}
+.quote-hint{margin-top:6px;font-size:.6rem;letter-spacing:1.8px;text-transform:uppercase;color:#a98193;font-weight:700}
 
-h1 {
-    font-family: "Dancing Script", cursive;
-    font-size: 3rem;
-    margin-top: 15px;
-    color: #ff4f9a;
+.bottom-navigation{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:30px}
+.nav-side{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border:1px solid rgba(255,255,255,.78);
+  border-radius:999px;background:rgba(255,255,255,.34);color:#9a7085;font-size:.72rem;font-weight:700;letter-spacing:.35px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(72,49,65,.06),inset 0 1px 0 white;transition:.35s ease
 }
-p.subtitle {
-    font-size: 1.1rem;
-    color: #b45f89;
+.nav-back{
+  width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.78);border-radius:50%;background:rgba(255,255,255,.38);color:#8e6680;font-size:.85rem;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(72,49,65,.06),inset 0 1px 0 white;transition:.35s ease
 }
+.nav-side:hover,.nav-back:hover{transform:translateY(-3px);color:#b64f83;box-shadow:0 16px 36px rgba(72,49,65,.11)}
+.footer{margin-top:18px;font-family:'Parisienne',cursive;font-size:1.35rem;color:#a98193}
 
-/* Map Container + Gradient Border */
-#mapContainerSmall {
-    position: relative;
-    margin: 30px auto;
-    width: 300px;
-    height: 300px;
-    padding: 12px;
+.floating-symbol{position:fixed;bottom:-25px;z-index:0;color:#cf709d;opacity:0;pointer-events:none;animation:floatUp linear forwards}
 
-    background: rgba(255,255,255,0.6);
-    border-radius: 25px;
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.09)}}
+@keyframes orb1{50%{transform:translate(42px,-22px) scale(1.08)}}
+@keyframes orb2{50%{transform:translate(-38px,18px) scale(.94)}}
+@keyframes orb3{50%{transform:translate(-24px,30px) scale(1.1)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes gradientShift{from{background-position:0% center}to{background-position:100% center}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}12%{opacity:.20}100%{transform:translateY(-110vh) rotate(18deg) scale(1.25);opacity:0}}
 
-    border: 4px solid transparent;
-    background-image:
-        linear-gradient(white, white),
-        linear-gradient(to bottom right, #ffb3d9, #ffc7ea, #ffd5f7, #ffc0d8);
-    background-clip: padding-box, border-box;
-
-    box-shadow: 0 0 28px rgba(255,140,170,0.35);
+@media(max-width:600px){
+  .page{padding:15px 14px 48px}
+  .signature{margin:3px auto 22px;padding:7px 15px 7px}.signature-name{font-size:1.85rem}
+  h1{font-size:clamp(2.8rem,13vw,4.2rem)}
+  .map-shell{padding:10px;border-radius:24px}
+  .stats-grid{grid-template-columns:1fr;gap:12px}
 }
-
-/* Cute corner stickers */
-.corner {
-    position: absolute;
-    font-size: 1.5rem;
-    opacity: 0.75;
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .map-shell,.stat-card,.quote-card{opacity:1!important;transform:none!important}
 }
-.corner.top-left { top: -8px; left: -8px; }
-.corner.top-right { top: -8px; right: -8px; }
-.corner.bottom-left { bottom: -8px; left: -8px; }
-.corner.bottom-right { bottom: -8px; right: -8px; }
-
-#mapSmall {
-    width: 100%;
-    height: 100%;
-    border-radius: 20px;
-}
-
-/* Dot markers (clean) */
-.pinkMarker {
-    background: #ff4f9a;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    position: absolute;
-    transform: translate(-50%, -50%);
-}
-
-/* Labels – upper-right & thin */
-.markerLabel {
-    background: #ffe1f0;
-    padding: 2px 8px;
-    border-radius: 10px;
-    font-size: 0.70rem;
-    color: #ff4f9a;
-    font-weight: 500;
-    white-space: nowrap;
-    box-shadow: 0 0 6px rgba(255,130,170,0.25);
-    transform: translate(6px, -20px);
-}
-
-/* Distance box */
-.distanceBox {
-    margin-top: 20px;
-    padding: 12px 25px;
-    background: #ffe1f0;
-    border-radius: 20px;
-    font-size: 1.1rem;
-    color: #ff4f9a;
-    font-weight: 600;
-}
-
-#animatedDistance {
-    font-size: 1.4rem;
-    color: #ff2f88;
-    font-weight: 700;
-}
-
-#randomQuote {
-    margin-top: 14px;
-    color: #b45f89;
-    font-style: italic;
-}
-
-.back {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 30px;
-    background: #ff4f9a;
-    color: white;
-    text-decoration: none;
-    border-radius: 25px;
-    font-weight: 600;
-}
-
-.footer {
-    margin-top: 25px;
-    font-size: .8rem;
-    color: #b45f89;
-}
-
 </style>
 </head>
-
 <body>
+<div class="ambient-orb orb-one"></div>
+<div class="ambient-orb orb-two"></div>
+<div class="ambient-orb orb-three"></div>
 
-<!-- Floating hearts -->
-<div class="heart">💖</div>
-<div class="heart">💞</div>
-<div class="heart">💗</div>
-<div class="heart">💝</div>
+<main class="page">
+  <header class="top">
+    <a href="../index.html" class="signature" aria-label="Back to home">
+      <span class="signature-name">Bugu</span><span class="signature-heart">♥</span><span class="signature-name">Pugu</span>
+      <span class="signature-line"></span>
+    </a>
+    <div class="eyebrow"><span></span> Even apart <span></span></div>
+    <h1>Pugu <em>&amp;</em> Bugu 🌍</h1>
+    <p class="subtitle">No matter the distance… you're always close to me.</p>
+  </header>
 
-<h1>Pugu ❤️ Bugu</h1>
-<p class="subtitle">No matter the distance… you're always close to me.</p>
-
-<div id="mapContainerSmall">
-
-    <!-- Decorative cute stickers -->
-    <div class="corner top-left">🌸</div>
-    <div class="corner top-right">💖</div>
-    <div class="corner bottom-left">✨</div>
-    <div class="corner bottom-right">🎀</div>
-
+  <section class="map-shell" aria-label="Distance map">
     <div id="mapSmall"></div>
-</div>
+  </section>
 
-<div class="distanceBox">
-    Distance:<br>
-    <span id="animatedDistance">0</span> km<br>
-    Flight: ~3.5 hrs • Road: ~33 hrs
-</div>
+  <section class="stats-grid" aria-label="Distance statistics">
+    <div class="stat-card">
+      <div class="stat-label">Distance Between Us</div>
+      <div class="stat-val"><span id="animatedDistance">0</span> km</div>
+      <div class="stat-sub">Flight: ~3.5 hrs • Road: ~33 hrs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Days Together</div>
+      <div class="stat-val" id="daysCounter">—</div>
+      <div class="stat-sub">Every day brings us closer ❤️</div>
+    </div>
+  </section>
 
-<p id="daysCounter"></p>
-<p id="randomQuote"></p>
+  <section class="quote-card" onclick="nextQuote()" aria-label="Love quote">
+    <p id="randomQuote"></p>
+    <div class="quote-hint">Tap for another note</div>
+  </section>
 
-<a href="../emotional_support.html" class="back">← Back </a>
-<p class="footer">Made with love by Pugu 💗</p>
+  <div class="bottom-navigation">
+    <a class="nav-side" href="../emotional_support.html">← Emotional Support</a>
+    <a class="nav-back" href="../index.html" aria-label="Back to home">🏡</a>
+  </div>
+  <p class="footer">Made with love by Pugu 💗</p>
+</main>
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-
 <script>
-
-/* Coordinates */
 const pugu = [29.92009, 73.87496];
 const bugu = [20.48101, 84.23063];
 
-/* Map WITHOUT zoom buttons */
-var mapSmall = L.map('mapSmall', { zoomControl: false }).setView([25, 78], 5);
+if (typeof L !== "undefined") {
+  const mapSmall = L.map("mapSmall", { zoomControl: false }).setView([25, 78], 5);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18 }).addTo(mapSmall);
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(mapSmall);
+  const dotIcon = L.divIcon({
+    className: "",
+    html: '<div class="pinkMarker"></div>',
+    iconSize: [14, 14],
+    iconAnchor: [7, 7]
+  });
+  const labelP = L.divIcon({
+    className: "",
+    html: '<div class="markerLabel">❤️ Pugu</div>',
+    iconSize: [68, 22],
+    iconAnchor: [0, 0]
+  });
+  const labelB = L.divIcon({
+    className: "",
+    html: '<div class="markerLabel">💗 Bugu</div>',
+    iconSize: [68, 22],
+    iconAnchor: [0, 0]
+  });
 
-/* Dot marker */
-var dotIcon = L.divIcon({
-    className:"",
-    html:`<div class="pinkMarker"></div>`,
-    iconSize:[14,14],
-    iconAnchor:[7,7]
-});
+  L.marker(pugu, { icon: dotIcon }).addTo(mapSmall);
+  L.marker(pugu, { icon: labelP }).addTo(mapSmall);
+  L.marker(bugu, { icon: dotIcon }).addTo(mapSmall);
+  L.marker(bugu, { icon: labelB }).addTo(mapSmall);
 
-/* Labels */
-var labelP = L.divIcon({
-    className:"",
-    html:`<div class="markerLabel">❤️ Pugu</div>`,
-    iconSize:[60,20],
-    iconAnchor:[0,0]
-});
-var labelB = L.divIcon({
-    className:"",
-    html:`<div class="markerLabel">💗 Bugu</div>`,
-    iconSize:[60,20],
-    iconAnchor:[0,0]
-});
+  function shortenPoint(a, b, f) {
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  }
+  const startShort = shortenPoint(pugu, bugu, 0.04);
+  const endShort = shortenPoint(pugu, bugu, 0.96);
 
-/* Add markers */
-L.marker(pugu,{icon:dotIcon}).addTo(mapSmall);
-L.marker(pugu,{icon:labelP}).addTo(mapSmall);
+  L.polyline([startShort, endShort], {
+    color: "#c64f8b",
+    weight: 4,
+    opacity: 0.85,
+    dashArray: "6 8"
+  }).addTo(mapSmall);
 
-L.marker(bugu,{icon:dotIcon}).addTo(mapSmall);
-L.marker(bugu,{icon:labelB}).addTo(mapSmall);
-
-/* Short dotted line */
-function shortenPoint(a,b,f){
-    return [
-        a[0] + (b[0]-a[0])*f,
-        a[1] + (b[1]-a[1])*f
-    ];
+  mapSmall.fitBounds([pugu, bugu], { padding: [24, 24] });
 }
-let startShort = shortenPoint(pugu, bugu, 0.04);
-let endShort   = shortenPoint(pugu, bugu, 0.96);
 
-L.polyline([startShort,endShort],{
-    color:"#ff4f9a",
-    weight:4,
-    opacity:0.85,
-    dashArray:"6 8"
-}).addTo(mapSmall);
-
-/* Fit map */
-mapSmall.fitBounds([pugu,bugu],{padding:[20,20]});
-
-/* Animated Distance Counter */
-let targetDistance = 1860;
+const targetDistance = 1860;
 let current = 0;
-let counter = setInterval(()=>{
-    current += 18;
-    if(current >= targetDistance){
-        current = targetDistance;
-        clearInterval(counter);
-    }
-    document.getElementById("animatedDistance").innerText = current;
-},15);
+const counter = setInterval(() => {
+  current += 24;
+  if (current >= targetDistance) {
+    current = targetDistance;
+    clearInterval(counter);
+  }
+  const el = document.getElementById("animatedDistance");
+  if (el) el.innerText = current.toLocaleString();
+}, 15);
 
-/* Days counter */
-let start = new Date("July 22, 2025");
-let today = new Date();
-let diff = Math.floor((today - start) / (1000*60*60*24));
-document.getElementById("daysCounter").innerHTML =
-"We have been together for <b>"+diff+"</b> beautiful days ❤️";
+const start = new Date("July 22, 2025");
+const today = new Date();
+const diff = Math.max(0, Math.floor((today - start) / (1000 * 60 * 60 * 24)));
+document.getElementById("daysCounter").textContent = diff + " days";
 
-/* Random quotes */
-const quotes=[
-"Every kilometre between us reminds me how deeply I love you.",
-"Even far away, your presence feels closer than ever.",
-"Distance means nothing when someone means everything.",
-"One day, this distance will be a story we smile about.",
-"Love travels faster than any plane ever could.",
-"No matter the miles, my heart chooses you daily."
+const quotes = [
+  "Every kilometre between us reminds me how deeply I love you.",
+  "Even far away, your presence feels closer than ever.",
+  "Distance means nothing when someone means everything.",
+  "One day, this distance will be a story we smile about.",
+  "Love travels faster than any plane ever could.",
+  "No matter the miles, my heart chooses you daily."
 ];
-document.getElementById("randomQuote").innerText =
-quotes[Math.floor(Math.random()*quotes.length)];
+let qIndex = Math.floor(Math.random() * quotes.length);
+document.getElementById("randomQuote").innerText = "“" + quotes[qIndex] + "”";
+function nextQuote() {
+  qIndex = (qIndex + 1) % quotes.length;
+  document.getElementById("randomQuote").innerText = "“" + quotes[qIndex] + "”";
+}
 
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const symbols = ["♥", "♡", "✦", "·"];
+  setInterval(() => {
+    const el = document.createElement("span");
+    el.className = "floating-symbol";
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (8 + Math.random() * 8) + "s";
+    el.style.fontSize = (8 + Math.random() * 10) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 16000);
+  }, 2400);
+}
 </script>
-
 </body>
 </html>

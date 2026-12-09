@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Emotional Support 💗</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#3a3038;--muted:#927d89;--pink:#c85a91}
 *{box-sizing:border-box}
-a{text-decoration:none}
+a,a:visited,a:hover,a:active{color:inherit;text-decoration:none}
 body{
-margin:0;min-height:100vh;overflow-x:hidden;font-family:'Poppins',sans-serif;color:var(--ink);
+margin:0;min-height:100vh;overflow-x:hidden;font-family:'DM Sans',sans-serif;color:var(--ink);
 background:#f7f2f6;text-align:center
 }
 body:before{
@@ -37,18 +36,18 @@ width:max-content;margin:2px auto 28px;padding:8px 18px 6px;position:relative;di
 border:1px solid rgba(255,255,255,.62);border-radius:30px;background:rgba(255,255,255,.22);
 backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white
 }
-.signature-name{font-family:'Dancing Script',cursive;font-size:2rem;line-height:1;color:#b64f83;letter-spacing:.4px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.15rem;line-height:1;color:#b64f83;letter-spacing:.5px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
 .signature-heart{font-family:serif;color:#d56b9d;font-size:1rem}
-.signature-line{position:absolute;left:21%;right:21%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.57rem;font-weight:700;letter-spacing:3.1px;text-transform:uppercase}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.61rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
 .eyebrow span{width:28px;height:1px;background:linear-gradient(90deg,transparent,#c886a5)}
 .eyebrow span:last-child{background:linear-gradient(90deg,#c886a5,transparent)}
 h1{
-margin:14px 0 8px;font-family:'Dancing Script',cursive;font-size:clamp(3.4rem,8vw,5.7rem);
-line-height:.95;font-weight:700;color:#352b32;letter-spacing:-1px
+margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(3.7rem,8vw,6.1rem);
+line-height:.86;font-weight:600;color:#352b32;letter-spacing:-1.7px
 }
 h1 em{
-font-style:normal;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);
+font-style:italic;font-weight:500;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);
 -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;
 animation:gradientShift 7s ease-in-out infinite alternate
 }
@@ -86,7 +85,7 @@ box-shadow:0 10px 25px rgba(94,64,82,.07);font-size:1.35rem;transition:.5s cubic
 .support-card:hover .support-icon{transform:translateY(-5px) rotate(-6deg) scale(1.09)}
 .card-copy{position:relative;z-index:2}
 .card-label{color:#a98193;font-size:.5rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-.card-title{margin:5px 0 2px;font-family:Georgia,'Times New Roman',serif;font-size:1.55rem;line-height:1;font-weight:600;color:#493941}
+.card-title{margin:5px 0 2px;font-family:'Cormorant Garamond',serif;font-size:1.55rem;line-height:1;font-weight:600;color:#493941}
 .card-arrow{position:absolute;right:22px;bottom:19px;z-index:3;color:#ae638b;font-size:1rem;transition:.45s}
 .support-card:hover .card-arrow{transform:translate(5px,-5px)}
 .card-one{animation-delay:.20s}.card-two{animation-delay:.32s}.card-three{animation-delay:.44s}
@@ -119,7 +118,25 @@ h1{font-size:clamp(3.05rem,14vw,4.7rem)}.subtitle{font-size:.72rem;line-height:1
 .support-icon{width:44px;height:44px;min-width:44px;border-radius:13px;font-size:1.05rem}.card-title{font-size:1.35rem}.card-label{font-size:.46rem}
 .bottom-navigation{gap:10px;margin-top:24px}.nav-side{padding:11px 16px;font-size:.58rem}.nav-back{width:38px;height:38px;flex-basis:38px;font-size:.75rem}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.support-card{opacity:1!important;transform:none!important}}
+
+/* === UNIFIED HOME HEADER & TYPOGRAPHY === */
+body{font-family:'DM Sans',sans-serif;background:#f7f2f6;color:#3a3038}
+.signature{width:max-content;margin:4px auto 28px;padding:8px 18px 8px;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.62);border-radius:30px;background:rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.15rem;line-height:1;color:#b64f83;letter-spacing:.5px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
+.signature-heart{font-family:serif;color:#d56b9d;font-size:1rem;margin:0 3px;vertical-align:middle}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
+.top .eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.61rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
+.top h1{margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(3.7rem,8vw,6.1rem);line-height:.86;font-weight:600;letter-spacing:-1.7px;color:#352b32}
+.top h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto}
+.top .intro,.top .subtitle{max-width:590px;margin:17px auto 0;color:#8d7984;font-size:.9rem;line-height:1.85}
+@media(max-width:760px){
+  .signature{margin:3px auto 24px;padding:7px 15px 7px}
+  .signature-name{font-size:1.85rem}
+  .top .eyebrow{font-size:.52rem;letter-spacing:2.7px}
+  .top h1{font-size:clamp(3.2rem,14vw,5rem);letter-spacing:-1.4px}
+  .top .intro,.top .subtitle{font-size:.79rem;line-height:1.75;margin-top:15px}
+}
 </style>
 </head>
 

@@ -3,205 +3,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Festival Moments 🎉✨</title>
+<meta name="theme-color" content="#160b06">
+<title>Festival &amp; Occasion Memories ✨</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Marcellus&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  --ink:#fff5ea;
+  --muted:#cfb6a0;
+  --accent:#f3b562;
+  --accent-2:#e57d55;
+  --line:rgba(243,181,98,.20);
+  --shadow:0 24px 70px rgba(0,0,0,.32);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-    margin:0;
-    padding:25px;
-    background:linear-gradient(135deg,#3b1d00,#5f2e00,#8a4a00,#b36b00);
-    background-size:300% 300%;
-    animation:festiveBG 13s ease-in-out infinite alternate;
-    font-family:'Poppins',sans-serif;
-    text-align:center;
-    color:#ffe7c9;
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 10%,rgba(229,125,85,.24),transparent 30%),
+    radial-gradient(circle at 88% 18%,rgba(243,181,98,.18),transparent 26%),
+    radial-gradient(circle at 50% 95%,rgba(194,95,58,.18),transparent 35%),
+    #140a06;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:linear-gradient(to bottom,black,transparent 86%);
 }
 
-@keyframes festiveBG{
-    from{background-position:left}
-    to{background-position:right}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ambient i{position:absolute;bottom:-20px;width:5px;height:5px;border-radius:50%;background:rgba(243,181,98,.42);animation:rise linear infinite}
+.ambient i:nth-child(1){left:9%;animation-duration:13s}
+.ambient i:nth-child(2){left:25%;animation-duration:17s;animation-delay:3s}
+.ambient i:nth-child(3){left:44%;animation-duration:15s;animation-delay:5s}
+.ambient i:nth-child(4){left:63%;animation-duration:18s;animation-delay:1s}
+.ambient i:nth-child(5){left:80%;animation-duration:14s;animation-delay:4s}
+.ambient i:nth-child(6){left:92%;animation-duration:19s;animation-delay:6s}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-115vh);opacity:0}}
+
+.hero{
+  position:relative;z-index:1;max-width:1180px;margin:auto;min-height:60vh;
+  padding:45px 22px 55px;display:flex;align-items:center;justify-content:center;text-align:center;
 }
-
-h1{
-    font-family:'Marcellus',serif;
-    font-size:2.8rem;
-    color:#ffda9e;
-    text-shadow:0 0 20px rgba(255,200,140,0.4);
+.hero-inner{max-width:850px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid var(--line);
+  background:rgba(39,20,11,.62);backdrop-filter:blur(16px);border-radius:999px;
+  color:#f9cf92;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 10px 35px rgba(0,0,0,.18);animation:fadeUp .8s ease both;
 }
-
-.subtitle{
-    margin-top:5px;
-    font-size:1.15rem;
-    opacity:0.9;
+.hero h1{
+  margin:21px 0 12px;font-family:"Playfair Display",serif;font-size:clamp(3rem,8vw,6.1rem);
+  line-height:.98;letter-spacing:-.045em;font-weight:600;
+  background:linear-gradient(120deg,#fff5ea,#f7c782 48%,#e98c67);
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .9s .08s ease both;
 }
+.hero h1 em{display:block;font-family:"Dancing Script",cursive;font-size:.58em;letter-spacing:0;margin-top:5px}
+.hero p{margin:0 auto;max-width:650px;color:var(--muted);font-size:clamp(.98rem,2vw,1.1rem);line-height:1.8;animation:fadeUp .9s .18s ease both}
+.hero-actions{margin-top:27px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .28s ease both}
+.hero-btn{border:0;padding:13px 20px;border-radius:999px;text-decoration:none;font:600 .88rem "DM Sans",sans-serif;transition:.3s ease}
+.hero-btn.primary{color:#231107;background:linear-gradient(135deg,#fad397,#e9925a);box-shadow:0 13px 30px rgba(233,146,90,.24)}
+.hero-btn.secondary{color:#f2d8bc;background:rgba(38,19,10,.72);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.hero-btn:hover{transform:translateY(-3px)}
+.scroll-cue{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:#b8926e;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.scroll-cue:after{content:"";display:block;width:1px;height:34px;background:linear-gradient(#e0aa6a,transparent);margin:8px auto 0}
 
-/* Lanterns decoration */
-.lantern{
-    position:fixed;
-    font-size:2.5rem;
-    opacity:0.25;
-    animation:floatLantern 5s infinite ease-in-out alternate;
-}
+.gallery-wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:8px 20px 70px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 4px 22px}
+.section-heading .small{color:#e2a866;font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.section-heading h2{margin:5px 0 0;font-family:"Playfair Display",serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:600}
+.section-heading p{margin:0;color:var(--muted);font-size:.86rem}
 
-.l1{ top:12%; left:10%; }
-.l2{ top:25%; right:12%; animation-duration:6s; }
-.l3{ top:60%; left:15%; animation-duration:7s; }
-
-@keyframes floatLantern{
-    0%{transform:translateY(0);}
-    100%{transform:translateY(-18px);}
-}
-
-/* Divider */
-.divider{
-    width:70%;
-    height:4px;
-    max-width:350px;
-    margin:20px auto 35px auto;
-    background:linear-gradient(90deg,transparent,#ffd7a2,transparent);
-}
-
-/* Gallery */
-.gallery{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:25px;
-}
-
-/* Polaroid style */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .photo{
-    background:#fff8f0;
-    width:170px;
-    border-radius:12px;
-    padding:12px 12px 28px;
-    border:3px solid #ffddb4;
-    box-shadow:0 10px 28px rgba(0,0,0,0.35);
-    cursor:pointer;
-    transition:0.3s ease;
+  position:relative;min-width:0;padding:7px 7px 13px;border-radius:20px;
+  background:linear-gradient(145deg,rgba(46,23,13,.86),rgba(24,11,6,.82));
+  border:1px solid rgba(243,181,98,.16);box-shadow:var(--shadow);
+  cursor:pointer;overflow:hidden;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease,border-color .3s ease;
 }
+.photo:hover{transform:translateY(-8px);border-color:rgba(243,181,98,.42);box-shadow:0 24px 55px rgba(0,0,0,.4),0 0 28px rgba(243,181,98,.12)}
+.photo.coming-soon{cursor:default}
+.photo.coming-soon:hover{transform:none;border-color:rgba(243,181,98,.16);box-shadow:var(--shadow)}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;transition:transform .65s ease,filter .45s ease}
+.photo:hover img{transform:scale(1.04);filter:saturate(1.06)}
 
-.photo:hover{
-    transform:scale(1.08) rotate(1deg);
-    box-shadow:0 14px 40px rgba(0,0,0,0.45);
+.future-placeholder{
+  width:100%;aspect-ratio:4/3;border-radius:14px;
+  border:1px dashed rgba(243,181,98,.28);
+  background:radial-gradient(circle at 50% 38%,rgba(243,181,98,.10),transparent 38%),rgba(24,11,6,.62);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  color:#f0ca96;font-size:.78rem;gap:6px;
 }
-
-.photo img{
-    width:100%;
-    border-radius:10px;
+.photo-number{
+  position:absolute;z-index:2;top:15px;left:15px;padding:5px 8px;border-radius:8px;
+  background:rgba(20,9,5,.76);backdrop-filter:blur(8px);color:#f9d7a4;font-size:.63rem;font-weight:700;letter-spacing:.08em;
 }
-
-.caption{
-    margin-top:8px;
-    font-family:'Dancing Script',cursive;
-    font-size:1.25rem;
-    color:#a54e1b;
-    font-weight:600;
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 5px 0}
+.month-label{
+  display:inline-block;padding:5px 9px;border-radius:999px;
+  background:rgba(243,181,98,.11);border:1px solid rgba(243,181,98,.22);
+  color:#f9cf92;font-size:.66rem;font-weight:700;letter-spacing:.04em;
 }
+.open-hint{color:#b59170;font-size:.63rem;font-weight:600}
+.caption{padding:7px 5px 1px;color:#ead4be;font-family:"Dancing Script",cursive;font-size:1.15rem;line-height:1.2}
 
-/* Lightbox */
 #lightbox{
-    position:fixed;
-    top:0; left:0;
-    width:100%; height:100%;
-    background:rgba(0,0,0,0.75);
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:999;
+  position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(12,5,2,.92);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
 }
-
-#lightbox img{
-    max-width:90%;
-    max-height:90%;
-    border-radius:12px;
-    box-shadow:0 0 35px rgba(0,0,0,0.6);
-    animation:pop 0.4s ease;
-}
-
-@keyframes pop{
-    from{opacity:0; transform:scale(0.85);}
-    to{opacity:1; transform:scale(1);}
-}
-
+#lightbox.show{display:flex}
+.lightbox-inner{position:relative;width:min(1050px,94vw);height:min(90vh,850px);display:flex;align-items:center;justify-content:center;margin:auto}
+#lightbox-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;margin:auto;border-radius:18px;box-shadow:0 25px 80px rgba(0,0,0,.6)}
 .close-btn{
-    position:fixed;
-    top:20px;
-    right:25px;
-    font-size:2.4rem;
-    color:white;
-    cursor:pointer;
+  position:absolute;top:12px;right:12px;width:46px;height:46px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.22);border-radius:50%;color:white;background:rgba(28,12,6,.75);
+  font-size:1.8rem;line-height:1;cursor:pointer;z-index:9999;transition:.25s ease;
 }
+.close-btn:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
 
-/* Back Button */
+footer{position:relative;z-index:1;padding:10px 20px 44px;text-align:center;color:#9f7b5d;font-size:.78rem}
 .back-btn{
-    display:inline-block;
-    margin-top:35px;
-    padding:12px 30px;
-    background:#e98634;
-    color:white;
-    text-decoration:none;
-    font-weight:600;
-    border-radius:25px;
-    box-shadow:0 8px 22px rgba(0,0,0,0.3);
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:12px 20px;border-radius:999px;
+  text-decoration:none;color:var(--ink);background:rgba(38,19,10,.76);border:1px solid var(--line);
+  font-size:.82rem;font-weight:700;transition:.3s ease;
 }
-.back-btn:hover{
-    transform:scale(1.05);
-}
-</style>
+.back-btn:hover{transform:translateY(-3px);border-color:rgba(243,181,98,.48)}
 
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+@media(max-width:860px){
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .hero{min-height:54vh;padding:35px 16px 48px}
+  .hero h1{font-size:clamp(2.6rem,13vw,4.5rem)}
+  .gallery-wrap{padding:6px 12px 54px}
+  .gallery{gap:10px}
+  .photo{padding:5px 5px 9px;border-radius:15px}
+  .photo img,.future-placeholder{border-radius:11px}
+  .caption{font-size:.92rem;padding:5px 3px 0}
+  .month-label{font-size:.57rem;padding:4px 7px}
+  .open-hint{display:none}
+  .photo-number{top:9px;left:9px;font-size:.55rem;padding:4px 6px}
+  .section-heading{display:block}
+  .section-heading p{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hero,.card,.btn-box,.reveal,.fade{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<!-- Floating Lantern Emojis -->
-<div class="lantern l1">🏮</div>
-<div class="lantern l2">🪔</div>
-<div class="lantern l3">🏮</div>
-
-<h1>Festival & Occasion Moments ✨</h1>
-<p class="subtitle">Her glow in festivals… your favorite kind of light.</p>
-
-<div class="divider"></div>
-
-<div class="gallery">
-
-    <!-- SAMPLE PHOTOS — Replace with your images -->
-    <div class="photo" onclick="openLightbox('fest1.jpg')">
-        <img src="festival/fest1.jpg">
-        <div class="caption">Festival Glow ✨</div>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">✦ Festivals &amp; Celebrations</div>
+    <h1>Festival <em>Memories</em></h1>
+    <p>Her glow in every festival — twinkling lights, warm colors, and my favorite kind of celebration.</p>
+    <div class="hero-actions">
+      <a class="hero-btn primary" href="#memories">Explore memories ↓</a>
+      <a class="hero-btn secondary" href="../gallery.html">← Back to gallery</a>
     </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
 
-    <div class="photo" onclick="openLightbox('fest2.jpg')">
-        <img src="festival/fest2.jpg">
-        <div class="caption">Pretty & Bright 🌟</div>
+<main class="gallery-wrap" id="memories">
+  <div class="section-heading">
+    <div>
+      <div class="small">The festive archive</div>
+      <h2>Lights, colors &amp; her smile</h2>
     </div>
+    <p>Tap any photo to view it full screen.</p>
+  </div>
 
-    <div class="photo" onclick="openLightbox('fest3.jpg')">
-        <img src="festival/fest3.jpg">
-        <div class="caption">My Light 🪔</div>
-    </div>
+  <div class="gallery">
+    <article class="photo" onclick="openLightbox('festival/fest1.jpg')">
+      <div class="photo-number">#01</div>
+      <img src="festival/fest1.jpg" alt="Festival Glow" loading="lazy">
+      <div class="card-meta"><span class="month-label">Festival 01</span><span class="open-hint">View ↗</span></div>
+      <div class="caption">Festival Glow ✨</div>
+    </article>
 
+    <article class="photo" onclick="openLightbox('festival/fest2.jpg')">
+      <div class="photo-number">#02</div>
+      <img src="festival/fest2.jpg" alt="Pretty &amp; Bright" loading="lazy">
+      <div class="card-meta"><span class="month-label">Festival 02</span><span class="open-hint">View ↗</span></div>
+      <div class="caption">Pretty &amp; Bright 🌟</div>
+    </article>
+
+    <article class="photo" onclick="openLightbox('festival/fest3.jpg')">
+      <div class="photo-number">#03</div>
+      <img src="festival/fest3.jpg" alt="My Light" loading="lazy">
+      <div class="card-meta"><span class="month-label">Festival 03</span><span class="open-hint">View ↗</span></div>
+      <div class="caption">My Light 🪔</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#04</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">🪔</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Festival 04</span><span class="open-hint">Soon</span></div>
+      <div class="caption">Diwali Sparkle ✨</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#05</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">🎨</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Festival 05</span><span class="open-hint">Soon</span></div>
+      <div class="caption">Holi Colors 🌸</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#06</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">💃</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Festival 06</span><span class="open-hint">Soon</span></div>
+      <div class="caption">Navratri Nights ✨</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#07</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">🏮</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Festival 07</span><span class="open-hint">Soon</span></div>
+      <div class="caption">Festive Smiles 💛</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#08</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">🌙</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Festival 08</span><span class="open-hint">Soon</span></div>
+      <div class="caption">Special Occasion 🌙</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#09</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">🎇</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Festival 09</span><span class="open-hint">Soon</span></div>
+      <div class="caption">More Celebrations 🎇</div>
+    </article>
+  </div>
+</main>
+
+<div id="lightbox" aria-hidden="true" onclick="if(event.target === this) closeLightbox()">
+  <div class="lightbox-inner">
+    <img id="lightbox-img" alt="Festival memory">
+    <button class="close-btn" type="button" onclick="event.stopPropagation(); closeLightbox()" aria-label="Close photo">&times;</button>
+  </div>
 </div>
 
-<!-- LIGHTBOX -->
-<div id="lightbox" onclick="closeLightbox()">
-    <span class="close-btn">&times;</span>
-    <img id="lightbox-img">
-</div>
+<footer>
+  <a href="../gallery.html" class="back-btn">← Back to Gallery</a>
+  <div>Every celebration feels brighter with you ✦</div>
+</footer>
 
 <script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
 function openLightbox(src){
-    document.getElementById("lightbox-img").src = src;
-    document.getElementById("lightbox").style.display = "flex";
+  lightboxImg.src = src;
+  lightbox.classList.add("show");
+  lightbox.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
 }
 function closeLightbox(){
-    document.getElementById("lightbox").style.display = "none";
+  lightbox.classList.remove("show");
+  lightbox.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  setTimeout(() => {
+    if(!lightbox.classList.contains("show")) lightboxImg.src = "";
+  }, 200);
 }
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeLightbox();
+});
 </script>
-
-<a href="../gallery.html" class="back-btn">⟵ Back to Gallery</a>
-
 </body>
 </html>

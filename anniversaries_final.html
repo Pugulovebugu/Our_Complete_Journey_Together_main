@@ -335,6 +335,7 @@ h2{margin:5px 0 2px;font-family:'Cormorant Garamond',serif;font-size:2rem;line-h
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
+  .anniversary-card{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
@@ -490,10 +491,12 @@ function updateCountdown() {
   const status = document.getElementById("year2status");
   const card = document.querySelector(".locked-card");
 
+  if (!count || !status) return;
+
   if (diff <= 0) {
     count.innerHTML = "✨ Unlocked — our next chapter is here";
     status.textContent = "Unlocked";
-    card.classList.remove("locked-card");
+    if (card) card.classList.remove("locked-card");
     return;
   }
 

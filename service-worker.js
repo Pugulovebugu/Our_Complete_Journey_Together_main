@@ -1,15 +1,14 @@
 // -------------------------------
 // PWA CACHE SETTINGS
 // -------------------------------
-const CACHE_NAME = "ocjt-cache-v20260125";
+const CACHE_NAME = "ocjt-cache-v20261208";
 const FILES_TO_CACHE = [
-  "/",
-  "/index.html",
-  "/style.css",
-  "/script.js",
-  "/firebase-notification.js",
-  "/icon-192.png",
-  "/icon-512.png"
+  "./",
+  "./index.html",
+  "./style.css",
+  "./script.js",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 // -------------------------------
@@ -53,8 +52,10 @@ self.addEventListener("fetch", event => {
         // Try network first (always get fresh files)
         const response = await fetch(event.request);
 
-        // Update cache in background
-        cache.put(event.request, response.clone());
+        // Update cache in background for valid same-origin GET responses
+        if (event.request.method === "GET" && response && response.status === 200 && response.type === "basic") {
+          cache.put(event.request, response.clone());
+        }
 
         return response;
       } catch (error) {
@@ -69,8 +70,8 @@ self.addEventListener("fetch", event => {
 // -------------------------------
 // FIREBASE PUSH NOTIFICATIONS
 // -------------------------------
-importScripts("https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js");
-importScripts("https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js");
+importScripts("https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js");
 
 firebase.initializeApp({
   apiKey: "AIzaSyBNOw0v5SoDLs1a3Pku1klVhZIZZqqs0fo",
@@ -86,6 +87,6 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage(payload => {
   self.registration.showNotification(payload.notification.title, {
     body: payload.notification.body,
-    icon: "/icon-192.png"
+    icon: "./icon-192.png"
   });
 });

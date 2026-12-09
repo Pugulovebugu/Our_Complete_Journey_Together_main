@@ -265,6 +265,9 @@ body:before{
 
 .photo:nth-child(1){animation-delay:0.035s}.photo:nth-child(2){animation-delay:0.070s}.photo:nth-child(3){animation-delay:0.105s}.photo:nth-child(4){animation-delay:0.140s}.photo:nth-child(5){animation-delay:0.175s}.photo:nth-child(6){animation-delay:0.210s}.photo:nth-child(7){animation-delay:0.245s}.photo:nth-child(8){animation-delay:0.280s}.photo:nth-child(9){animation-delay:0.315s}.photo:nth-child(10){animation-delay:0.350s}.photo:nth-child(11){animation-delay:0.385s}.photo:nth-child(12){animation-delay:0.420s}.photo:nth-child(13){animation-delay:0.455s}.photo:nth-child(14){animation-delay:0.490s}.photo:nth-child(15){animation-delay:0.525s}.photo:nth-child(16){animation-delay:0.560s}.photo:nth-child(17){animation-delay:0.595s}.photo:nth-child(18){animation-delay:0.630s}.photo:nth-child(19){animation-delay:0.665s}.photo:nth-child(20){animation-delay:0.700s}.photo:nth-child(21){animation-delay:0.735s}.photo:nth-child(22){animation-delay:0.770s}.photo:nth-child(23){animation-delay:0.800s}.photo:nth-child(24){animation-delay:0.800s}
 
+.photo[data-month]{display:none}
+.photo[data-month].is-visible{display:block}
+
 .photo:hover{
     transform:translateY(-8px);
     border-color:rgba(157,224,203,.40);
@@ -334,6 +337,32 @@ body:before{
     font-family:"Dancing Script",cursive;
     font-size:1.13rem;
     line-height:1.2;
+}
+
+.photo.coming-soon{
+    cursor:default;
+}
+
+.photo.coming-soon:hover{
+    transform:none;
+    border-color:rgba(157,224,203,.15);
+    box-shadow:var(--shadow);
+}
+
+.future-placeholder{
+    width:100%;
+    aspect-ratio:4/3;
+    border-radius:14px;
+    border:1px dashed rgba(123,202,185,.28);
+    background:radial-gradient(circle at 50% 38%,rgba(123,202,185,.10),transparent 35%),rgba(8,27,27,.55);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#9ed7c9;
+    font-size:.78rem;
+    gap:6px;
 }
 
 @keyframes cardIn{
@@ -470,9 +499,9 @@ footer{
 
 <header class="hero">
     <div class="hero-inner">
-        <div class="eyebrow">✦ 24 months of smiles, snapshots & little moments</div>
+        <div class="eyebrow">✦ <span id="monthsEyebrow">16 months</span> of smiles, snapshots & little moments</div>
         <h1>Selfie <em>Memories</em></h1>
-        <p>Twenty-four little windows into her world — every smile, expression and random moment that became a memory worth keeping.</p>
+        <p><span id="monthsHero">16 months</span> — little windows into her world — every smile, expression and random moment that became a memory worth keeping.</p>
         <div class="hero-actions">
             <a class="hero-btn primary" href="#memories">Explore memories ↓</a>
             <a class="hero-btn secondary" href="../gallery.html">← Back to gallery</a>
@@ -485,13 +514,13 @@ footer{
     <div class="section-heading">
         <div>
             <div class="small">The selfie archive</div>
-            <h2>24 months of her smiles</h2>
+            <h2><span id="monthsHeading">16 months</span> of her smiles</h2>
         </div>
         <p>Tap any selfie to view it full screen.</p>
     </div>
 
     <div class="gallery">
-            <article class="photo" onclick="openLightbox('selfie/selfie1.jpg')">
+            <article class="photo" data-month="1"" onclick="openLightbox('selfie/selfie1.jpg')">
                 <div class="photo-number">#01</div>
                 <img src="selfie/selfie1.jpg" alt="Month 1 selfie" loading="lazy">
                 <div class="card-meta">
@@ -500,7 +529,7 @@ footer{
                 </div>
                 <div class="caption">The Smile I Fell For 💗</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie2.jpg')">
+            <article class="photo" data-month="2"" onclick="openLightbox('selfie/selfie2.jpg')">
                 <div class="photo-number">#02</div>
                 <img src="selfie/selfie2.jpg" alt="Month 2 selfie" loading="lazy">
                 <div class="card-meta">
@@ -509,7 +538,7 @@ footer{
                 </div>
                 <div class="caption">My Little Sunshine ☀️</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie3.jpg')">
+            <article class="photo" data-month="3"" onclick="openLightbox('selfie/selfie3.jpg')">
                 <div class="photo-number">#03</div>
                 <img src="selfie/selfie3.jpg" alt="Month 3 selfie" loading="lazy">
                 <div class="card-meta">
@@ -518,194 +547,410 @@ footer{
                 </div>
                 <div class="caption">Those Eyes, My World ✨</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie4.jpg')">
+            <article class="photo" data-month="4" coming-soon">
                 <div class="photo-number">#04</div>
-                <img src="selfie/selfie4.jpg" alt="Month 4 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 4 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 4</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">My Favorite Face 🌸</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie5.jpg')">
+            <article class="photo" data-month="5" coming-soon">
                 <div class="photo-number">#05</div>
-                <img src="selfie/selfie5.jpg" alt="Month 5 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 5 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 5</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Sweetest Little Moment 🎀</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie6.jpg')">
+            <article class="photo" data-month="6" coming-soon">
                 <div class="photo-number">#06</div>
-                <img src="selfie/selfie6.jpg" alt="Month 6 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 6 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 6</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Beautiful Beyond Words 💕</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie7.jpg')">
+            <article class="photo" data-month="7" coming-soon">
                 <div class="photo-number">#07</div>
-                <img src="selfie/selfie7.jpg" alt="Month 7 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 7 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 7</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">My Happy Place 🥰</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie8.jpg')">
+            <article class="photo" data-month="8" coming-soon">
                 <div class="photo-number">#08</div>
-                <img src="selfie/selfie8.jpg" alt="Month 8 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 8 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 8</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">That Gorgeous Smile 🌷</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie9.jpg')">
+            <article class="photo" data-month="9" coming-soon">
                 <div class="photo-number">#09</div>
-                <img src="selfie/selfie9.jpg" alt="Month 9 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 9 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 9</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Forever My Favorite 📸</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie10.jpg')">
+            <article class="photo" data-month="10" coming-soon">
                 <div class="photo-number">#10</div>
-                <img src="selfie/selfie10.jpg" alt="Month 10 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 10 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 10</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">A Smile Worth Keeping 💖</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie11.jpg')">
+            <article class="photo" data-month="11" coming-soon">
                 <div class="photo-number">#11</div>
-                <img src="selfie/selfie11.jpg" alt="Month 11 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 11 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 11</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Pure Cuteness ✨</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie12.jpg')">
+            <article class="photo" data-month="12" coming-soon">
                 <div class="photo-number">#12</div>
-                <img src="selfie/selfie12.jpg" alt="Month 12 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 12 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 12</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">My Heart's Favorite View 🌙</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie13.jpg')">
+            <article class="photo" data-month="13" coming-soon">
                 <div class="photo-number">#13</div>
-                <img src="selfie/selfie13.jpg" alt="Month 13 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 13 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 13</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Another Perfect Memory 💗</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie14.jpg')">
+            <article class="photo" data-month="14" coming-soon">
                 <div class="photo-number">#14</div>
-                <img src="selfie/selfie14.jpg" alt="Month 14 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 14 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 14</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Simply Irresistible 🌸</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie15.jpg')">
+            <article class="photo" data-month="15" coming-soon">
                 <div class="photo-number">#15</div>
-                <img src="selfie/selfie15.jpg" alt="Month 15 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 15 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 15</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">The Prettiest Chapter 🎀</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie16.jpg')">
+            <article class="photo" data-month="16" coming-soon">
                 <div class="photo-number">#16</div>
-                <img src="selfie/selfie16.jpg" alt="Month 16 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 16 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 16</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">My Beautiful Constant 💕</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie/selfie17.jpg')">
+            <article class="photo" data-month="17" coming-soon">
                 <div class="photo-number">#17</div>
-                <img src="selfie/selfie17.jpg" alt="Month 17 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 17 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 17</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">A Face Full of Sunshine ☀️</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie18.jpg')">
+            <article class="photo" data-month="18" coming-soon">
                 <div class="photo-number">#18</div>
-                <img src="selfie/selfie18.jpg" alt="Month 18 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 18 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 18</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">My Favorite Person 📸</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie19.jpg')">
+            <article class="photo" data-month="19" coming-soon">
                 <div class="photo-number">#19</div>
-                <img src="selfie/selfie19.jpg" alt="Month 19 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 19 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 19</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Love in One Picture 💖</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie20.jpg')">
+            <article class="photo" data-month="20" coming-soon">
                 <div class="photo-number">#20</div>
-                <img src="selfie/selfie20.jpg" alt="Month 20 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 20 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 20</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Still Falling for You ✨</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie21.jpg')">
+            <article class="photo" data-month="21" coming-soon">
                 <div class="photo-number">#21</div>
-                <img src="selfie/selfie21.jpg" alt="Month 21 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 21 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 21</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">My Forever Smile 🌷</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie22.jpg')">
+            <article class="photo" data-month="22" coming-soon">
                 <div class="photo-number">#22</div>
-                <img src="selfie/selfie22.jpg" alt="Month 22 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 22 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 22</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">A Moment to Treasure 🥰</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie23.jpg')">
+            <article class="photo" data-month="23" coming-soon">
                 <div class="photo-number">#23</div>
-                <img src="selfie/selfie23.jpg" alt="Month 23 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 23 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 23</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">Beautiful as Always 💗</div>
             </article>
-            <article class="photo" onclick="openLightbox('selfie24.jpg')">
+            <article class="photo" data-month="24" coming-soon">
                 <div class="photo-number">#24</div>
-                <img src="selfie/selfie24.jpg" alt="Month 24 selfie" loading="lazy">
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 24 · Coming soon</span></div>
                 <div class="card-meta">
                     <span class="month-label">Month 24</span>
-                    <span class="open-hint">View ↗</span>
+                    <span class="open-hint">Soon</span>
                 </div>
                 <div class="caption">24 Months of You 🎂</div>
+            </article>
+            <article class="photo coming-soon" data-month="25" aria-hidden="true">
+                <div class="photo-number">#25</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 25 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 25</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="26" aria-hidden="true">
+                <div class="photo-number">#26</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 26 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 26</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="27" aria-hidden="true">
+                <div class="photo-number">#27</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 27 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 27</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="28" aria-hidden="true">
+                <div class="photo-number">#28</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 28 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 28</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="29" aria-hidden="true">
+                <div class="photo-number">#29</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 29 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 29</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="30" aria-hidden="true">
+                <div class="photo-number">#30</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 30 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 30</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="31" aria-hidden="true">
+                <div class="photo-number">#31</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 31 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 31</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="32" aria-hidden="true">
+                <div class="photo-number">#32</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 32 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 32</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="33" aria-hidden="true">
+                <div class="photo-number">#33</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 33 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 33</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="34" aria-hidden="true">
+                <div class="photo-number">#34</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 34 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 34</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="35" aria-hidden="true">
+                <div class="photo-number">#35</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 35 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 35</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="36" aria-hidden="true">
+                <div class="photo-number">#36</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 36 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 36</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="37" aria-hidden="true">
+                <div class="photo-number">#37</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 37 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 37</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="38" aria-hidden="true">
+                <div class="photo-number">#38</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 38 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 38</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="39" aria-hidden="true">
+                <div class="photo-number">#39</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 39 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 39</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="40" aria-hidden="true">
+                <div class="photo-number">#40</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 40 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 40</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="41" aria-hidden="true">
+                <div class="photo-number">#41</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 41 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 41</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="42" aria-hidden="true">
+                <div class="photo-number">#42</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 42 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 42</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="43" aria-hidden="true">
+                <div class="photo-number">#43</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 43 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 43</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="44" aria-hidden="true">
+                <div class="photo-number">#44</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 44 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 44</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="45" aria-hidden="true">
+                <div class="photo-number">#45</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 45 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 45</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="46" aria-hidden="true">
+                <div class="photo-number">#46</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 46 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 46</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="47" aria-hidden="true">
+                <div class="photo-number">#47</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 47 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 47</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
+            </article>
+            <article class="photo coming-soon" data-month="48" aria-hidden="true">
+                <div class="photo-number">#48</div>
+                <div class="future-placeholder"><span style="font-size:1.3rem;">✦</span><span>Month 48 · Coming soon</span></div>
+                <div class="card-meta">
+                    <span class="month-label">Month 48</span>
+                    <span class="open-hint">Soon</span>
+                </div>
+                <div class="caption">A new smile is waiting ✨</div>
             </article>
     </div>
 </main>
@@ -745,6 +990,50 @@ function closeLightbox(){
 document.addEventListener("keydown", function(e){
     if(e.key === "Escape") closeLightbox();
 });
+</script>
+
+<script>
+(function () {
+    const START = new Date(2025, 6, 22, 0, 27, 0, 0);
+
+    function completedMonths(now) {
+        let months = (now.getFullYear() - START.getFullYear()) * 12
+                  + (now.getMonth() - START.getMonth());
+
+        const anniversary = new Date(
+            START.getFullYear(),
+            START.getMonth() + months,
+            START.getDate(),
+            START.getHours(),
+            START.getMinutes(),
+            START.getSeconds(),
+            START.getMilliseconds()
+        );
+
+        if (now < anniversary) months--;
+        return Math.max(0, months);
+    }
+
+    function updateSelfieMonths() {
+        const months = completedMonths(new Date());
+        const text = months + " " + (months === 1 ? "month" : "months");
+
+        document.querySelectorAll(".photo[data-month]").forEach(card => {
+            const month = Number(card.dataset.month);
+            const visible = month <= months;
+            card.classList.toggle("is-visible", visible);
+            card.setAttribute("aria-hidden", visible ? "false" : "true");
+        });
+
+        ["monthsEyebrow", "monthsHero", "monthsHeading"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        });
+    }
+
+    updateSelfieMonths();
+    setInterval(updateSelfieMonths, 60 * 1000);
+})();
 </script>
 </body>
 </html>

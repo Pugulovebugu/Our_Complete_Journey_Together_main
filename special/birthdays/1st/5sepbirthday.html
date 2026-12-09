@@ -451,7 +451,6 @@
             <button class="audio-control" onclick="toggleMusic()">
                 <i class="fas fa-cake"></i> HAPPY BIRTHDAY BUGU ❤️
             </button>
-                        </audio>
         </section>
     </div>
 
@@ -523,6 +522,12 @@
 
         // Reunion countdown (set to next month as example)
         function updateReunionCountdown() {
+            const daysEl = document.getElementById('reunion-days');
+            const hoursEl = document.getElementById('reunion-hours');
+            const minutesEl = document.getElementById('reunion-minutes');
+            const secondsEl = document.getElementById('reunion-seconds');
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
             const now = new Date();
             const reunionDate = new Date(now.getFullYear(), now.getMonth() + 1, 15); // Example: 15th of next month
             
@@ -530,19 +535,20 @@
             
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (100极致的浪漫与情感表达：为远距离恋爱的埃琳娜精心设计的生日祝福网页，充满深情和思念之情0 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((diff % (1000 * 60)) / 1000);
             
-            document.getElementById('reunion-days').textContent = days;
-            document.getElementById('reunion-hours').textContent = hours;
-            document.getElementById('reunion-minutes').textContent = minutes;
-            document.getElementById('reunion-seconds').textContent = seconds;
+            daysEl.textContent = days;
+            hoursEl.textContent = hours;
+            minutesEl.textContent = minutes;
+            secondsEl.textContent = seconds;
         }
 
         // Music player
         function toggleMusic() {
             const audio = document.getElementById('birthdayAudio');
             const button = document.querySelector('.audio-control');
+            if (!audio || !button) return;
             
             if (audio.paused) {
                 audio.play();
@@ -565,7 +571,7 @@
                     firework.style.left = Math.random() * 100 + 'vw';
                     firework.style.top = Math.random() * 100 + 'vh';
                     firework.style.width = '4px';
-                    firework.style.height极致的浪漫与情感表达：为远距离恋爱的埃琳娜精心设计的生日祝福网页，充满深情和思念之情 = '4px';
+                    firework.style.height = '4px';
                     firework.style.background = colors[Math.floor(Math.random() * colors.length)];
                     firework.style.borderRadius = '50%';
                     firework.style.boxShadow = '0 0 10px 2px ' + colors[Math.floor(Math.random() * colors.length)];

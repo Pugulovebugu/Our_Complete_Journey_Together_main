@@ -35,7 +35,25 @@ h2{margin:12px 0 0;font-family:'Cormorant Garamond',serif;font-size:1.55rem;font
 @keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.09)}}@keyframes orb1{50%{transform:translate(42px,-22px) scale(1.08)}}@keyframes orb2{50%{transform:translate(-38px,18px) scale(.94)}}@keyframes orb3{50%{transform:translate(-24px,30px) scale(1.1)}}@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}@keyframes signatureIn{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:none}}@keyframes cardIn{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}@keyframes gradientShift{from{background-position:0% center}to{background-position:100% center}}@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}12%{opacity:.20}100%{transform:translateY(-110vh) rotate(18deg) scale(1.25);opacity:0}}
 @media(max-width:720px){.page{padding:15px 14px 48px}.signature{margin-bottom:22px}.eyebrow{font-size:.48rem;letter-spacing:2.3px;gap:7px}.eyebrow span{width:18px}h1{font-size:clamp(3rem,14vw,4.6rem);letter-spacing:-1.1px}h2{font-size:1.3rem}.subtitle{font-size:.68rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}.btn{min-height:122px;padding:18px 9px 14px;border-radius:19px;font-size:1.28rem}.date{font-size:.42rem;padding:4px 8px}.countdown{font-size:.42rem}}
 @media(max-width:390px){.grid{gap:10px}.btn{min-height:114px;font-size:1.18rem}.date{font-size:.39rem}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hero,.card,.btn-box,.reveal,.fade{opacity:1!important;transform:none!important}}
+
+/* === UNIFIED HOME HEADER & TYPOGRAPHY === */
+body{font-family:'DM Sans',sans-serif;background:#f7f2f6;color:#3a3038}
+.signature{width:max-content;margin:4px auto 28px;padding:8px 18px 8px;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.62);border-radius:30px;background:rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.15rem;line-height:1;color:#b64f83;letter-spacing:.5px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
+.signature-heart{font-family:serif;color:#d56b9d;font-size:1rem;margin:0 3px;vertical-align:middle}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
+.top .eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.61rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
+.top h1{margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(3.7rem,8vw,6.1rem);line-height:.86;font-weight:600;letter-spacing:-1.7px;color:#352b32}
+.top h1 em{font-style:italic;font-weight:500;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto}
+.top .intro,.top .subtitle{max-width:590px;margin:17px auto 0;color:#8d7984;font-size:.9rem;line-height:1.85}
+@media(max-width:760px){
+  .signature{margin:3px auto 24px;padding:7px 15px 7px}
+  .signature-name{font-size:1.85rem}
+  .top .eyebrow{font-size:.52rem;letter-spacing:2.7px}
+  .top h1{font-size:clamp(3.2rem,14vw,5rem);letter-spacing:-1.4px}
+  .top .intro,.top .subtitle{font-size:.79rem;line-height:1.75;margin-top:15px}
+}
 </style>
 </head>
 
@@ -52,73 +70,73 @@ h2{margin:12px 0 0;font-family:'Cormorant Garamond',serif;font-size:1.55rem;font
     <p class="subtitle">Twelve little chapters. Twelve dates. Another beautiful year of memories waiting to be revisited.</p>
   </header>
   <div class="grid">
-  <a class="btn locked" href="25month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     25 Months
     <div class="date">22 Aug 2027</div>
     <div class="countdown" id="m25"></div>
   </a>
 
-  <a class="btn locked" href="26month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     26 Months
     <div class="date">22 Sep 2027</div>
     <div class="countdown" id="m26"></div>
   </a>
 
-  <a class="btn locked" href="27month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     27 Months
     <div class="date">22 Oct 2027</div>
     <div class="countdown" id="m27"></div>
   </a>
 
-  <a class="btn locked" href="28month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     28 Months
     <div class="date">22 Nov 2027</div>
     <div class="countdown" id="m28"></div>
   </a>
 
-  <a class="btn locked" href="29month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     29 Months
     <div class="date">22 Dec 2027</div>
     <div class="countdown" id="m29"></div>
   </a>
 
-  <a class="btn locked" href="30month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     30 Months
     <div class="date">22 Jan 2028</div>
     <div class="countdown" id="m30"></div>
   </a>
 
-  <a class="btn locked" href="31month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     31 Months
     <div class="date">22 Feb 2028</div>
     <div class="countdown" id="m31"></div>
   </a>
 
-  <a class="btn locked" href="32month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     32 Months
     <div class="date">22 Mar 2028</div>
     <div class="countdown" id="m32"></div>
   </a>
 
-  <a class="btn locked" href="33month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     33 Months
     <div class="date">22 Apr 2028</div>
     <div class="countdown" id="m33"></div>
   </a>
 
-  <a class="btn locked" href="34month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     34 Months
     <div class="date">22 May 2028</div>
     <div class="countdown" id="m34"></div>
   </a>
 
-  <a class="btn locked" href="35month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     35 Months
     <div class="date">22 Jun 2028</div>
     <div class="countdown" id="m35"></div>
   </a>
 
-  <a class="btn locked" href="36month.html">
+  <a class="btn locked" href="#coming-soon" data-coming-soon="true">
     36 Months
     <div class="date">22 Jul 2028</div>
     <div class="countdown" id="m36"></div>
@@ -192,6 +210,11 @@ function updateUnlocks() {
 
     if (now < unlock) {
       status.innerHTML = countdown(unlock - now);
+      card.classList.add("locked");
+      card.style.pointerEvents = "none";
+      card.style.cursor = "default";
+    } else if (card.dataset.comingSoon === "true") {
+      status.textContent = "Coming Soon 💗";
       card.classList.add("locked");
       card.style.pointerEvents = "none";
       card.style.cursor = "default";

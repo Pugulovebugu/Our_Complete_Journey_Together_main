@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day 🍫</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+  background: #fff2e3;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  padding: 40px;
+  overflow-x: hidden;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Fade-in text animation */
+@keyframes fadeText {
+  0% { opacity: 0; transform: translateY(25px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #b05c1c;
+  font-size: 44px;
+  font-weight: 600;
+  opacity: 0;
+  animation: fadeText 1.4s forwards 0.4s;
+  text-shadow: 0 0 12px #b05c1c;
+}
+
+p {
+  font-size: 20px;
+  width: 80%;
+  margin: auto;
+  padding: 18px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 18px;
+  backdrop-filter: blur(6px);
+  line-height: 1.75;
+  color: #333;
+  opacity: 0;
+  animation: fadeText 1.6s forwards 1s;
+  border: 2px solid rgba(255,255,255,0.4);
+  box-shadow: 0 0 12px rgba(255,255,255,0.4);
+}
+
+.icon {
+  font-size: 75px;
+  opacity: 0;
+  animation: fadeText 1.4s forwards 0.2s, float 3s infinite ease-in-out;
+  filter: drop-shadow(0 0 12px #b05c1c);
+}
+
+/* Floating glow hearts */
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-160px) scale(1.6); opacity: 0; }
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  font-size: 26px;
+  color: #b05c1c;
+  animation: floatUp 4s infinite ease-in-out;
+  filter: drop-shadow(0 0 8px #b05c1c);
+}
+
+.heart:nth-child(2) {
+  left: 20%;
+  animation-duration: 5s;
+  animation-delay: 1s;
+}
+
+.heart:nth-child(3) {
+  left: 70%;
+  animation-duration: 6s;
+  animation-delay: 0.5s;
+}
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  animation: sparkleAnim 2s infinite ease-in-out;
+  filter: drop-shadow(0 0 10px #fff);
+}
+@keyframes sparkleAnim {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.3); }
+}
+
+.sparkle:nth-child(4) { top: 10%; left: 15%; animation-delay: 0.3s; }
+.sparkle:nth-child(5) { top: 35%; left: 80%; animation-delay: 0.8s; }
+.sparkle:nth-child(6) { top: 70%; left: 30%; animation-delay: 1.3s; }
+.sparkle:nth-child(7) { top: 50%; left: 60%; animation-delay: 1.8s; }
+
+.name {
+  margin-top: 25px;
+  font-size: 22px;
+  color: #b05c1c;
+  font-weight: 600;
+  opacity: 0;
+  animation: fadeText 1.4s forwards 1.6s;
+  text-shadow: 0 0 10px #b05c1c;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating glow hearts -->
+<div class="heart">❤️</div>
+<div class="heart">❤️</div>
+<div class="heart">❤️</div>
+
+<!-- Sparkles -->
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+<div class="sparkle"></div>
+
+<div class="icon">🍫</div>
+
+<h1>Happy Chocolate Day, Bugu ❤️</h1>
+
+<p>Sweetheart, no chocolate in the world can match the sweetness in your smile. If I were with you right now, I’d feed you a piece and watch your cute reaction.</p>
+
+<div class="name">– With all my love, Pugu</div>
+
+
+<div style="margin-top:34px;position:relative;z-index:5;"><a href="index.html?open=1" style="display:inline-block;padding:12px 28px;border-radius:999px;background:rgba(255,255,255,0.85);color:#d12c6a;text-decoration:none;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.12);">← Back</a></div>
+</body>
+</html>

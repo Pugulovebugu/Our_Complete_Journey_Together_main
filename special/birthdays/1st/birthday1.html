@@ -4,108 +4,204 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1st Birthday — Options 🎂💗</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#3a3038;--muted:#927d89;--pink:#c85a91}
+*{box-sizing:border-box}
+a,a:visited,a:hover,a:active{color:inherit;text-decoration:none}
 body{
-    margin:0;
-    padding:25px;
-    background:linear-gradient(135deg,#ffe9f4,#ffeefc,#fff5fb);
-    background-size:300% 300%;
-    animation:bgShift 12s infinite alternate;
-    font-family:'Poppins',sans-serif;
-    text-align:center;
+  margin:0;min-height:100vh;overflow-x:hidden;font-family:'DM Sans',sans-serif;color:var(--ink);
+  background:#f7f2f6;text-align:center
 }
-
-@keyframes bgShift{
-    from{background-position:left}
-    to{background-position:right}
+body:before{
+  content:"";position:fixed;inset:-25%;z-index:-10;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 16%,rgba(255,132,190,.32),transparent 24%),
+    radial-gradient(circle at 86% 12%,rgba(146,129,229,.26),transparent 25%),
+    radial-gradient(circle at 88% 82%,rgba(110,178,228,.23),transparent 24%),
+    radial-gradient(circle at 18% 88%,rgba(255,186,126,.22),transparent 22%),
+    radial-gradient(circle at 50% 48%,rgba(255,255,255,.78),transparent 40%);
+  animation:aurora 20s ease-in-out infinite alternate
 }
+body:after{content:"";position:fixed;inset:0;z-index:-9;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.46),transparent 45%,rgba(255,255,255,.25))}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-3;filter:blur(4px)}
+.orb-one{width:240px;height:240px;left:-140px;top:16%;background:rgba(241,113,176,.16);animation:orb1 12s ease-in-out infinite}
+.orb-two{width:300px;height:300px;right:-170px;bottom:6%;background:rgba(111,143,222,.14);animation:orb2 15s ease-in-out infinite}
+.orb-three{width:150px;height:150px;right:14%;top:28%;background:rgba(232,160,120,.10);animation:orb3 11s ease-in-out infinite}
 
+.page{width:min(100%,860px);margin:auto;padding:20px 24px 60px;position:relative;z-index:1}
+.top{animation:fadeDown .95s cubic-bezier(.2,.8,.2,1) both}
+.signature{
+  width:max-content;margin:4px auto 26px;padding:8px 18px 8px;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid rgba(255,255,255,.62);border-radius:30px;background:rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white;
+  transition:transform .35s ease
+}
+.signature:hover{transform:translateY(-2px)}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.15rem;line-height:1;color:#b64f83;letter-spacing:.5px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
+.signature-heart{font-family:serif;color:#d56b9d;font-size:1rem;margin:0 3px;vertical-align:middle}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
+
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.61rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
+.eyebrow span{width:28px;height:1px;background:linear-gradient(90deg,transparent,#c886a5)}
+.eyebrow span:last-child{background:linear-gradient(90deg,#c886a5,transparent)}
 h1{
-    margin-top:40px;
-    font-size:3rem;
-    font-family:'DancingScript',cursive;
-    color:#ff4f9a;
-    text-shadow:0 0 16px rgba(255,120,170,0.5);
+  margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(3.3rem,8vw,5.4rem);
+  line-height:.88;font-weight:600;color:#352b32;letter-spacing:-1.6px
 }
-
-.subtitle{
-    margin-top:-10px;
-    font-size:1.2rem;
-    color:#c45785;
-    opacity:0.8;
+h1 em{
+  font-style:italic;font-weight:500;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;
+  animation:gradientShift 7s ease-in-out infinite alternate
 }
-
-/* BOXES */
-.container{
-    margin-top:40px;
-    display:flex;
-    flex-direction:column;
-    gap:22px;
-    align-items:center;
+.date-pill{
+  display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.45);
+  color:#a86084;font-size:.7rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;
+  box-shadow:0 8px 20px rgba(72,49,65,.06)
 }
+.subtitle{max-width:520px;margin:14px auto 0;color:#8d7984;font-size:.9rem;line-height:1.8}
 
-.btn-box{
-    background:white;
-    width:80%;
-    max-width:350px;
-    padding:20px;
-    border-radius:25px;
-    border:2px solid #ffc9e7;
-    box-shadow:0 8px 22px rgba(255,140,180,0.25);
-    transition:0.3s ease;
+.option-grid{
+  margin:42px auto 0;max-width:740px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;text-align:left
 }
-
-.btn-box:hover{
-    transform:scale(1.04);
-    box-shadow:0 12px 28px rgba(255,140,180,0.35);
+.option-card{
+  position:relative;min-height:148px;padding:24px;overflow:hidden;display:flex;align-items:center;gap:18px;
+  border:1px solid rgba(255,255,255,.8);border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,255,255,.24));
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 20px 50px rgba(72,49,65,.08),inset 0 1px 0 white;
+  opacity:0;animation:cardIn .8s cubic-bezier(.2,.8,.2,1) forwards;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s
 }
-
-.btn-box a{
-    font-size:1.4rem;
-    text-decoration:none;
-    font-weight:600;
-    color:#ff4f9a;
+.option-card:nth-child(1){animation-delay:.14s}.option-card:nth-child(2){animation-delay:.24s}
+.option-card:before{
+  content:"";position:absolute;inset:-90%;background:linear-gradient(105deg,transparent 46%,rgba(255,255,255,.66) 50%,transparent 54%);
+  transform:translateX(-38%) rotate(10deg);transition:transform 1s ease;pointer-events:none
 }
-
-/* BACK BUTTON */
-.back{
-    margin-top:40px;
-    display:inline-block;
-    padding:12px 25px;
-    background:#ffb6d9;
-    color:white;
-    border-radius:22px;
-    text-decoration:none;
-    font-weight:600;
+.option-card:after{
+  content:"";position:absolute;width:185px;height:185px;right:-95px;bottom:-95px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(238,123,174,.18),rgba(126,119,213,.11));transition:transform .6s ease
 }
+.option-card:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 28px 64px rgba(72,49,65,.14),inset 0 1px 0 white;border-color:rgba(255,255,255,.96)}
+.option-card:hover:before{transform:translateX(38%) rotate(10deg)}
+.option-card:hover:after{transform:scale(1.42)}
+.option-icon{
+  position:relative;z-index:2;width:58px;height:58px;min-width:58px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.86);border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,225,240,.9),rgba(225,219,250,.7));
+  box-shadow:0 10px 25px rgba(94,64,82,.07);font-size:1.5rem;transition:.45s cubic-bezier(.2,.8,.2,1)
+}
+.option-card:nth-child(2) .option-icon{background:linear-gradient(135deg,rgba(222,237,255,.92),rgba(229,220,249,.78))}
+.option-card:hover .option-icon{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.card-copy{position:relative;z-index:2;padding-right:18px}
+.card-label{color:#a98193;font-size:.52rem;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}
+.card-title{margin:6px 0 4px;font-family:'Cormorant Garamond',serif;font-size:1.65rem;line-height:1.05;font-weight:600;color:#493941}
+.card-desc{font-size:.76rem;color:#8d7984;line-height:1.45}
+.card-arrow{position:absolute;right:22px;bottom:19px;z-index:3;color:#ae638b;font-size:1rem;transition:.4s}
+.option-card:hover .card-arrow{transform:translate(4px,-4px)}
 
-.back:hover{
-    background:#ff9acb;
+.bottom-navigation{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:36px}
+.nav-side{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border:1px solid rgba(255,255,255,.78);
+  border-radius:999px;background:rgba(255,255,255,.34);color:#9a7085;font-size:.72rem;font-weight:700;letter-spacing:.35px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(72,49,65,.06),inset 0 1px 0 white;transition:.35s ease
+}
+.nav-back{
+  width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.78);border-radius:50%;background:rgba(255,255,255,.38);color:#8e6680;font-size:.85rem;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(72,49,65,.06),inset 0 1px 0 white;transition:.35s ease
+}
+.nav-side:hover,.nav-back:hover{transform:translateY(-3px);color:#b64f83;box-shadow:0 16px 36px rgba(72,49,65,.11)}
+
+.floating-symbol{position:fixed;bottom:-25px;z-index:0;color:#cf709d;opacity:0;pointer-events:none;animation:floatUp linear forwards}
+
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.09)}}
+@keyframes orb1{50%{transform:translate(42px,-22px) scale(1.08)}}
+@keyframes orb2{50%{transform:translate(-38px,18px) scale(.94)}}
+@keyframes orb3{50%{transform:translate(-24px,30px) scale(1.1)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gradientShift{from{background-position:0% center}to{background-position:100% center}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}12%{opacity:.20}100%{transform:translateY(-110vh) rotate(18deg) scale(1.25);opacity:0}}
+
+@media(max-width:720px){
+  .page{padding:15px 14px 48px}
+  .signature{margin:3px auto 22px;padding:7px 15px 7px}.signature-name{font-size:1.85rem}
+  .eyebrow{font-size:.52rem;letter-spacing:2.6px}
+  h1{font-size:clamp(2.9rem,13vw,4.5rem)}
+  .option-grid{grid-template-columns:1fr;gap:14px;margin-top:32px}
+  .option-card{min-height:112px;padding:20px;border-radius:23px}
+  .option-icon{width:48px;height:48px;min-width:48px;border-radius:14px;font-size:1.2rem}
+  .card-title{font-size:1.42rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .option-card,.top{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
-
 <body>
+<div class="ambient-orb orb-one"></div>
+<div class="ambient-orb orb-two"></div>
+<div class="ambient-orb orb-three"></div>
 
-<h1>1st Birthday 🎂💗</h1>
-<p class="subtitle">05 • 09 • 2025</p>
+<main class="page">
+  <header class="top">
+    <a href="../../../index.html" class="signature" aria-label="Back to home">
+      <span class="signature-name">Bugu</span><span class="signature-heart">♥</span><span class="signature-name">Pugu</span>
+      <span class="signature-line"></span>
+    </a>
+    <div class="eyebrow"><span></span> Chapter One <span></span></div>
+    <h1><em>1st</em> Birthday 🎂</h1>
+    <div class="date-pill">05 • 09 • 2025</div>
+    <p class="subtitle">Our very first birthday together — choose between warm wishes and your favourite captures.</p>
+  </header>
 
-<div class="container">
+  <section class="option-grid" aria-label="1st Birthday options">
+    <a class="option-card" href="birthday1_wishes.html">
+      <div class="option-icon">💌</div>
+      <div class="card-copy">
+        <span class="card-label">From My Heart</span>
+        <div class="card-title">Birthday Wishes</div>
+        <div class="card-desc">A special birthday letter &amp; surprise</div>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+    <a class="option-card" href="birthday1_gallery.html">
+      <div class="option-icon">📸</div>
+      <div class="card-copy">
+        <span class="card-label">15 Memories</span>
+        <div class="card-title">Photo Gallery</div>
+        <div class="card-desc">Every smile from your special day</div>
+      </div>
+      <span class="card-arrow">↗</span>
+    </a>
+  </section>
 
-    <div class="btn-box">
-        <a href="birthday1_wishes.html">💌 Birthday Wishes</a>
-    </div>
+  <div class="bottom-navigation">
+    <a class="nav-side" href="../birthday_main.html">← All Birthdays</a>
+    <a class="nav-back" href="../../../index.html" aria-label="Back to home">🏡</a>
+  </div>
+</main>
 
-    <div class="btn-box">
-        <a href="birthday1_gallery.html">📸 Photo Gallery</a>
-    </div>
-
-</div>
-
-<a href="../birthday_main.html" class="back">← Back</a>
-
+<script>
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const symbols = ['♥','♡','✦','🎂'];
+  function createFloat(){
+    const el = document.createElement('span');
+    el.className = 'floating-symbol';
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = (Math.random()*100)+'vw';
+    el.style.animationDuration = (8+Math.random()*8)+'s';
+    el.style.fontSize = (9+Math.random()*10)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 17000);
+  }
+  for(let i=0;i<6;i++) setTimeout(createFloat, i*700);
+  setInterval(createFloat, 2600);
+})();
+</script>
 </body>
 </html>

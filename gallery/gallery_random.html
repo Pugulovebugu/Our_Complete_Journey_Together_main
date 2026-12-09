@@ -3,193 +3,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Random Daily Moments 🌸📷</title>
+<meta name="theme-color" content="#140f0c">
+<title>Random Daily Photos 🌸</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  --ink:#fbf3eb;
+  --muted:#ccb9aa;
+  --accent:#e5b394;
+  --accent-2:#9ec2a8;
+  --line:rgba(229,179,148,.20);
+  --shadow:0 24px 70px rgba(0,0,0,.30);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-    margin:0;
-    padding:25px;
-    background:linear-gradient(135deg,#f7f1e8,#f3eadf,#f6e6d8);
-    background-size:300% 300%;
-    animation:bgShift 12s infinite alternate;
-    font-family:'Poppins',sans-serif;
-    text-align:center;
-    color:#7a675a;
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 12% 10%,rgba(229,179,148,.20),transparent 30%),
+    radial-gradient(circle at 88% 18%,rgba(158,194,168,.16),transparent 26%),
+    radial-gradient(circle at 50% 95%,rgba(180,121,100,.18),transparent 35%),
+    #140e0b;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 86%);
 }
 
-@keyframes bgShift{
-    from{background-position:left}
-    to{background-position:right}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ambient i{position:absolute;bottom:-20px;width:5px;height:5px;border-radius:50%;background:rgba(229,179,148,.40);animation:rise linear infinite}
+.ambient i:nth-child(1){left:9%;animation-duration:13s}
+.ambient i:nth-child(2){left:25%;animation-duration:17s;animation-delay:3s}
+.ambient i:nth-child(3){left:44%;animation-duration:15s;animation-delay:5s}
+.ambient i:nth-child(4){left:63%;animation-duration:18s;animation-delay:1s}
+.ambient i:nth-child(5){left:80%;animation-duration:14s;animation-delay:4s}
+.ambient i:nth-child(6){left:92%;animation-duration:19s;animation-delay:6s}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-115vh);opacity:0}}
+
+.hero{
+  position:relative;z-index:1;max-width:1180px;margin:auto;min-height:60vh;
+  padding:45px 22px 55px;display:flex;align-items:center;justify-content:center;text-align:center;
 }
-
-h1{
-    font-family:'Dancing Script',cursive;
-    font-size:3rem;
-    color:#b87964;
-    margin-bottom:5px;
+.hero-inner{max-width:850px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid var(--line);
+  background:rgba(36,24,18,.62);backdrop-filter:blur(16px);border-radius:999px;
+  color:#f0cbb2;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 10px 35px rgba(0,0,0,.18);animation:fadeUp .8s ease both;
 }
-
-.subtitle{
-    font-size:1.1rem;
-    margin-top:5px;
-    opacity:0.7;
-    margin-bottom:30px;
+.hero h1{
+  margin:21px 0 12px;font-family:"Playfair Display",serif;font-size:clamp(3rem,8vw,6.1rem);
+  line-height:.98;letter-spacing:-.045em;font-weight:600;
+  background:linear-gradient(120deg,#fbf3eb,#ecc2a6 48%,#b4d4bd);
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .9s .08s ease both;
 }
+.hero h1 em{display:block;font-family:"Dancing Script",cursive;font-size:.58em;letter-spacing:0;margin-top:5px}
+.hero p{margin:0 auto;max-width:650px;color:var(--muted);font-size:clamp(.98rem,2vw,1.1rem);line-height:1.8;animation:fadeUp .9s .18s ease both}
+.hero-actions{margin-top:27px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .28s ease both}
+.hero-btn{border:0;padding:13px 20px;border-radius:999px;text-decoration:none;font:600 .88rem "DM Sans",sans-serif;transition:.3s ease}
+.hero-btn.primary{color:#21140d;background:linear-gradient(135deg,#f3cfb7,#d59b7d);box-shadow:0 13px 30px rgba(213,155,125,.24)}
+.hero-btn.secondary{color:#ead6c7;background:rgba(35,23,17,.72);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.hero-btn:hover{transform:translateY(-3px)}
+.scroll-cue{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:#aa8d79;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.scroll-cue:after{content:"";display:block;width:1px;height:34px;background:linear-gradient(#d8a98a,transparent);margin:8px auto 0}
 
-/* Soft leaf decoration */
-.leaf{
-    position:fixed;
-    font-size:2.5rem;
-    opacity:0.18;
-    animation:floatLeaf 6s infinite alternate ease-in-out;
-}
+.gallery-wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:8px 20px 70px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 4px 22px}
+.section-heading .small{color:#d8a484;font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.section-heading h2{margin:5px 0 0;font-family:"Playfair Display",serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:600}
+.section-heading p{margin:0;color:var(--muted);font-size:.86rem}
 
-.l1{ top:18%; left:10%; }
-.l2{ top:55%; right:10%; animation-duration:7s; }
-.l3{ bottom:15%; left:20%; animation-duration:8s; }
-
-@keyframes floatLeaf{
-    0%{transform:translateY(0) rotate(0deg);}
-    100%{transform:translateY(-12px) rotate(8deg);}
-}
-
-/* Gallery */
-.gallery{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:25px;
-}
-
-/* Polaroid style */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .photo{
-    background:white;
-    width:170px;
-    padding:12px 12px 28px;
-    border-radius:12px;
-    border:2px solid #e8d4c4;
-    box-shadow:0 8px 20px rgba(0,0,0,0.18);
-    cursor:pointer;
-    transition:0.3s ease;
+  position:relative;min-width:0;padding:7px 7px 13px;border-radius:20px;
+  background:linear-gradient(145deg,rgba(40,27,20,.86),rgba(20,14,11,.82));
+  border:1px solid rgba(229,179,148,.16);box-shadow:var(--shadow);
+  cursor:pointer;overflow:hidden;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease,border-color .3s ease;
 }
+.photo:hover{transform:translateY(-8px);border-color:rgba(229,179,148,.42);box-shadow:0 24px 55px rgba(0,0,0,.4),0 0 28px rgba(229,179,148,.12)}
+.photo.coming-soon{cursor:default}
+.photo.coming-soon:hover{transform:none;border-color:rgba(229,179,148,.16);box-shadow:var(--shadow)}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;transition:transform .65s ease,filter .45s ease}
+.photo:hover img{transform:scale(1.04);filter:saturate(1.06)}
 
-.photo:hover{
-    transform:scale(1.06) rotate(1deg);
-    box-shadow:0 12px 28px rgba(0,0,0,0.22);
+.future-placeholder{
+  width:100%;aspect-ratio:4/3;border-radius:14px;
+  border:1px dashed rgba(229,179,148,.28);
+  background:radial-gradient(circle at 50% 38%,rgba(229,179,148,.10),transparent 38%),rgba(20,14,11,.62);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  color:#e8c4ab;font-size:.78rem;gap:6px;
 }
-
-.photo img{
-    width:100%;
-    border-radius:10px;
+.photo-number{
+  position:absolute;z-index:2;top:15px;left:15px;padding:5px 8px;border-radius:8px;
+  background:rgba(18,12,9,.76);backdrop-filter:blur(8px);color:#f3d2bc;font-size:.63rem;font-weight:700;letter-spacing:.08em;
 }
-
-.caption{
-    font-family:'Dancing Script',cursive;
-    font-size:1.2rem;
-    color:#a56f5c;
-    margin-top:8px;
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 5px 0}
+.month-label{
+  display:inline-block;padding:5px 9px;border-radius:999px;
+  background:rgba(229,179,148,.11);border:1px solid rgba(229,179,148,.22);
+  color:#f0cbb2;font-size:.66rem;font-weight:700;letter-spacing:.04em;
 }
+.open-hint{color:#aa8d79;font-size:.63rem;font-weight:600}
+.caption{padding:7px 5px 1px;color:#ead7c8;font-family:"Dancing Script",cursive;font-size:1.15rem;line-height:1.2}
 
-/* Lightbox */
 #lightbox{
-    position:fixed;
-    top:0; left:0;
-    width:100%; height:100%;
-    background:rgba(0,0,0,0.75);
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:999;
+  position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(12,8,6,.92);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
 }
-
-#lightbox img{
-    max-width:90%;
-    max-height:90%;
-    border-radius:12px;
-    box-shadow:0 0 35px rgba(0,0,0,0.5);
-    animation:pop 0.4s ease;
-}
-
-@keyframes pop{
-    from{opacity:0; transform:scale(0.85);}
-    to{opacity:1; transform:scale(1);}
-}
-
+#lightbox.show{display:flex}
+.lightbox-inner{position:relative;width:min(1050px,94vw);height:min(90vh,850px);display:flex;align-items:center;justify-content:center;margin:auto}
+#lightbox-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;margin:auto;border-radius:18px;box-shadow:0 25px 80px rgba(0,0,0,.6)}
 .close-btn{
-    position:fixed;
-    top:20px;
-    right:25px;
-    font-size:2.4rem;
-    color:white;
-    cursor:pointer;
+  position:absolute;top:12px;right:12px;width:46px;height:46px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.22);border-radius:50%;color:white;background:rgba(26,17,13,.75);
+  font-size:1.8rem;line-height:1;cursor:pointer;z-index:9999;transition:.25s ease;
 }
+.close-btn:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
 
-/* Back button */
+footer{position:relative;z-index:1;padding:10px 20px 44px;text-align:center;color:#9d8270;font-size:.78rem}
 .back-btn{
-    display:inline-block;
-    margin-top:35px;
-    padding:12px 30px;
-    background:#b47964;
-    color:white;
-    text-decoration:none;
-    font-weight:600;
-    border-radius:25px;
-    box-shadow:0 8px 22px rgba(0,0,0,0.3);
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:12px 20px;border-radius:999px;
+  text-decoration:none;color:var(--ink);background:rgba(35,23,17,.76);border:1px solid var(--line);
+  font-size:.82rem;font-weight:700;transition:.3s ease;
 }
-.back-btn:hover{
-    transform:scale(1.05);
+.back-btn:hover{transform:translateY(-3px);border-color:rgba(229,179,148,.48)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+@media(max-width:860px){
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:600px){
+  .hero{min-height:54vh;padding:35px 16px 48px}
+  .hero h1{font-size:clamp(2.6rem,13vw,4.5rem)}
+  .gallery-wrap{padding:6px 12px 54px}
+  .gallery{gap:10px}
+  .photo{padding:5px 5px 9px;border-radius:15px}
+  .photo img,.future-placeholder{border-radius:11px}
+  .caption{font-size:.92rem;padding:5px 3px 0}
+  .month-label{font-size:.57rem;padding:4px 7px}
+  .open-hint{display:none}
+  .photo-number{top:9px;left:9px;font-size:.55rem;padding:4px 6px}
+  .section-heading{display:block}
+  .section-heading p{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hero,.card,.btn-box,.reveal,.fade{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<!-- leaves -->
-<div class="leaf l1">🍃</div>
-<div class="leaf l2">🌿</div>
-<div class="leaf l3">🍂</div>
-
-<h1>Random Daily Photos 🌸</h1>
-<p class="subtitle">The little moments that make you love her even more.</p>
-
-<div class="gallery">
-
-    <!-- SAMPLE — Replace with your images -->
-    <div class="photo" onclick="openLightbox('random1.jpg')">
-        <img src="random/random1.jpg">
-        <div class="caption">Just her 🌼</div>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">✦ Everyday Little Snapshots</div>
+    <h1>Random <em>Moments</em></h1>
+    <p>The unposed, random daily moments that quietly make me love her even more.</p>
+    <div class="hero-actions">
+      <a class="hero-btn primary" href="#memories">Explore memories ↓</a>
+      <a class="hero-btn secondary" href="../gallery.html">← Back to gallery</a>
     </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
 
-    <div class="photo" onclick="openLightbox('random2.jpg')">
-        <img src="random/random2.jpg">
-        <div class="caption">Daily cuteness 🩷</div>
+<main class="gallery-wrap" id="memories">
+  <div class="section-heading">
+    <div>
+      <div class="small">The random archive</div>
+      <h2>Unfiltered everyday cuteness</h2>
     </div>
+    <p>Tap any photo to view it full screen.</p>
+  </div>
 
-    <div class="photo" onclick="openLightbox('random3.jpg')">
-        <img src="random/random3.jpg">
-        <div class="caption">Soft moment ☁️</div>
-    </div>
+  <div class="gallery">
+    <article class="photo" onclick="openLightbox('random/random1.jpg')">
+      <div class="photo-number">#01</div>
+      <img src="random/random1.jpg" alt="Just her" loading="lazy">
+      <div class="card-meta"><span class="month-label">Snap 01</span><span class="open-hint">View ↗</span></div>
+      <div class="caption">Just her 🌼</div>
+    </article>
 
+    <article class="photo" onclick="openLightbox('random/random2.jpg')">
+      <div class="photo-number">#02</div>
+      <img src="random/random2.jpg" alt="Daily cuteness" loading="lazy">
+      <div class="card-meta"><span class="month-label">Snap 02</span><span class="open-hint">View ↗</span></div>
+      <div class="caption">Daily cuteness 🩷</div>
+    </article>
+
+    <article class="photo" onclick="openLightbox('random/random3.jpg')">
+      <div class="photo-number">#03</div>
+      <img src="random/random3.jpg" alt="Soft moment" loading="lazy">
+      <div class="card-meta"><span class="month-label">Snap 03</span><span class="open-hint">View ↗</span></div>
+      <div class="caption">Soft moment ☁️</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#04</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">🌙</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Snap 04</span><span class="open-hint">Soon</span></div>
+      <div class="caption">Sleepy snapshots 🌙</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#05</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">✨</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Snap 05</span><span class="open-hint">Soon</span></div>
+      <div class="caption">Candid laughs ✨</div>
+    </article>
+
+    <article class="photo coming-soon">
+      <div class="photo-number">#06</div>
+      <div class="future-placeholder"><span style="font-size:1.3rem;">🌸</span><span>Coming soon</span></div>
+      <div class="card-meta"><span class="month-label">Snap 06</span><span class="open-hint">Soon</span></div>
+      <div class="caption">Little everyday you 🌸</div>
+    </article>
+  </div>
+</main>
+
+<div id="lightbox" aria-hidden="true" onclick="if(event.target === this) closeLightbox()">
+  <div class="lightbox-inner">
+    <img id="lightbox-img" alt="Random snapshot">
+    <button class="close-btn" type="button" onclick="event.stopPropagation(); closeLightbox()" aria-label="Close photo">&times;</button>
+  </div>
 </div>
 
-<!-- Lightbox -->
-<div id="lightbox" onclick="closeLightbox()">
-    <span class="close-btn">&times;</span>
-    <img id="lightbox-img">
-</div>
+<footer>
+  <a href="../gallery.html" class="back-btn">← Back to Gallery</a>
+  <div>Ordinary snapshots that mean everything to me ✦</div>
+</footer>
 
 <script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
 function openLightbox(src){
-    document.getElementById("lightbox-img").src = src;
-    document.getElementById("lightbox").style.display = "flex";
+  lightboxImg.src = src;
+  lightbox.classList.add("show");
+  lightbox.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
 }
 function closeLightbox(){
-    document.getElementById("lightbox").style.display = "none";
+  lightbox.classList.remove("show");
+  lightbox.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  setTimeout(() => {
+    if(!lightbox.classList.contains("show")) lightboxImg.src = "";
+  }, 200);
 }
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeLightbox();
+});
 </script>
-
-<a href="../gallery.html" class="back-btn">⟵ Back to Gallery</a>
-
 </body>
 </html>

@@ -4,106 +4,167 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open When You Feel Lonely 🤍✨</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#443b30;--accent:#9f8252;--accent2:#c4a36e}
+*{box-sizing:border-box}
+a,a:visited,a:hover,a:active{color:inherit;text-decoration:none}
 body{
-    margin:0;
-    padding:30px;
-    background:linear-gradient(135deg,#e6e6e6,#dcdcdc,#f2f2f2);
-    font-family:'Poppins',sans-serif;
-    text-align:center;
-    color:#5a5a5a;
-
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
+  margin:0;min-height:100vh;overflow-x:hidden;font-family:'DM Sans',sans-serif;color:var(--ink);
+  background:#f6f4ef;text-align:center
 }
-
-.glow{
-    font-size:3rem;
-    color:#d6b98c;
-    text-shadow:0 0 15px rgba(210,180,120,0.5);
-    animation:softGlow 2.5s infinite ease-in-out;
+body:before{
+  content:"";position:fixed;inset:-25%;z-index:-10;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 16%,rgba(225, 208, 178, .34),transparent 28%),
+    radial-gradient(circle at 86% 14%,rgba(218, 214, 206, .30),transparent 28%),
+    radial-gradient(circle at 50% 88%,rgba(240, 226, 198, .26),transparent 30%),
+    radial-gradient(circle at 50% 48%,rgba(255,255,255,.78),transparent 42%);
+  animation:aurora 20s ease-in-out infinite alternate
 }
-@keyframes softGlow{
-    0%{opacity:0.6;}
-    50%{opacity:1;}
-    100%{opacity:0.6;}
-}
+body:after{content:"";position:fixed;inset:0;z-index:-9;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.45),transparent 46%,rgba(255,255,255,.25))}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-3;filter:blur(4px)}
+.orb-one{width:240px;height:240px;left:-130px;top:16%;background:rgba(225, 208, 178, .34);animation:orb1 12s ease-in-out infinite}
+.orb-two{width:290px;height:290px;right:-160px;bottom:8%;background:rgba(218, 214, 206, .30);animation:orb2 15s ease-in-out infinite}
 
-.letter{
-    background:white;
-    padding:25px;
-    margin-top:20px;
-    width:90%;
-    max-width:500px;
-    border-radius:15px;
-    box-shadow:0 10px 25px rgba(80,80,80,0.25);
-    border:1px solid #e4d8c3;
+.page{width:min(100%,760px);margin:auto;padding:20px 22px 60px;position:relative;z-index:1}
+.top{animation:fadeDown .95s cubic-bezier(.2,.8,.2,1) both}
+.signature{
+  width:max-content;margin:4px auto 24px;padding:8px 18px 8px;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid rgba(255,255,255,.65);border-radius:30px;background:rgba(255,255,255,.26);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white;
+  transition:transform .35s ease
 }
+.signature:hover{transform:translateY(-2px)}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.1rem;line-height:1;color:var(--accent);letter-spacing:.5px}
+.signature-heart{font-family:serif;color:var(--accent2);font-size:1rem;margin:0 3px;vertical-align:middle}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
 
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:var(--accent);opacity:.82;font-size:.6rem;font-weight:700;letter-spacing:3.2px;text-transform:uppercase}
+.eyebrow span{width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.eyebrow span:last-child{background:linear-gradient(90deg,var(--accent),transparent)}
 h1{
-    font-family:'Dancing Script',cursive;
-    font-size:2.7rem;
-    color:#b79966;
+  margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(2.9rem,7.2vw,4.7rem);
+  line-height:.92;font-weight:600;color:var(--ink);letter-spacing:-1.2px
+}
+h1 em{
+  font-style:italic;font-weight:500;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
 }
 
-p{
-    line-height:1.7;
-    font-size:1.05rem;
+.letter-card{
+  position:relative;margin:26px auto 0;padding:34px 30px 30px;max-width:640px;
+  border:1px solid rgba(255,255,255,.84);border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.32));
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 22px 54px rgba(72,49,65,.09),inset 0 1px 0 white;
+  animation:cardIn .9s .1s cubic-bezier(.2,.8,.2,1) both
 }
+.letter-card:before{
+  content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)
+}
+.letter-icon{
+  width:58px;height:58px;margin:0 auto 20px;display:grid;place-items:center;
+  border-radius:18px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 10px 24px rgba(72,49,65,.07);font-size:1.6rem
+}
+.letter-body p{margin:0 0 18px;font-size:1rem;line-height:1.85;color:var(--ink)}
+.letter-body p:last-child{margin-bottom:0}
+.letter-body p.highlight{
+  padding:14px 18px;border-radius:18px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.82);
+  font-family:'Cormorant Garamond',serif;font-size:1.34rem;font-weight:600;line-height:1.45;color:var(--accent)
+}
+.closing-sig{margin-top:22px;font-family:'Parisienne',cursive;font-size:1.6rem;color:var(--accent)}
 
-.back{
-    display:inline-block;
-    margin-top:25px;
-    padding:12px 25px;
-    background:#b79966;
-    color:white;
-    text-decoration:none;
-    border-radius:20px;
-    font-weight:600;
+.bottom-navigation{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+.nav-side{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 21px;border:1px solid rgba(255,255,255,.8);
+  border-radius:999px;background:rgba(255,255,255,.38);color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.3px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px rgba(72,49,65,.07),inset 0 1px 0 white;transition:.35s ease
+}
+.nav-back{
+  width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.42);color:var(--accent);font-size:.85rem;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px rgba(72,49,65,.07),inset 0 1px 0 white;transition:.35s ease
+}
+.nav-side:hover,.nav-back:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(72,49,65,.12)}
+
+.floating-symbol{position:fixed;bottom:-25px;z-index:0;color:var(--accent);opacity:0;pointer-events:none;animation:floatUp linear forwards}
+
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.09)}}
+@keyframes orb1{50%{transform:translate(42px,-22px) scale(1.08)}}
+@keyframes orb2{50%{transform:translate(-38px,18px) scale(.94)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}12%{opacity:.22}100%{transform:translateY(-110vh) rotate(18deg) scale(1.25);opacity:0}}
+
+@media(max-width:600px){
+  .page{padding:15px 14px 48px}
+  .signature{margin:3px auto 20px;padding:7px 15px 7px}.signature-name{font-size:1.82rem}
+  .eyebrow{font-size:.5rem;letter-spacing:2.4px}
+  h1{font-size:clamp(2.55rem,12vw,3.9rem)}
+  .letter-card{padding:24px 18px 22px;border-radius:24px}
+  .letter-body p{font-size:.94rem;line-height:1.78}
+  .letter-body p.highlight{font-size:1.22rem;padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .letter-card,.top{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
-
 <body>
+<div class="ambient-orb orb-one"></div>
+<div class="ambient-orb orb-two"></div>
 
-<div class="glow">✨</div>
+<main class="page">
+  <header class="top">
+    <a href="../../index.html" class="signature" aria-label="Back to home">
+      <span class="signature-name">Bugu</span><span class="signature-heart">♥</span><span class="signature-name">Pugu</span>
+      <span class="signature-line"></span>
+    </a>
+    <div class="eyebrow"><span></span> Open When · Always beside you <span></span></div>
+    <h1>When You Feel <em>Lonely</em> ✨</h1>
+  </header>
 
-<div class="letter">
-<h1>When You Feel Lonely 🤍✨</h1>
+  <article class="letter-card">
+    <div class="letter-icon">🕊</div>
+    <div class="letter-body">
+      <p>Loneliness hurts…<br>It’s quiet… heavy…<br>And I wish more than anything<br>that I could sit beside you right now.</p>
+      <p>But listen carefully:<br>You are not alone.<br>Not even for a second.</p>
+      <p class="highlight">My heart is holding yours<br>no matter the distance.</p>
+      <p>Whenever loneliness comes…<br>close your eyes and imagine<br>my arms around you.<br>Because that's exactly where you belong.</p>
+    </div>
+    <div class="closing-sig">Always yours, Pugu</div>
+  </article>
 
-<p>
-Loneliness hurts…  
-It’s quiet… heavy…  
-And I wish more than anything  
-that I could sit beside you right now.
-</p>
+  <div class="bottom-navigation">
+    <a class="nav-side" href="../open_when.html">← Open When</a>
+    <a class="nav-back" href="../../index.html" aria-label="Back to home">🏡</a>
+    <a class="nav-side" href="../../emotional_support.html">All Support</a>
+  </div>
+</main>
 
-<p>
-But listen carefully:  
-You are not alone.  
-Not even for a second.
-</p>
+<script>
 
-<p style="font-weight:600;">
-My heart is holding yours  
-no matter the distance.
-</p>
-
-<p>
-Whenever loneliness comes…  
-close your eyes and imagine  
-my arms around you.  
-Because that's exactly where you belong.
-</p>
-</div>
-
-<a href="../open_when.html" class="back">← Back</a>
-
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const syms = ["✨", "♡", "✦"];
+  function spawnFloat(){
+    const el = document.createElement("span");
+    el.className = "floating-symbol";
+    el.textContent = syms[Math.floor(Math.random()*syms.length)];
+    el.style.left = (Math.random()*100)+"vw";
+    el.style.animationDuration = (8+Math.random()*8)+"s";
+    el.style.fontSize = (9+Math.random()*10)+"px";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 17000);
+  }
+  for(let i=0;i<5;i++) setTimeout(spawnFloat, i*700);
+  setInterval(spawnFloat, 2600);
+}
+</script>
 </body>
 </html>

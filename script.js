@@ -7,23 +7,25 @@ window.addEventListener("beforeinstallprompt", (e) => {
     deferredPrompt = e;
 
     // Show install banner
-    banner.style.display = "block";
+    if (banner) banner.style.display = "block";
 });
 
 // When banner is clicked → show install prompt
-banner.addEventListener("click", async () => {
-    if (!deferredPrompt) return;
+if (banner) {
+    banner.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
 
-    banner.style.display = "none"; // hide banner
-    deferredPrompt.prompt();
+        banner.style.display = "none"; // hide banner
+        deferredPrompt.prompt();
 
-    const choice = await deferredPrompt.userChoice;
-    if (choice.outcome === "accepted") {
-        console.log("User installed app");
-    }
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === "accepted") {
+            console.log("User installed app");
+        }
 
-    deferredPrompt = null;
-});
+        deferredPrompt = null;
+    });
+}
 
 // Service worker update popup handler
 if ("serviceWorker" in navigator) {

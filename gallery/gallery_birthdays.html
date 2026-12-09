@@ -346,6 +346,17 @@ body:after{background:#ffd4a8;right:-180px;bottom:8%}
     border-radius:14px;
     transition:transform .6s ease,filter .5s ease;
 }
+.future-placeholder{
+    width:100%;
+    aspect-ratio:4/3;
+    border-radius:14px;
+    border:1px dashed rgba(216,93,145,.25);
+    background:linear-gradient(145deg,rgba(255,235,244,.9),rgba(255,214,232,.75));
+    display:grid;
+    place-items:center;
+    color:#a66a84;
+    font-size:1.4rem;
+}
 .photo:hover img{transform:scale(1.035);filter:saturate(1.05)}
 
 .caption{
@@ -445,8 +456,6 @@ body:after{background:#ffd4a8;right:-180px;bottom:8%}
 .close-btn:hover{
     background:rgba(255,255,255,.20);
     transform:scale(1.08) rotate(90deg);
-}
-.close-btn:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
 }
 @keyframes zoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
@@ -588,9 +597,9 @@ footer{
             <span class="year-pill">Chapter 03</span>
         </div>
         <div class="gallery">
-            <div class="photo"><img src="birthday/birthday7.jpg" alt="3rd birthday photo 1" loading="lazy"><div class="caption">A new memory ✨</div></div>
-            <div class="photo"><img src="birthday/birthday8.jpg" alt="3rd birthday photo 2" loading="lazy"><div class="caption">Another beautiful moment 💗</div></div>
-            <div class="photo"><img src="birthday/birthday9.jpg" alt="3rd birthday photo 3" loading="lazy"><div class="caption">Birthday memories 🎂</div></div>
+            <div class="photo"><div class="future-placeholder">🎁</div><div class="caption">A new memory ✨</div></div>
+            <div class="photo"><div class="future-placeholder">💗</div><div class="caption">Another beautiful moment 💗</div></div>
+            <div class="photo"><div class="future-placeholder">🎂</div><div class="caption">Birthday memories 🎂</div></div>
         </div>
     </section>
 
@@ -606,9 +615,9 @@ footer{
             <span class="year-pill">Chapter 04</span>
         </div>
         <div class="gallery">
-            <div class="photo"><img src="birthday/birthday10.jpg" alt="4th birthday photo 1" loading="lazy"><div class="caption">A future memory ✨</div></div>
-            <div class="photo"><img src="birthday/birthday11.jpg" alt="4th birthday photo 2" loading="lazy"><div class="caption">A future smile 💕</div></div>
-            <div class="photo"><img src="birthday/birthday12.jpg" alt="4th birthday photo 3" loading="lazy"><div class="caption">Another chapter 🎀</div></div>
+            <div class="photo"><div class="future-placeholder">✨</div><div class="caption">A future memory ✨</div></div>
+            <div class="photo"><div class="future-placeholder">💕</div><div class="caption">A future smile 💕</div></div>
+            <div class="photo"><div class="future-placeholder">🎀</div><div class="caption">Another chapter 🎀</div></div>
         </div>
     </section>
 
@@ -624,9 +633,9 @@ footer{
             <span class="year-pill">Chapter 05</span>
         </div>
         <div class="gallery">
-            <div class="photo"><img src="birthday/birthday13.jpg" alt="5th birthday photo 1" loading="lazy"><div class="caption">A memory waiting ✨</div></div>
-            <div class="photo"><img src="birthday/birthday14.jpg" alt="5th birthday photo 2" loading="lazy"><div class="caption">A special moment 💗</div></div>
-            <div class="photo"><img src="birthday/birthday15.jpg" alt="5th birthday photo 3" loading="lazy"><div class="caption">Forever to remember 🎂</div></div>
+            <div class="photo"><div class="future-placeholder">✨</div><div class="caption">A memory waiting ✨</div></div>
+            <div class="photo"><div class="future-placeholder">💗</div><div class="caption">A special moment 💗</div></div>
+            <div class="photo"><div class="future-placeholder">🎂</div><div class="caption">Forever to remember 🎂</div></div>
         </div>
     </section>
 </main>

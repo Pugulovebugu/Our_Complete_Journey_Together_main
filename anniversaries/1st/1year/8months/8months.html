@@ -228,6 +228,22 @@ container.appendChild(div);
 
 function hideAll8thPages(){
   document.getElementById('eightFlow').style.display='none';
+  const r = document.getElementById('reasonsPage');
+  const p = document.getElementById('promisesPage');
+  if (r) r.style.display = 'none';
+  if (p) p.style.display = 'none';
+}
+
+function backTo8th(){
+  const r = document.getElementById('reasonsPage');
+  const p = document.getElementById('promisesPage');
+  if (r) r.style.display = 'none';
+  if (p) p.style.display = 'none';
+  const section = document.getElementById('eightFlow');
+  if (section) {
+    section.style.display = 'flex';
+    section.scrollIntoView({behavior:'smooth', block:'start'});
+  }
 }
 
 function open8th(){
@@ -244,7 +260,6 @@ function open8th(){
     block:'start'
   });
 }
- document.getElementById('eightFlow').scrollIntoView({behavior:'smooth'});
 
 function nextEight(){
 

@@ -8,7 +8,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Pacifico&display=swap" rel="stylesheet">
 
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="../../../../manifest.json">
 <meta name="theme-color" content="#ff4f9a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 
@@ -305,9 +305,7 @@ function closeSecret(){document.getElementById('secretLetter').style.display='no
 
 /* offline */
 if('serviceWorker'in navigator){
-  const sw=`self.addEventListener('install',e=>{e.waitUntil(caches.open('bugu-v2').then(c=>c.addAll(['./'])))});
-  self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});`;
-  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw])));
+  navigator.serviceWorker.register("../../../../service-worker.js").catch(()=>{});
 }
 </script>
 </body>

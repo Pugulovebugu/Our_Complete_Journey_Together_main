@@ -1457,4 +1457,4 @@ function createForeverExplosion() {
 })();
 
 /* Bottom month navigation */
-(()=>{const p=document.getElementById('previousMonthBtn'),b=document.getElementById('backBtn');if(p)p.addEventListener('click',()=>{const m=location.pathname.match(/(?:month[-_]?)(\d+)(?:\.html)?$/i)||location.pathname.match(/(?:^|\/)(\d+)[-_]?month(?:\.html)?$/i);if(m&&+m[1]>1){location.href=`month-${+m[1]-1}.html`;return}if(history.length>1)history.back()});if(b)b.addEventListener('click',()=>history.length>1?history.back():location.href='index.html')})();
+(()=>{const p=document.getElementById('previousMonthBtn'),b=document.getElementById('backBtn');if(p)p.addEventListener('click',()=>{const m=location.pathname.match(/(?:month[-_]?)(\d+)(?:\.html)?$/i)||location.pathname.match(/(?:^|\/)(\d+)[-_]?month(?:\.html)?$/i);if(m&&+m[1]===13){location.href='../../../../1st/1year/12month.html';return}if(m&&+m[1]>1){location.href=`${+m[1]-1}month.html`;return}if(history.length>1)history.back()});if(b)b.addEventListener('click',()=>history.length>1?history.back():location.href='../../../2year_anniversary.html')})();

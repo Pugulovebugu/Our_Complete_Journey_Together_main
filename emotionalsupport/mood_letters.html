@@ -4,83 +4,213 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mood Letters 💗</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#3a3038;--muted:#927d89;--pink:#c85a91}
+*{box-sizing:border-box}
+a,a:visited,a:hover,a:active{color:inherit;text-decoration:none}
 body{
-    margin:0;
-    padding:30px;
-    background:linear-gradient(135deg,#fff1fa,#ffe8f5,#fff5fb);
-    background-size:250% 250%;
-    animation:bgShift 12s infinite alternate;
-    font-family:'Poppins',sans-serif;
-    text-align:center;
-    color:#8c4a71;
+  margin:0;min-height:100vh;overflow-x:hidden;font-family:'DM Sans',sans-serif;color:var(--ink);
+  background:#f7f2f6;text-align:center
 }
-@keyframes bgShift{
-    from{background-position:left;}
-    to{background-position:right;}
+body:before{
+  content:"";position:fixed;inset:-25%;z-index:-10;pointer-events:none;
+  background:
+    radial-gradient(circle at 14% 18%,rgba(255,132,190,.30),transparent 24%),
+    radial-gradient(circle at 86% 12%,rgba(146,129,229,.27),transparent 25%),
+    radial-gradient(circle at 88% 82%,rgba(110,178,228,.24),transparent 24%),
+    radial-gradient(circle at 18% 88%,rgba(255,186,126,.22),transparent 22%),
+    radial-gradient(circle at 50% 48%,rgba(255,255,255,.78),transparent 40%);
+  animation:aurora 20s ease-in-out infinite alternate
 }
+body:after{content:"";position:fixed;inset:0;z-index:-9;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.46),transparent 45%,rgba(255,255,255,.25))}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-3;filter:blur(4px)}
+.orb-one{width:240px;height:240px;left:-140px;top:16%;background:rgba(241,113,176,.15);animation:orb1 12s ease-in-out infinite}
+.orb-two{width:300px;height:300px;right:-170px;bottom:6%;background:rgba(111,143,222,.14);animation:orb2 15s ease-in-out infinite}
+.orb-three{width:150px;height:150px;right:14%;top:26%;background:rgba(232,160,120,.10);animation:orb3 11s ease-in-out infinite}
 
+.page{width:min(100%,920px);margin:auto;padding:20px 28px 62px;position:relative;z-index:1}
+.top{animation:fadeDown 1s cubic-bezier(.2,.8,.2,1) both}
+.signature{
+  width:max-content;margin:4px auto 28px;padding:8px 18px 8px;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid rgba(255,255,255,.62);border-radius:30px;background:rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white;
+  transition:transform .35s ease,box-shadow .35s ease
+}
+.signature:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(84,51,73,.1)}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.15rem;line-height:1;color:#b64f83;letter-spacing:.5px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
+.signature-heart{font-family:serif;color:#d56b9d;font-size:1rem;margin:0 3px;vertical-align:middle}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
+
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.61rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
+.eyebrow span{width:28px;height:1px;background:linear-gradient(90deg,transparent,#c886a5)}
+.eyebrow span:last-child{background:linear-gradient(90deg,#c886a5,transparent)}
 h1{
-    font-family:'Dancing Script',cursive;
-    font-size:3rem;
-    color:#ff7abf;
-    margin-bottom:10px;
-    text-shadow:0 0 12px rgba(255,100,180,0.35);
+  margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,5.8rem);
+  line-height:.88;font-weight:600;color:#352b32;letter-spacing:-1.7px
 }
+h1 em{
+  font-style:italic;font-weight:500;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;
+  animation:gradientShift 7s ease-in-out infinite alternate
+}
+.subtitle{max-width:590px;margin:17px auto 0;color:#8d7984;font-size:.9rem;line-height:1.85}
 
-p{
-    opacity:0.7;
+.support-grid{
+  margin:44px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;text-align:left
 }
+.support-card{
+  position:relative;min-height:132px;padding:22px 24px;overflow:hidden;display:flex;align-items:center;gap:17px;
+  border:1px solid rgba(255,255,255,.78);border-radius:27px;
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 20px 50px rgba(72,49,65,.08),inset 0 1px 0 white;
+  opacity:0;animation:cardIn .8s cubic-bezier(.2,.8,.2,1) forwards;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s
+}
+.support-card:before{
+  content:"";position:absolute;inset:-90%;background:linear-gradient(105deg,transparent 46%,rgba(255,255,255,.66) 50%,transparent 54%);
+  transform:translateX(-38%) rotate(10deg);transition:transform 1s ease;pointer-events:none
+}
+.support-card:after{
+  content:"";position:absolute;width:180px;height:180px;right:-95px;bottom:-95px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(238,123,174,.18),rgba(126,119,213,.11));transition:transform .6s ease
+}
+.support-card:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 28px 64px rgba(72,49,65,.14),inset 0 1px 0 white;border-color:rgba(255,255,255,.96)}
+.support-card:hover:before{transform:translateX(38%) rotate(10deg)}
+.support-card:hover:after{transform:scale(1.42)}
+.support-icon{
+  position:relative;z-index:2;width:54px;height:54px;min-width:54px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.84);border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,225,240,.88),rgba(225,219,250,.68));
+  box-shadow:0 10px 25px rgba(94,64,82,.07);font-size:1.35rem;transition:.45s cubic-bezier(.2,.8,.2,1)
+}
+.support-card:nth-child(even) .support-icon{background:linear-gradient(135deg,rgba(222,237,255,.9),rgba(229,220,249,.75))}
+.support-card:hover .support-icon{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.card-copy{position:relative;z-index:2;padding-right:18px}
+.card-label{color:#a98193;font-size:.5rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.card-title{margin:5px 0 2px;font-family:'Cormorant Garamond',serif;font-size:1.52rem;line-height:1.06;font-weight:600;color:#493941}
+.card-arrow{position:absolute;right:22px;bottom:19px;z-index:3;color:#ae638b;font-size:1rem;transition:.4s}
+.support-card:hover .card-arrow{transform:translate(4px,-4px)}
 
-/* Buttons */
-.option{
-    display:block;
-    margin:18px auto;
-    padding:14px 28px;
-    width:80%;
-    max-width:300px;
-    background:#ffc8e8;
-    color:#6f3557;
-    text-decoration:none;
-    border-radius:20px;
-    font-weight:600;
-    transition:0.3s;
-    box-shadow:0 10px 25px rgba(255,160,200,0.25);
-}
-.option:hover{
-    transform:scale(1.05);
-}
+.c1{animation-delay:.14s}.c2{animation-delay:.22s}.c3{animation-delay:.30s}
+.c4{animation-delay:.38s}.c5{animation-delay:.46s}.c6{animation-delay:.54s}
 
-/* Back */
-.back{
-    display:inline-block;
-    margin-top:25px;
-    padding:12px 28px;
-    background:#ff7abf;
-    color:white;
-    text-decoration:none;
-    border-radius:22px;
-    font-weight:600;
+.bottom-navigation{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:34px}
+.nav-side{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border:1px solid rgba(255,255,255,.78);
+  border-radius:999px;background:rgba(255,255,255,.32);color:#9a7085;font-size:.72rem;font-weight:700;letter-spacing:.35px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(72,49,65,.06),inset 0 1px 0 white;transition:.35s ease
+}
+.nav-back{
+  width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.78);border-radius:50%;background:rgba(255,255,255,.36);color:#8e6680;font-size:.85rem;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(72,49,65,.06),inset 0 1px 0 white;transition:.35s ease
+}
+.nav-side:hover,.nav-back:hover{transform:translateY(-3px);color:#b64f83;box-shadow:0 16px 36px rgba(72,49,65,.11)}
+
+.floating-symbol{position:fixed;bottom:-25px;z-index:0;color:#cf709d;opacity:0;pointer-events:none;animation:floatUp linear forwards;filter:drop-shadow(0 4px 8px rgba(190,90,137,.14))}
+
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.09)}}
+@keyframes orb1{50%{transform:translate(42px,-22px) scale(1.08)}}
+@keyframes orb2{50%{transform:translate(-38px,18px) scale(.94)}}
+@keyframes orb3{50%{transform:translate(-24px,30px) scale(1.1)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gradientShift{from{background-position:0% center}to{background-position:100% center}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}12%{opacity:.20}100%{transform:translateY(-110vh) rotate(18deg) scale(1.25);opacity:0}}
+
+@media(max-width:720px){
+  .page{padding:15px 14px 48px}
+  .signature{margin:3px auto 24px;padding:7px 15px 7px}.signature-name{font-size:1.85rem}
+  .eyebrow{font-size:.52rem;letter-spacing:2.7px;gap:7px}.eyebrow span{width:18px}
+  h1{font-size:clamp(3.1rem,14vw,4.8rem);letter-spacing:-1.4px}
+  .subtitle{font-size:.79rem;line-height:1.75;margin-top:15px}
+  .support-grid{grid-template-columns:1fr;gap:14px;margin-top:34px}
+  .support-card{min-height:104px;padding:18px 20px;border-radius:22px}
+  .support-icon{width:46px;height:46px;min-width:46px;border-radius:14px;font-size:1.12rem}
+  .card-title{font-size:1.36rem}
+  .nav-side{padding:11px 18px;font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .support-card{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
-
 <body>
+<div class="ambient-orb orb-one"></div>
+<div class="ambient-orb orb-two"></div>
+<div class="ambient-orb orb-three"></div>
 
-<h1>Mood Letters 💗</h1>
-<p>Choose the one your heart needs the most.</p>
+<main class="page">
+  <header class="top">
+    <a href="../index.html" class="signature" aria-label="Back to home">
+      <span class="signature-name">Bugu</span><span class="signature-heart">♥</span><span class="signature-name">Pugu</span>
+      <span class="signature-line"></span>
+    </a>
+    <div class="eyebrow"><span></span> For every feeling <span></span></div>
+    <h1>Mood <em>Letters</em> 💗</h1>
+    <p class="subtitle">Choose the letter your heart needs the most right now.</p>
+  </header>
 
-<a class="option" href="mood/mood_cry.html">When you're crying 💧</a>
-<a class="option" href="mood/mood_unlovable.html">When you feel unlovable 🤍</a>
-<a class="option" href="mood/mood_overwhelmed.html">When you're overwhelmed 🌈</a>
-<a class="option" href="mood/mood_distant.html">When you feel distant 🌙</a>
-<a class="option" href="mood/mood_stressed.html">When you're stressed 🌿</a>
-<a class="option" href="mood/mood_hope.html">When you're losing hope ✨</a>
+  <section class="support-grid" aria-label="Mood letters">
+    <a class="support-card c1" href="mood/mood_cry.html">
+      <div class="support-icon">💧</div>
+      <div class="card-copy"><span class="card-label">Mood 01</span><div class="card-title">When you're crying</div></div>
+      <span class="card-arrow">↗</span>
+    </a>
+    <a class="support-card c2" href="mood/mood_unlovable.html">
+      <div class="support-icon">🤍</div>
+      <div class="card-copy"><span class="card-label">Mood 02</span><div class="card-title">When you feel unlovable</div></div>
+      <span class="card-arrow">↗</span>
+    </a>
+    <a class="support-card c3" href="mood/mood_overwhelmed.html">
+      <div class="support-icon">🌈</div>
+      <div class="card-copy"><span class="card-label">Mood 03</span><div class="card-title">When you're overwhelmed</div></div>
+      <span class="card-arrow">↗</span>
+    </a>
+    <a class="support-card c4" href="mood/mood_distant.html">
+      <div class="support-icon">🌙</div>
+      <div class="card-copy"><span class="card-label">Mood 04</span><div class="card-title">When you feel distant</div></div>
+      <span class="card-arrow">↗</span>
+    </a>
+    <a class="support-card c5" href="mood/mood_stressed.html">
+      <div class="support-icon">🌿</div>
+      <div class="card-copy"><span class="card-label">Mood 05</span><div class="card-title">When you're stressed</div></div>
+      <span class="card-arrow">↗</span>
+    </a>
+    <a class="support-card c6" href="mood/mood_hope.html">
+      <div class="support-icon">✨</div>
+      <div class="card-copy"><span class="card-label">Mood 06</span><div class="card-title">When you're losing hope</div></div>
+      <span class="card-arrow">↗</span>
+    </a>
+  </section>
 
-<a href="../emotional_support.html" class="back">← Home</a>
+  <div class="bottom-navigation">
+    <a class="nav-side" href="../emotional_support.html">← Emotional Support</a>
+    <a class="nav-back" href="../index.html" aria-label="Back to home">🏡</a>
+  </div>
+</main>
 
+<script>
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const symbols = ['♥','♡','✦','·'];
+  function createFloat(){
+    const el = document.createElement('span');
+    el.className = 'floating-symbol';
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = (Math.random()*100)+'vw';
+    el.style.animationDuration = (8+Math.random()*8)+'s';
+    el.style.animationDelay = (Math.random()*2)+'s';
+    el.style.fontSize = (8+Math.random()*10)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 18000);
+  }
+  for(let i=0;i<7;i++) setTimeout(createFloat, i*650);
+  setInterval(createFloat, 2600);
+})();
+</script>
 </body>
 </html>
