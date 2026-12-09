@@ -433,7 +433,7 @@
 
   // Hide floating pill cleanly when a photo lightbox/viewer overlay is open
   function syncOverlayVisibility() {
-    const lb = document.querySelector("#lightbox.active, #viewer.active, .lb-backdrop.open, .fullscreen-view.show, .fullscreen-view.active");
+    const lb = document.querySelector("#jlbOverlay.open, #lightbox.active, #viewer.active, .lb-backdrop.open, .fullscreen-view.show, .fullscreen-view.active");
     const rawLb = document.querySelector("#lightbox");
     const rawVisible = rawLb && getComputedStyle(rawLb).display !== "none";
     const intro = document.querySelector("#cinematicIntro");
@@ -443,4 +443,12 @@
   const obs = new MutationObserver(syncOverlayVisibility);
   obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "style"] });
   syncOverlayVisibility();
+
+  // Load shared photo lightbox on photo/memory pages (skipped cleanly on Love Book / existing multi-lightboxes)
+  if (!document.getElementById("bookStage") && !document.getElementById("jlbOverlay")) {
+    const lbScript = document.createElement("script");
+    lbScript.src = u("site-lightbox.js?v=20261209g");
+    lbScript.defer = true;
+    document.body.appendChild(lbScript);
+  }
 })();

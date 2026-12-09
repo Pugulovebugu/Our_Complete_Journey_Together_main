@@ -873,28 +873,28 @@ function openGift(){
 const memoryPhotos = [
 
   {
-    src: "photos/memory1.jpg",
+    src: "photos/memory1.webp",
     number: "01",
     title: "The Beginning",
     subtitle: "22 JULY 2025"
   },
 
   {
-    src: "photos/memory2.jpg",
+    src: "photos/memory2.webp",
     number: "02",
     title: "Your Smile",
     subtitle: "THE LITTLE THING"
   },
 
   {
-    src: "photos/memory3.jpg",
+    src: "photos/memory3.webp",
     number: "03",
     title: "Us",
     subtitle: "JUST US"
   },
 
   {
-    src: "photos/memory4.jpg",
+    src: "photos/memory4.webp",
     number: "04",
     title: "Favourite Day",
     subtitle: "A DAY TO REMEMBER"

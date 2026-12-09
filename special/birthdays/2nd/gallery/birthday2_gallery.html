@@ -182,18 +182,18 @@ h1 em{
   </header>
 
   <section class="gallery" aria-label="2nd Birthday photo gallery">
-    <div class="photo" onclick="openViewer(0)"><div class="photo-media"><span class="photo-num">01</span><img src="photos/bday1.jpg" alt="Birthday memory 1" loading="lazy"></div><div class="caption">A little moment 💜</div></div>
-    <div class="photo" onclick="openViewer(1)"><div class="photo-media"><span class="photo-num">02</span><img src="photos/bday2.jpg" alt="Birthday memory 2" loading="lazy"></div><div class="caption">Sweet memories ✨</div></div>
-    <div class="photo" onclick="openViewer(2)"><div class="photo-media"><span class="photo-num">03</span><img src="photos/bday3.jpg" alt="Birthday memory 3" loading="lazy"></div><div class="caption">Worth remembering 🌷</div></div>
-    <div class="photo" onclick="openViewer(3)"><div class="photo-media"><span class="photo-num">04</span><img src="photos/bday4.jpg" alt="Birthday memory 4" loading="lazy"></div><div class="caption">Beautiful day 💫</div></div>
-    <div class="photo" onclick="openViewer(4)"><div class="photo-media"><span class="photo-num">05</span><img src="photos/bday5.jpg" alt="Birthday memory 5" loading="lazy"></div><div class="caption">For the scrapbook 💜</div></div>
-    <div class="photo" onclick="openViewer(5)"><div class="photo-media"><span class="photo-num">06</span><img src="photos/bday6.jpg" alt="Birthday memory 6" loading="lazy"></div><div class="caption">Keep this one ✨</div></div>
-    <div class="photo" onclick="openViewer(6)"><div class="photo-media"><span class="photo-num">07</span><img src="photos/bday7.jpg" alt="Birthday memory 7" loading="lazy"></div><div class="caption">Happy little memories 🌸</div></div>
-    <div class="photo" onclick="openViewer(7)"><div class="photo-media"><span class="photo-num">08</span><img src="photos/bday8.jpg" alt="Birthday memory 8" loading="lazy"></div><div class="caption">Birthday girl 💜</div></div>
-    <div class="photo" onclick="openViewer(8)"><div class="photo-media"><span class="photo-num">09</span><img src="photos/bday9.jpg" alt="Birthday memory 9" loading="lazy"></div><div class="caption">Just my cutie ✦</div></div>
-    <div class="photo" onclick="openViewer(9)"><div class="photo-media"><span class="photo-num">10</span><img src="photos/bday10.jpg" alt="Birthday memory 10" loading="lazy"></div><div class="caption">One more memory 🌷</div></div>
-    <div class="photo" onclick="openViewer(10)"><div class="photo-media"><span class="photo-num">11</span><img src="photos/bday11.jpg" alt="Birthday memory 11" loading="lazy"></div><div class="caption">A day to remember 💫</div></div>
-    <div class="photo" onclick="openViewer(11)"><div class="photo-media"><span class="photo-num">12</span><img src="photos/bday12.jpg" alt="Birthday memory 12" loading="lazy"></div><div class="caption">Another page 💜</div></div>
+    <div class="photo" onclick="openViewer(0)"><div class="photo-media"><span class="photo-num">01</span><img src="photos/bday1.webp" alt="Birthday memory 1" loading="lazy"></div><div class="caption">A little moment 💜</div></div>
+    <div class="photo" onclick="openViewer(1)"><div class="photo-media"><span class="photo-num">02</span><img src="photos/bday2.webp" alt="Birthday memory 2" loading="lazy"></div><div class="caption">Sweet memories ✨</div></div>
+    <div class="photo" onclick="openViewer(2)"><div class="photo-media"><span class="photo-num">03</span><img src="photos/bday3.webp" alt="Birthday memory 3" loading="lazy"></div><div class="caption">Worth remembering 🌷</div></div>
+    <div class="photo" onclick="openViewer(3)"><div class="photo-media"><span class="photo-num">04</span><img src="photos/bday4.webp" alt="Birthday memory 4" loading="lazy"></div><div class="caption">Beautiful day 💫</div></div>
+    <div class="photo" onclick="openViewer(4)"><div class="photo-media"><span class="photo-num">05</span><img src="photos/bday5.webp" alt="Birthday memory 5" loading="lazy"></div><div class="caption">For the scrapbook 💜</div></div>
+    <div class="photo" onclick="openViewer(5)"><div class="photo-media"><span class="photo-num">06</span><img src="photos/bday6.webp" alt="Birthday memory 6" loading="lazy"></div><div class="caption">Keep this one ✨</div></div>
+    <div class="photo" onclick="openViewer(6)"><div class="photo-media"><span class="photo-num">07</span><img src="photos/bday7.webp" alt="Birthday memory 7" loading="lazy"></div><div class="caption">Happy little memories 🌸</div></div>
+    <div class="photo" onclick="openViewer(7)"><div class="photo-media"><span class="photo-num">08</span><img src="photos/bday8.webp" alt="Birthday memory 8" loading="lazy"></div><div class="caption">Birthday girl 💜</div></div>
+    <div class="photo" onclick="openViewer(8)"><div class="photo-media"><span class="photo-num">09</span><img src="photos/bday9.webp" alt="Birthday memory 9" loading="lazy"></div><div class="caption">Just my cutie ✦</div></div>
+    <div class="photo" onclick="openViewer(9)"><div class="photo-media"><span class="photo-num">10</span><img src="photos/bday10.webp" alt="Birthday memory 10" loading="lazy"></div><div class="caption">One more memory 🌷</div></div>
+    <div class="photo" onclick="openViewer(10)"><div class="photo-media"><span class="photo-num">11</span><img src="photos/bday11.webp" alt="Birthday memory 11" loading="lazy"></div><div class="caption">A day to remember 💫</div></div>
+    <div class="photo" onclick="openViewer(11)"><div class="photo-media"><span class="photo-num">12</span><img src="photos/bday12.webp" alt="Birthday memory 12" loading="lazy"></div><div class="caption">Another page 💜</div></div>
   </section>
 
   <div class="bottom-navigation">
@@ -207,7 +207,7 @@ h1 em{
   <div class="viewer-box" onclick="event.stopPropagation()">
     <div class="viewer-card">
       <button class="close" type="button" onclick="closeViewer()" aria-label="Close">×</button>
-      <img id="viewer-img" src="" alt="Expanded birthday memory">
+      <img id="viewer-img" src="" alt="Expanded birthday memory" loading="lazy" decoding="async">
     </div>
     <div class="viewer-caption" id="viewerCaption"></div>
     <div class="viewer-controls">
@@ -220,18 +220,18 @@ h1 em{
 
 <script>
 const items = [
-  { src: "photos/bday1.jpg", caption: "A little moment 💜" },
-  { src: "photos/bday2.jpg", caption: "Sweet memories ✨" },
-  { src: "photos/bday3.jpg", caption: "Forever worth remembering 🌷" },
-  { src: "photos/bday4.jpg", caption: "Another beautiful day 💫" },
-  { src: "photos/bday5.jpg", caption: "One for the scrapbook 💜" },
-  { src: "photos/bday6.jpg", caption: "A memory to keep ✨" },
-  { src: "photos/bday7.jpg", caption: "Happy little memories 🌸" },
-  { src: "photos/bday8.jpg", caption: "A page from our story 💜" },
-  { src: "photos/bday9.jpg", caption: "Just us ✦" },
-  { src: "photos/bday10.jpg", caption: "One more memory 🌷" },
-  { src: "photos/bday11.jpg", caption: "A day to remember 💫" },
-  { src: "photos/bday12.jpg", caption: "Another page 💜" }
+  { src: "photos/bday1.webp", caption: "A little moment 💜" },
+  { src: "photos/bday2.webp", caption: "Sweet memories ✨" },
+  { src: "photos/bday3.webp", caption: "Forever worth remembering 🌷" },
+  { src: "photos/bday4.webp", caption: "Another beautiful day 💫" },
+  { src: "photos/bday5.webp", caption: "One for the scrapbook 💜" },
+  { src: "photos/bday6.webp", caption: "A memory to keep ✨" },
+  { src: "photos/bday7.webp", caption: "Happy little memories 🌸" },
+  { src: "photos/bday8.webp", caption: "A page from our story 💜" },
+  { src: "photos/bday9.webp", caption: "Just us ✦" },
+  { src: "photos/bday10.webp", caption: "One more memory 🌷" },
+  { src: "photos/bday11.webp", caption: "A day to remember 💫" },
+  { src: "photos/bday12.webp", caption: "Another page 💜" }
 ];
 let currentIdx = 0;
 

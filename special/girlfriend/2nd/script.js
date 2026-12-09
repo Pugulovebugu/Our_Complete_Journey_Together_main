@@ -585,8 +585,8 @@ button.onclick = () => {
 
 const journeyPhotos=[
 
-"journey/photo1.jpg",
-"journey/photo2.jpg",
+"journey/photo1.webp",
+"journey/photo2.webp",
 "journey/photo3.jpg",
 "journey/photo4.jpg",
 "journey/photo5.jpg",
