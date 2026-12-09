@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Teddy Day - Ultimate</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -91,6 +91,7 @@ white-space:pre-line;
 0%{transform:translateY(-10vh) rotate(0deg);opacity:1}
 100%{transform:translateY(110vh) rotate(360deg);opacity:0}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.gif-box{opacity:1!important;transform:none!important}}
 </style>
 </head>
 
@@ -101,7 +102,7 @@ white-space:pre-line;
 <div class="page" id="p1">
 <div class="card">
 <h1 class="script title-big">Happy Teddy Day Bugu</h1>
-<div class="gif-box"><img src="teddy.gif" style="width:100%;height:100%;object-fit:contain;border-radius:18px;"></div>
+<div class="gif-box"><img src="teddy.gif" style="width:100%;height:100%;object-fit:contain;border-radius:18px;" alt="Teddy"></div>
 <p>If I can’t hug you, hug this teddy and feel me 🧸</p>
 <button class="btn" onclick="go(1)">Open Memories</button>
 </div>
@@ -111,8 +112,8 @@ white-space:pre-line;
 <div class="card">
 <h2 class="script title-mid">Cute Memories</h2>
 <div class="gallery">
-<img src="1.jpg"><img src="2.jpg"><img src="3.jpg">
-<img src="4.jpg"><img src="5.jpg"><img src="6.jpg">
+<img src="1.jpg" alt="Memory photo"><img src="2.jpg" alt="Memory photo"><img src="3.jpg" alt="Memory photo">
+<img src="4.jpg" alt="Memory photo"><img src="5.jpg" alt="Memory photo"><img src="6.jpg" alt="Memory photo">
 </div>
 <button class="btn" onclick="go(2)">Pick My Teddy</button>
 </div>
@@ -141,7 +142,7 @@ white-space:pre-line;
 <div class="page hide" id="p5">
 <div class="card">
 <h2 class="script title-mid">Forever Hug</h2>
-<div class="gif-box"><img src="teddy2.gif" style="width:100%;height:100%;object-fit:contain;border-radius:18px;"></div>
+<div class="gif-box"><img src="teddy2.gif" style="width:100%;height:100%;object-fit:contain;border-radius:18px;" alt="Teddy2"></div>
 <p>You are my comfort forever 🤍</p>
 <button class="btn">Happy Teddy Day Once Again</button>
 </div>

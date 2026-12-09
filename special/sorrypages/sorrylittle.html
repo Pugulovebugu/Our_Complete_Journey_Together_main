@@ -106,7 +106,8 @@
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(255, 102, 179, 0.3);
         }
-    </style>
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}h1,p,.signature{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
     <div class="card">
@@ -123,9 +124,14 @@
             for(let i = 0; i < 30; i++) {
                 createHeart();
             }
-            setTimeout(() => {
-                alert("I love you more than words can say ❤️");
-            }, 2000);
+            let note = document.getElementById('sorryLoveNote');
+            if (!note) {
+                note = document.createElement('p');
+                note.id = 'sorryLoveNote';
+                note.style.cssText = 'margin-top:16px;color:#ff4f9a;font-weight:600;opacity:1;animation:none;';
+                note.textContent = "I love you more than words can say ❤️";
+                this.insertAdjacentElement('afterend', note);
+            }
         });
         
         function createHeart() {

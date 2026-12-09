@@ -119,13 +119,14 @@
         font-size: .75rem;
     }
 }
-    </style>
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="min-h-screen overflow-x-hidden">
     <!-- Hero Section -->
     <section class="relative h-screen flex items-center justify-center bg-gradient-to-r from-pink-100 to-purple-100">
         <div class="absolute inset-0 overflow-hidden">
-            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/245ae61c-283f-4e48-8055-a76dd7f95e42.png" alt="Romantic sunset at beach with soft pink and orange hues in the sky" class="w-full h-full object-cover opacity-20"/>
+            <img src="../assets/media/proposal-1.png" alt="Romantic sunset at beach with soft pink and orange hues in the sky" class="w-full h-full object-cover opacity-20"/>
         </div>
         <div class="relative z-10 text-center px-4 max-w-4xl">
             <h1 class="text-5xl md:text-7xl font-bold dancing-font text-pink-600 mb-6 fade-in">
@@ -196,17 +197,17 @@ Here are just a few...
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="polaroid-effect">
-            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cd15000c-4424-421e-b915-0664bdd88e87.png" alt="Couple walking hand in hand through autumn leaves with golden sunlight filtering through trees" class="w-full h-auto"/>
+            <img src="../assets/media/proposal-4.png" alt="Couple walking hand in hand through autumn leaves with golden sunlight filtering through trees" class="w-full h-auto"/>
             <p class="text-center mt-3 text-gray-700">Romantic autumn walks</p>
         </div>
         
         <div class="polaroid-effect">
-            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/812dbad8-c537-4c01-8e57-b148fb5671a5.png" alt="Couple laughing together at a cozy cafe with warm lighting and coffee cups on the table" class="w-full h-auto"/>
+            <img src="../assets/media/proposal-2.png" alt="Couple laughing together at a cozy cafe with warm lighting and coffee cups on the table" class="w-full h-auto"/>
             <p class="text-center mt-3 text-gray-700">Coffee dates and laughter</p>
         </div>
         
         <div class="polaroid-effect">
-            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cb78274a-84f5-4249-a18a-fecc14a336e3.png" alt="Couple watching sunset on a beach with silhouettes against orange-pink sky" class="w-full h-auto"/>
+            <img src="../assets/media/proposal-3.png" alt="Couple watching sunset on a beach with silhouettes against orange-pink sky" class="w-full h-auto"/>
             <p class="text-center mt-3 text-gray-700">Golden hour moments</p>
         </div>
         
@@ -284,11 +285,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Confetti effect for Yes button
     yesBtn.addEventListener('click', function() {
         createConfetti();
-        alert("I'm the luckiest person in the world! Thank you Elina! ❤️");
         
         // Change the content
         document.querySelector('#proposal h2').textContent = "You've Made Me So Happy!";
-        document.querySelector('#proposal p').textContent = "I promise to cherish every moment with you, my love. This is just the beginning of our beautiful journey together.";
+        document.querySelector('#proposal p').textContent = "I'm the luckiest person in the world! Thank you Elina! ❤️ I promise to cherish every moment with you, my love. This is just the beginning of our beautiful journey together.";
         
         // Remove buttons
         this.remove();

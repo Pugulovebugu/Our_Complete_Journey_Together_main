@@ -306,7 +306,8 @@
         font-size: .75rem;
     }
 }
-    </style>
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
     <div class="container">
@@ -397,7 +398,16 @@
         
         // Proposal response button
         document.getElementById('response-button').addEventListener('click', function() {
-            alert("Elina, thank you for saying yes! You've made me the happiest man alive. I can't wait for our journey ahead together!");
+            this.textContent = "She said YES! ❤️";
+            this.disabled = true;
+            let note = document.getElementById('yes-inline-msg');
+            if (!note) {
+                note = document.createElement('p');
+                note.id = 'yes-inline-msg';
+                note.style.cssText = 'margin-top:16px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,0.85);color:#be185d;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,0.08);';
+                note.textContent = "Elina, thank you for saying yes! You've made me the happiest man alive. I can't wait for our journey ahead together! ❤️";
+                this.insertAdjacentElement('afterend', note);
+            }
             
             // Confetti effect
             for (let i = 0; i < 200; i++) {

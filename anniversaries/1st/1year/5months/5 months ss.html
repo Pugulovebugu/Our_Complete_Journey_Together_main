@@ -74,13 +74,11 @@ p.sub{opacity:.85;font-size:16px}
 @keyframes float{
   to{transform:translateY(-100vh);opacity:0}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<audio id="bgm" loop>
-<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_3b8c7c1c74.mp3" type="audio/mpeg">
-</audio>
 
 <!-- Screen 1 -->
 <div class="screen active" id="s1">
@@ -161,7 +159,8 @@ function reveal(el,text){
 }
 
 function playMusic(){
-  document.getElementById('bgm').play();
+  const bgm=document.getElementById('bgm');
+  if(bgm&&bgm.querySelector('source')){const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}
   startCounter();
 }
 

@@ -73,7 +73,7 @@ h1{
     margin-top:15px;
     font-size:1.4rem;
     color:#ff4f9a;
-    font-family:'DancingScript','Dancing Script';
+    font-family:'Dancing Script', cursive;
     animation:fadeIn 1s ease;
 }
 
@@ -118,6 +118,7 @@ h1{
     50%{ transform:translateY(-40px) scale(1.4); opacity:1; }
     100%{ transform:translateY(-80px) scale(0.8); opacity:0; }
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 
