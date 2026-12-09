@@ -403,16 +403,16 @@
     if (searchInput.value.trim()) renderResults(searchInput.value);
   }
 
-  function openModal() {
+  function openModal(focusSearch = false) {
     modal.classList.add("open");
     ensureIndex();
-    setTimeout(() => searchInput && searchInput.focus(), 40);
+    if (focusSearch) setTimeout(() => searchInput && searchInput.focus(), 40);
   }
   function closeModal() {
     modal.classList.remove("open");
   }
 
-  document.getElementById("jnavMenuBtn").addEventListener("click", openModal);
+  document.getElementById("jnavMenuBtn").addEventListener("click", () => openModal(false));
   document.getElementById("jnavCloseBtn").addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
@@ -427,7 +427,7 @@
       closeModal();
     } else if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || ""))) {
       e.preventDefault();
-      modal.classList.contains("open") ? closeModal() : openModal();
+      modal.classList.contains("open") ? closeModal() : openModal(true);
     }
   });
 

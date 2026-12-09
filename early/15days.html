@@ -269,35 +269,31 @@
             }
         }
         
-        // Countdown to 30 days
+        // Countdown to 1 month (22 August 2025)
+        let countdownInterval = null;
+        const oneMonthTarget = new Date("2025-08-22T00:27:00+05:30").getTime();
         function updateCountdown() {
-            // Set target date to 15 days from now (30 days total)
-            const targetDate = new Date();
-            targetDate.setDate(targetDate.getDate() + 15);
-            
-            const now = new Date().getTime();
-            const distance = targetDate - now;
-            
-            // Time calculations for days, hours, minutes and seconds
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            
-            // Display the result
-            document.getElementById("days").textContent = days;
-            document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
-            document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
-            document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
-            
-            // If the count down is finished, write some text
-            if (distance < 0) {
-                clearInterval(countdownInterval);
+            const now = Date.now();
+            const distance = oneMonthTarget - now;
+
+            if (distance <= 0) {
+                if (countdownInterval) clearInterval(countdownInterval);
                 document.getElementById("days").textContent = "0";
                 document.getElementById("hours").textContent = "00";
                 document.getElementById("minutes").textContent = "00";
                 document.getElementById("seconds").textContent = "00";
+                return;
             }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
         }
         
         // Heart button interaction
@@ -342,7 +338,7 @@
             updateCountdown();
             
             // Update countdown every second
-            const countdownInterval = setInterval(updateCountdown, 1000);
+            countdownInterval = setInterval(updateCountdown, 1000);
             
             // Add custom animation for floating hearts
             const style = document.createElement('style');
