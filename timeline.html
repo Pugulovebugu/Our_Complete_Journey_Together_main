@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story Timeline 🗺️💗</title>
+<meta name="description" content="Every chapter of Bugu and Pugu's journey in chronological order — from our first hello to today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add("fonts-loading");
+(function(){var d=false;function s(){if(d)return;d=true;document.documentElement.classList.remove("fonts-loading")}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(s);setTimeout(s,900)})();
+</script>
+<style>
+:root{--ink:#3a3038;--muted:#8d7984;--pink:#c85a91;--violet:#8170c9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;overflow-x:hidden;overflow-x:clip}
+a,a:visited,a:hover,a:active{color:inherit;text-decoration:none}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;overflow-x:clip;
+  font-family:'DM Sans',sans-serif;color:var(--ink);background:#f7f2f6;text-align:center
+}
+body:before{
+  content:"";position:fixed;inset:-25%;z-index:-10;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 16%,rgba(255,132,190,.31),transparent 22%),
+    radial-gradient(circle at 86% 12%,rgba(130,116,224,.28),transparent 24%),
+    radial-gradient(circle at 90% 78%,rgba(99,174,226,.24),transparent 23%),
+    radial-gradient(circle at 18% 88%,rgba(255,180,119,.22),transparent 22%),
+    radial-gradient(circle at 50% 48%,rgba(255,255,255,.78),transparent 40%);
+  animation:aurora 20s ease-in-out infinite alternate
+}
+body:after{content:"";position:fixed;inset:0;z-index:-9;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.46),transparent 45%,rgba(255,255,255,.25))}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-3;filter:blur(4px)}
+.orb-one{width:250px;height:250px;left:-145px;top:18%;background:rgba(241,113,176,.15);animation:orb1 12s ease-in-out infinite}
+.orb-two{width:320px;height:320px;right:-185px;bottom:5%;background:rgba(111,143,222,.14);animation:orb2 15s ease-in-out infinite}
+
+.page{width:min(100%,940px);margin:auto;padding:20px 24px 70px;position:relative;z-index:1;transition:opacity .18s ease}
+.fonts-loading .page{opacity:0}
+.fonts-loading .page *{animation-play-state:paused!important}
+.top{animation:fadeDown .95s cubic-bezier(.2,.8,.2,1) both}
+.signature{
+  width:max-content;margin:4px auto 26px;padding:8px 18px 8px;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid rgba(255,255,255,.62);border-radius:30px;background:rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white
+}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.15rem;line-height:1;color:#b64f83;letter-spacing:.5px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
+.signature-heart{font-family:serif;color:#d56b9d;font-size:1rem;margin:0 3px;vertical-align:middle}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
+
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.61rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
+.eyebrow span{width:28px;height:1px;background:linear-gradient(90deg,transparent,#c886a5)}
+.eyebrow span:last-child{background:linear-gradient(90deg,#c886a5,transparent)}
+h1{margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(3.3rem,8vw,5.6rem);line-height:.86;font-weight:600;color:#352b32;letter-spacing:-1.6px}
+h1 em{
+  font-style:italic;font-weight:500;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;
+  animation:gradientShift 7s ease-in-out infinite alternate
+}
+.subtitle{max-width:580px;margin:16px auto 0;color:var(--muted);font-size:.9rem;line-height:1.8}
+
+.stats-strip{
+  margin:28px auto 0;max-width:680px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px
+}
+.stat-pill{
+  padding:14px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 32px rgba(72,49,65,.06),inset 0 1px 0 white
+}
+.stat-pill b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.75rem;line-height:1;color:#b64f83}
+.stat-pill span{display:block;margin-top:5px;font-size:.58rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#937a88}
+
+.filter-bar{
+  margin:26px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px
+}
+.filter-btn{
+  padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.38);color:#8d6e7f;font:600 .74rem 'DM Sans',sans-serif;cursor:pointer;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.25s ease
+}
+.filter-btn:hover{transform:translateY(-2px);color:#b64f83}
+.filter-btn.active{
+  background:linear-gradient(120deg,#c85a91,#8170c9);color:#fff;border-color:transparent;
+  box-shadow:0 10px 24px rgba(176,82,138,.24)
+}
+
+.timeline-wrap{position:relative;max-width:740px;margin:34px auto 0;padding-left:28px;text-align:left}
+.timeline-wrap:before{
+  content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;
+  background:linear-gradient(180deg,rgba(200,90,145,.55),rgba(129,112,201,.48),rgba(111,160,216,.38))
+}
+.t-item{
+  position:relative;margin-bottom:18px;padding:19px 22px;border-radius:24px;
+  border:1px solid rgba(255,255,255,.82);
+  background:linear-gradient(135deg,rgba(255,255,255,.60),rgba(255,255,255,.26));
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 16px 40px rgba(72,49,65,.07),inset 0 1px 0 white;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s
+}
+.t-item:hover{transform:translateY(-4px);box-shadow:0 24px 54px rgba(72,49,65,.12);border-color:white}
+.t-item.is-hidden{display:none}
+.t-dot{
+  position:absolute;left:-24px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;border-radius:50%;
+  background:linear-gradient(135deg,#e36fa8,#8b73d0);
+  border:3px solid #fff;box-shadow:0 0 0 4px rgba(200,90,145,.16)
+}
+.t-item.future .t-dot{background:#cbb8c5;box-shadow:0 0 0 4px rgba(170,145,160,.15)}
+.t-copy{min-width:0}
+.t-date{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);
+  color:#a85580;font-size:.6rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase
+}
+.t-item.future .t-date{color:#8a7280}
+.t-title{margin:8px 0 3px;font-family:'Cormorant Garamond',serif;font-size:1.52rem;font-weight:600;line-height:1.05;color:#3d2f37}
+.t-desc{margin:0;color:#86717d;font-size:.76rem;line-height:1.55}
+.t-go{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);color:#b64f83;
+  font-size:.95rem;font-weight:700;transition:.3s ease
+}
+.t-item:hover .t-go{transform:translate(3px,-3px);background:#fff}
+
+.bottom-navigation{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+.nav-side{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid rgba(255,255,255,.8);
+  border-radius:999px;background:rgba(255,255,255,.36);color:#936b80;font-size:.72rem;font-weight:700;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(72,49,65,.06),inset 0 1px 0 white;transition:.3s
+}
+.nav-side:hover{transform:translateY(-3px);color:#b64f83}
+
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.09)}}
+@keyframes orb1{50%{transform:translate(42px,-22px) scale(1.08)}}
+@keyframes orb2{50%{transform:translate(-38px,18px) scale(.94)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes gradientShift{from{background-position:0% center}to{background-position:100% center}}
+
+@media(max-width:720px){
+  .page{padding:15px 14px 64px}
+  .signature{margin:3px auto 22px;padding:7px 15px 7px}.signature-name{font-size:1.85rem}
+  h1{font-size:clamp(2.9rem,13vw,4.4rem)}
+  .subtitle{font-size:.79rem}
+  .stats-strip{gap:8px}
+  .stat-pill{padding:11px 8px;border-radius:16px}
+  .stat-pill b{font-size:1.35rem}
+  .stat-pill span{font-size:.49rem;letter-spacing:1px}
+  .timeline-wrap{padding-left:22px;margin-top:26px}
+  .timeline-wrap:before{left:7px}
+  .t-dot{left:-21px;width:13px;height:13px}
+  .t-item{padding:15px 15px;border-radius:19px}
+  .t-title{font-size:1.32rem}
+  .t-desc{font-size:.7rem}
+  .t-go{width:34px;height:34px;font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient-orb orb-one"></div>
+<div class="ambient-orb orb-two"></div>
+
+<main class="page">
+  <header class="top">
+    <a href="index.html" class="signature" aria-label="Back to home">
+      <span class="signature-name">Bugu</span><span class="signature-heart">♥</span><span class="signature-name">Pugu</span>
+      <span class="signature-line"></span>
+    </a>
+    <div class="eyebrow"><span></span> Chapter by chapter <span></span></div>
+    <h1>Our <em>Story</em> Timeline 🗺️</h1>
+    <p class="subtitle">Every hello, every milestone, and every quiet day that brought us from two strangers to forever.</p>
+
+    <div class="stats-strip">
+      <div class="stat-pill"><b id="statDays">0</b><span>Days Since Yes</span></div>
+      <div class="stat-pill"><b id="statChapters">16+</b><span>Monthly Chapters</span></div>
+      <div class="stat-pill"><b id="statNext">--</b><span>Until Month 17</span></div>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter milestones">
+      <button type="button" class="filter-btn active" data-filter="all">✨ All Chapters</button>
+      <button type="button" class="filter-btn" data-filter="early">🌱 Beginnings</button>
+      <button type="button" class="filter-btn" data-filter="monthly">🌙 Monthly</button>
+      <button type="button" class="filter-btn" data-filter="special">🎂 Special Days</button>
+    </div>
+  </header>
+
+  <section class="timeline-wrap" aria-label="Chronological journey timeline">
+    <a class="t-item" data-cat="early" href="anniversaries/1st/1year/8months/1stmeet/1stmeet.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">22 March 2025</span>
+        <h2 class="t-title">The First "Hey Meow" 🐱</h2>
+        <p class="t-desc">A random Telegram game chat that quietly changed both our worlds.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="early" href="early/proposal.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">22 July 2025 · 12:27 AM</span>
+        <h2 class="t-title">The Midnight Proposal 💍</h2>
+        <p class="t-desc">The moment "you and me" officially became "us".</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="early" href="earlydays.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">27 July – 06 August 2025</span>
+        <h2 class="t-title">5 Days, 7 Days &amp; 15 Days 🌸</h2>
+        <p class="t-desc">Our sweetest early milestones — butterflies, late talks, and first wishes.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="monthly" href="anniversaries/1st/1year/1month.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">22 August 2025</span>
+        <h2 class="t-title">1 Month Together 💗</h2>
+        <p class="t-desc">30 days of learning how distance never weakens real feelings.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="special" href="special/birthdays/1st/birthday1.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">05 September 2025</span>
+        <h2 class="t-title">Your 1st Birthday Together 🎂💛</h2>
+        <p class="t-desc">Golden-yellow dress memories, wishes, and celebrations from afar.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="monthly" href="anniversaries/1st/1year_anniversary.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">Sep 2025 – Jan 2026</span>
+        <h2 class="t-title">Months 2 to 6 ✨</h2>
+        <p class="t-desc">Growing from exciting beginnings into real patience, comfort, and half a year.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="special" href="special/newyear/1st/newyearcelebration.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">01 January 2026</span>
+        <h2 class="t-title">Our 1st New Year Together 🎆</h2>
+        <p class="t-desc">Stepping into 2026 hand in hand across the miles.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="special" href="special/valentine/1st/valentines_1.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">07 – 14 February 2026</span>
+        <h2 class="t-title">1st Valentine's Week ❤️</h2>
+        <p class="t-desc">Rose Day to Valentine's Day — eight little love chapters just for you.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="monthly" href="anniversaries/1st/1year/8month.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">22 March 2026</span>
+        <h2 class="t-title">8 Months + 1st Meet Anniversary 🐱💜</h2>
+        <p class="t-desc">One full year since "Hey Meow" and eight beautiful months of love.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="monthly" href="anniversaries/1st/1year/12month.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">22 July 2026</span>
+        <h2 class="t-title">One Whole Year Anniversary 🎉</h2>
+        <p class="t-desc">365 days of choosing you on both easy days and difficult days.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="special" href="special/girlfriend/2nd/2nd.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">01 August 2026</span>
+        <h2 class="t-title">2nd Girlfriend's Day 🌷</h2>
+        <p class="t-desc">Twelve frames and a gentle reminder of why you're everything.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="monthly" href="our-love-book.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">Chapter 13 &amp; Beyond</span>
+        <h2 class="t-title">13th Month &amp; Our Love Book 📖</h2>
+        <p class="t-desc">135 illustrated pages crafted to hold our favorite feelings forever.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="special" href="special/birthdays/2nd/birthday2.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">05 September 2026</span>
+        <h2 class="t-title">Your 2nd Birthday Together 🎂💜</h2>
+        <p class="t-desc">Lavender glow, saved voice notes, constellation stars &amp; memories.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="monthly" href="anniversaries/2nd/2year/15month/15month.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">Sep – Oct 2026</span>
+        <h2 class="t-title">Chapters 14 &amp; 15 ✨</h2>
+        <p class="t-desc">Where being together stopped feeling new and started feeling like home.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item" data-cat="monthly" href="anniversaries/2nd/2year/16month/16month.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">22 November 2026</span>
+        <h2 class="t-title">16 Months — What Love Means to Me 💌</h2>
+        <p class="t-desc">Sixteen months under the same sky, and my honest answer from the heart.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+
+    <a class="t-item future" data-cat="monthly" href="anniversaries/2nd/2year_anniversary.html">
+      <span class="t-dot"></span>
+      <div class="t-copy">
+        <span class="t-date">22 December 2026 → Forever</span>
+        <h2 class="t-title">Month 17 &amp; Upcoming Chapters 🔒</h2>
+        <p class="t-desc">Still counting, still growing — click to see upcoming month countdowns.</p>
+      </div>
+      <span class="t-go">↗</span>
+    </a>
+  </section>
+
+  <div class="bottom-navigation">
+    <a class="nav-side" href="love-corner.html">💌 Love Jar &amp; Vault</a>
+    <a class="nav-side" href="index.html">🏡 Home</a>
+  </div>
+</main>
+
+<script>
+(() => {
+  const start = new Date("2025-07-22T00:27:00+05:30").getTime();
+  const nextM17 = new Date("2026-12-22T00:27:00+05:30").getTime();
+  function refreshStats(){
+    const now = Date.now();
+    document.getElementById("statDays").textContent = Math.max(0, Math.floor((now - start) / 86400000)).toLocaleString("en-IN");
+    const rem = nextM17 - now;
+    document.getElementById("statNext").textContent = rem > 0 ? Math.ceil(rem / 86400000) + "d" : "Unlocked!";
+  }
+  refreshStats();
+  setInterval(refreshStats, 60000);
+
+  const btns = document.querySelectorAll(".filter-btn");
+  const items = document.querySelectorAll(".t-item");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      items.forEach(it => {
+        it.classList.toggle("is-hidden", f !== "all" && it.dataset.cat !== f);
+      });
+    });
+  });
+})();
+</script>
+<script defer src="site-nav.js"></script>
+</body>
+</html>

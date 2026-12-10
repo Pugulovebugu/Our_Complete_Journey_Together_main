@@ -146,6 +146,24 @@ h1 em{
 .unit:not(:last-child):after{content:"";position:absolute;right:0;top:22%;height:56%;width:1px;background:linear-gradient(transparent,rgba(154,92,126,.28),transparent)}
 .number{font-variant-numeric:tabular-nums;font-size:clamp(1.18rem,3.4vw,1.9rem);font-weight:600;letter-spacing:1px;color:#3e333a}
 .label{margin-top:6px;font-size:.5rem;letter-spacing:1.65px;text-transform:uppercase;color:#9d8291;font-weight:700}
+.milestone-pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:7px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.36);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:#9c537b;font-size:.66rem;font-weight:600;letter-spacing:.35px;
+  box-shadow:0 8px 22px rgba(72,49,65,.06),inset 0 1px 0 white
+}
+.extras-kicker{margin-top:26px}
+.extras-grid{
+  width:100%;max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
+}
+.extra-card{grid-column:auto!important;min-height:132px;animation-delay:1.06s}
+.extra-card:nth-child(2){animation-delay:1.14s}
+@media(max-width:760px){
+  .milestone-pill{font-size:.58rem;padding:6px 13px;margin-top:11px}
+  .extras-grid{gap:11px}
+  .extra-card{min-height:126px}
+}
 
 /* cards */
 .section-kicker{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 19px;color:#9e7b8f;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;font-weight:700}
@@ -279,6 +297,7 @@ h1 em{
       <div class="unit"><div class="number" id="relDays">0</div><div class="label">Days</div></div>
       <div class="unit"><div class="number" id="relTime">00:00:00</div><div class="label">Hours · Minutes · Seconds</div></div>
     </div>
+    <div class="milestone-pill" id="nextMilestonePill">✨ Counting every day together</div>
   </section>
 
   <section class="search-wrap" aria-label="Search our journey">
@@ -329,6 +348,20 @@ h1 em{
 </a>
   </nav>
 
+  <div class="section-kicker extras-kicker">Interactive corners</div>
+  <nav class="extras-grid" aria-label="Interactive features">
+    <a class="card extra-card" href="timeline.html">
+      <span class="arrow">↗</span><span class="card-icon">🗺️</span>
+      <span class="card-title">Story Timeline</span>
+      <span class="card-desc">Every chapter from "Hey Meow" to today.</span>
+    </a>
+    <a class="card extra-card" href="love-corner.html">
+      <span class="arrow">↗</span><span class="card-icon">💌</span>
+      <span class="card-title">Love Jar &amp; Vault</span>
+      <span class="card-desc">Daily reasons, coupons &amp; secret notes.</span>
+    </a>
+  </nav>
+
   <div id="installBanner">💗 Install our little space — Tap Here</div>
 </main>
 
@@ -368,6 +401,18 @@ function updateRelationshipCounter(){
   document.getElementById("relDays").textContent = days;
   document.getElementById("relTime").textContent =
     [hours,minutes,seconds].map(v=>String(v).padStart(2,"0")).join(":");
+
+  const pill = document.getElementById("nextMilestonePill");
+  if (pill) {
+    const totalDays = Math.floor((now - relationshipStart) / 86400000);
+    const totalMonths = years * 12 + months;
+    const nextMonthNum = totalMonths + 1;
+    const nextDate = new Date(relationshipStart);
+    nextDate.setMonth(nextDate.getMonth() + nextMonthNum);
+    const remDays = Math.max(0, Math.ceil((nextDate - now) / 86400000));
+    const mStr = nextDate.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+    pill.textContent = `✨ ${totalDays} Total Days · Next: Month ${nextMonthNum} on ${mStr} (${remDays}d left)`;
+  }
 }
 updateRelationshipCounter();
 setInterval(updateRelationshipCounter,1000);

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Jar, Coupons &amp; Vault 💌</title>
+<meta name="description" content="Bugu's interactive corner: Digital Jar of Reasons, Redeemable Love Coupons, and Date-Locked Secret Vault.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add("fonts-loading");
+(function(){var d=false;function s(){if(d)return;d=true;document.documentElement.classList.remove("fonts-loading")}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(s);setTimeout(s,900)})();
+</script>
+<style>
+:root{--ink:#3a3038;--muted:#8d7984;--pink:#c85a91;--violet:#8170c9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;overflow-x:hidden;overflow-x:clip}
+a,a:visited,a:hover,a:active{color:inherit;text-decoration:none}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;overflow-x:clip;
+  font-family:'DM Sans',sans-serif;color:var(--ink);background:#f7f2f6;text-align:center
+}
+body:before{
+  content:"";position:fixed;inset:-25%;z-index:-10;pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 18%,rgba(255,132,190,.31),transparent 22%),
+    radial-gradient(circle at 86% 12%,rgba(130,116,224,.28),transparent 24%),
+    radial-gradient(circle at 90% 78%,rgba(99,174,226,.24),transparent 23%),
+    radial-gradient(circle at 18% 88%,rgba(255,180,119,.22),transparent 22%),
+    radial-gradient(circle at 50% 48%,rgba(255,255,255,.78),transparent 40%);
+  animation:aurora 20s ease-in-out infinite alternate
+}
+body:after{content:"";position:fixed;inset:0;z-index:-9;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.46),transparent 45%,rgba(255,255,255,.25))}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:-3;filter:blur(4px)}
+.orb-one{width:250px;height:250px;left:-145px;top:18%;background:rgba(241,113,176,.15);animation:orb1 12s ease-in-out infinite}
+.orb-two{width:320px;height:320px;right:-185px;bottom:5%;background:rgba(111,143,222,.14);animation:orb2 15s ease-in-out infinite}
+
+.page{width:min(100%,920px);margin:auto;padding:20px 24px 72px;position:relative;z-index:1;transition:opacity .18s ease}
+.fonts-loading .page{opacity:0}
+.fonts-loading .page *{animation-play-state:paused!important}
+.top{animation:fadeDown .95s cubic-bezier(.2,.8,.2,1) both}
+.signature{
+  width:max-content;margin:4px auto 24px;padding:8px 18px 8px;position:relative;display:flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid rgba(255,255,255,.62);border-radius:30px;background:rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(84,51,73,.06),inset 0 1px 0 white
+}
+.signature-name{font-family:'Parisienne',cursive;font-size:2.15rem;line-height:1;color:#b64f83;letter-spacing:.5px;text-shadow:0 3px 12px rgba(182,79,131,.15)}
+.signature-heart{font-family:serif;color:#d56b9d;font-size:1rem;margin:0 3px;vertical-align:middle}
+.signature-line{position:absolute;left:11%;right:11%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#d28aaa,transparent)}
+
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:11px;color:#a0788d;font-size:.61rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
+.eyebrow span{width:28px;height:1px;background:linear-gradient(90deg,transparent,#c886a5)}
+.eyebrow span:last-child{background:linear-gradient(90deg,#c886a5,transparent)}
+h1{margin:14px 0 8px;font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,8vw,5.4rem);line-height:.86;font-weight:600;color:#352b32;letter-spacing:-1.6px}
+h1 em{
+  font-style:italic;font-weight:500;background:linear-gradient(90deg,#c64f8b,#7e6bc7,#689bd3);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;
+  animation:gradientShift 7s ease-in-out infinite alternate
+}
+.subtitle{max-width:560px;margin:14px auto 0;color:var(--muted);font-size:.88rem;line-height:1.8}
+
+.tabs{margin:28px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+.tab-btn{
+  padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.82);
+  background:rgba(255,255,255,.42);color:#7b5c6d;font:600 .78rem 'DM Sans',sans-serif;cursor:pointer;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.25s ease
+}
+.tab-btn:hover{transform:translateY(-2px);color:#b64f83}
+.tab-btn.active{
+  background:linear-gradient(120deg,#c85a91,#8170c9);color:#fff;border-color:transparent;
+  box-shadow:0 12px 26px rgba(176,82,138,.25)
+}
+
+.panel{display:none;margin-top:26px;animation:fadeUp .35s ease}
+.panel.active{display:block}
+
+/* 1. Digital Love Jar */
+.jar-card{
+  max-width:640px;margin:auto;padding:30px 24px;border-radius:30px;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,rgba(255,255,255,.64),rgba(255,255,255,.28));
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 22px 54px rgba(72,49,65,.09),inset 0 1px 0 white
+}
+.jar-orb{
+  width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+  font-size:2.2rem;background:linear-gradient(135deg,#ffe2f0,#e8dffc);
+  border:2px solid #fff;box-shadow:0 14px 32px rgba(200,90,145,.2);cursor:pointer;
+  transition:transform .25s ease
+}
+.jar-orb:hover{transform:scale(1.07)}
+.jar-orb:active{transform:scale(.95)}
+.jar-note{
+  min-height:112px;margin:16px auto;padding:22px 20px;border-radius:22px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 10px 26px rgba(72,49,65,.05);display:flex;flex-direction:column;justify-content:center
+}
+.jar-num{font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#a85580}
+.jar-text{margin:8px 0 0;font-family:'Cormorant Garamond',serif;font-size:1.58rem;line-height:1.25;font-weight:600;color:#3d2f37}
+.jar-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn-primary{
+  padding:12px 22px;border-radius:999px;border:0;cursor:pointer;color:#fff;
+  background:linear-gradient(120deg,#c85a91,#8170c9);font:600 .8rem 'DM Sans',sans-serif;
+  box-shadow:0 12px 26px rgba(182,79,131,.24);transition:.25s ease
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{
+  padding:11px 18px;border-radius:999px;border:1px solid rgba(182,79,131,.25);cursor:pointer;
+  background:rgba(255,255,255,.68);color:#9f4c76;font:600 .78rem 'DM Sans',sans-serif;transition:.25s ease
+}
+.btn-ghost:hover{background:#fff}
+.jar-meta{margin-top:12px;font-size:.72rem;color:#8e7884}
+.fav-list{margin:18px auto 0;text-align:left;max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.fav-chip{
+  padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.9);font-size:.78rem;color:#493941;display:flex;justify-content:space-between;gap:10px;align-items:center
+}
+.fav-chip button{border:0;background:none;color:#b64f83;cursor:pointer;font-weight:700}
+
+/* 2. Love Coupons */
+.coupon-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left
+}
+.coupon{
+  position:relative;padding:20px;border-radius:24px;
+  border:1.5px dashed rgba(200,90,145,.38);
+  background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.32));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 16px 38px rgba(72,49,65,.07);display:flex;flex-direction:column;justify-content:space-between;gap:12px
+}
+.coupon.redeemed{border-style:solid;border-color:rgba(121,188,169,.65);background:linear-gradient(135deg,rgba(235,252,246,.72),rgba(255,255,255,.4))}
+.c-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.c-ico{font-size:1.5rem}
+.c-tag{font-size:.56rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#a85580}
+.coupon h3{margin:6px 0 4px;font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:#3d2f37;line-height:1.05}
+.coupon p{margin:0;font-size:.76rem;color:#86717d;line-height:1.5}
+.c-btn{
+  align-self:flex-start;padding:8px 15px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(120deg,#c85a91,#8170c9);color:#fff;font:600 .72rem 'DM Sans',sans-serif
+}
+.coupon.redeemed .c-btn{background:#66aa96}
+.reset-row{margin-top:18px;font-size:.72rem;color:#937a88}
+.reset-link{border:0;background:none;color:#b64f83;text-decoration:underline;cursor:pointer;font:600 .72rem 'DM Sans',sans-serif}
+
+/* 3. Secret Vault */
+.vault-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+.vault-card{
+  padding:22px;border-radius:26px;border:1px solid rgba(255,255,255,.84);
+  background:linear-gradient(135deg,rgba(255,255,255,.64),rgba(255,255,255,.28));
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 18px 44px rgba(72,49,65,.08),inset 0 1px 0 white
+}
+.vault-card.wide{grid-column:1 / -1}
+.v-badge{
+  display:inline-block;padding:4px 10px;border-radius:999px;font-size:.58rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,255,255,.75);color:#a85580
+}
+.vault-card h3{margin:10px 0 6px;font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:#3d2f37}
+.vault-card p{margin:0;font-size:.8rem;color:#86717d;line-height:1.6}
+.pass-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pass-input{
+  flex:1;min-width:160px;padding:10px 14px;border-radius:14px;outline:0;
+  border:1px solid rgba(182,79,131,.26);background:#fff;font:500 .84rem 'DM Sans',sans-serif;color:#3a3038
+}
+.secret-reveal{
+  display:none;margin-top:14px;padding:16px;border-radius:18px;background:rgba(255,244,249,.82);
+  border:1px solid rgba(200,90,145,.25);color:#46343e;font-size:.86rem;line-height:1.75
+}
+.secret-reveal.show{display:block}
+.v-timer{margin-top:12px;font-weight:700;font-size:.82rem;color:#b64f83}
+
+.bottom-navigation{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+.nav-side{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid rgba(255,255,255,.8);
+  border-radius:999px;background:rgba(255,255,255,.36);color:#936b80;font-size:.72rem;font-weight:700;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(72,49,65,.06),inset 0 1px 0 white;transition:.3s
+}
+.nav-side:hover{transform:translateY(-3px);color:#b64f83}
+
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.09)}}
+@keyframes orb1{50%{transform:translate(42px,-22px) scale(1.08)}}
+@keyframes orb2{50%{transform:translate(-38px,18px) scale(.94)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gradientShift{from{background-position:0% center}to{background-position:100% center}}
+
+@media(max-width:720px){
+  .page{padding:15px 14px 66px}
+  .signature{margin:3px auto 20px;padding:7px 15px 7px}.signature-name{font-size:1.85rem}
+  h1{font-size:clamp(2.85rem,13vw,4.3rem)}
+  .subtitle{font-size:.79rem}
+  .coupon-grid,.vault-grid{grid-template-columns:1fr}
+  .jar-card{padding:22px 16px;border-radius:24px}
+  .jar-text{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient-orb orb-one"></div>
+<div class="ambient-orb orb-two"></div>
+
+<main class="page">
+  <header class="top">
+    <a href="index.html" class="signature" aria-label="Back to home">
+      <span class="signature-name">Bugu</span><span class="signature-heart">♥</span><span class="signature-name">Pugu</span>
+      <span class="signature-line"></span>
+    </a>
+    <div class="eyebrow"><span></span> Interactive Love Corner <span></span></div>
+    <h1>Jar, <em>Coupons</em> &amp; Vault 💌</h1>
+    <p class="subtitle">Little notes whenever you smile or miss me, coupons you can redeem anytime, and letters waiting for future dates.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="jar">🫙 Love Jar</button>
+      <button type="button" class="tab-btn" data-tab="coupons">🎟️ Love Coupons</button>
+      <button type="button" class="tab-btn" data-tab="vault">🔐 Secret Vault</button>
+    </div>
+  </header>
+
+  <!-- PANEL 1: DIGITAL LOVE JAR -->
+  <section class="panel active" id="panel-jar">
+    <div class="jar-card">
+      <button type="button" class="jar-orb" id="jarPullIcon" aria-label="Pull a reason">🫙</button>
+      <div class="jar-note">
+        <span class="jar-num" id="jarNum">Reason #01 of 24</span>
+        <p class="jar-text" id="jarText">Tap the jar or button below whenever you want a sweet reminder of why I love you.</p>
+      </div>
+      <div class="jar-actions">
+        <button type="button" class="btn-primary" id="nextReasonBtn">✨ Pull Another Note</button>
+        <button type="button" class="btn-ghost" id="saveReasonBtn">♡ Save Favorite</button>
+      </div>
+      <div class="jar-meta" id="jarMeta">Saved favorites stay right here on your device.</div>
+      <div class="fav-list" id="favList"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: REDEEMABLE LOVE COUPONS -->
+  <section class="panel" id="panel-coupons">
+    <div class="coupon-grid" id="couponGrid"></div>
+    <div class="reset-row">
+      Want to reuse all your coupons? <button type="button" class="reset-link" id="resetCouponsBtn">Refresh coupons ↻</button>
+    </div>
+  </section>
+
+  <!-- PANEL 3: SECRET & DATE-LOCKED VAULT -->
+  <section class="panel" id="panel-vault">
+    <div class="vault-grid">
+      <article class="vault-card wide">
+        <span class="v-badge">Passcode Envelope</span>
+        <h3>A Secret Note Just for Today 🔐</h3>
+        <p>Enter your secret code to break the seal. (Hint: your nickname, our Telegram starter word, or 2207 ♡)</p>
+        <div class="pass-row">
+          <input type="text" class="pass-input" id="vaultPass" placeholder="Enter secret word…">
+          <button type="button" class="btn-primary" id="vaultUnlockBtn">Unlock 💌</button>
+        </div>
+        <div class="secret-reveal" id="vaultSecret">
+          <strong>For My Bugu ♥</strong><br><br>
+          No matter how many chapters we add to this website, my favorite thing is still the simplest one: waking up knowing I get to love you, talk to you, tease you, and walk beside you through every ordinary and special day. You are always my first choice — today and every tomorrow. — Pugu ✨
+        </div>
+      </article>
+
+      <article class="vault-card" data-unlock="2026-12-22T00:27:00+05:30" data-msg="Happy 17 Months, Bugu! Another month of staying soft, patient, and endlessly yours. ♥">
+        <span class="v-badge">22 December 2026</span>
+        <h3>17th Month Capsule 🌙</h3>
+        <p class="v-body">Locked until our 17-month midnight arrives.</p>
+        <div class="v-timer">Calculating...</div>
+      </article>
+
+      <article class="vault-card" data-unlock="2027-01-01T00:00:00+05:30" data-msg="Happy New Year 2027, My Bugu! Here is to another 365 days of memories together. ✨">
+        <span class="v-badge">01 January 2027</span>
+        <h3>New Year 2027 Letter 🎆</h3>
+        <p class="v-body">Opens automatically at midnight on 1st Jan 2027.</p>
+        <div class="v-timer">Calculating...</div>
+      </article>
+
+      <article class="vault-card wide" data-unlock="2027-07-22T00:27:00+05:30" data-msg="Two full years of us! From a random 'Hey Meow' to 730 days of choosing each other. Happy 2nd Anniversary, Bugu ♥">
+        <span class="v-badge">22 July 2027</span>
+        <h3>2nd Year Anniversary Vault 💍</h3>
+        <p class="v-body">Waiting for our second anniversary midnight — every second counts down right here.</p>
+        <div class="v-timer">Calculating...</div>
+      </article>
+    </div>
+  </section>
+
+  <div class="bottom-navigation">
+    <a class="nav-side" href="timeline.html">🗺️ Story Timeline</a>
+    <a class="nav-side" href="index.html">🏡 Home</a>
+  </div>
+</main>
+
+<script>
+(() => {
+  // Tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("active"));
+      panels.forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // 1. Digital Love Jar
+  const REASONS = [
+    "Because one random 'hey meow' turned into my favorite lifetime story.",
+    "Because your smile can fix my worst day in less than two seconds.",
+    "Because even from miles away, talking to you feels like coming home.",
+    "Because you stay patient and gentle even when days are hard.",
+    "Because your cute expressions live rent-free in my head all day.",
+    "Because late-night calls with you make time disappear completely.",
+    "Because you notice the smallest details that nobody else sees.",
+    "Because hearing your voice brings instant calm to my messy mind.",
+    "Because we can be completely silly together without ever pretending.",
+    "Because distance tested us and still couldn't shrink how much I care.",
+    "Because your random selfies always catch me smiling at my screen.",
+    "Because you care deeply, honestly, and with your whole heart.",
+    "Because even silence with you on call feels warm and comforting.",
+    "Because you forgive gently and choose us over ego every time.",
+    "Because every song I like somehow ends up reminding me of you.",
+    "Because you make ordinary Tuesday evenings feel like celebrations.",
+    "Because I still get butterflies before opening your good morning text.",
+    "Because you inspire me to become calmer, kinder, and better.",
+    "Because you held onto us through confusion, tears, and growth.",
+    "Because loving you feels natural — never forced, never fake.",
+    "Because my favorite future always has you standing right next to me.",
+    "Because nobody else could ever replace your place in my heart.",
+    "Because you are my peace, my comfort, and my favorite notification.",
+    "Because if I had to choose all over again, I would still pick you."
+  ];
+  const FAV_KEY = "bugu_jar_favs_v1";
+  let curReasonIdx = 0;
+  const jarNum = document.getElementById("jarNum");
+  const jarText = document.getElementById("jarText");
+  const favList = document.getElementById("favList");
+
+  function loadFavs() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch { return []; }
+  }
+  function saveFavs(arr) {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch {}
+  }
+  function renderFavs() {
+    const favs = loadFavs();
+    favList.innerHTML = favs.map((idx, i) => `
+      <div class="fav-chip">
+        <span>💗 ${REASONS[idx] || ""}</span>
+        <button type="button" aria-label="Remove favorite" data-rem="${i}">×</button>
+      </div>
+    `).join("");
+    favList.querySelectorAll("[data-rem]").forEach(b => {
+      b.addEventListener("click", () => {
+        const arr = loadFavs();
+        arr.splice(Number(b.dataset.rem), 1);
+        saveFavs(arr);
+        renderFavs();
+      });
+    });
+  }
+  function showRandomReason() {
+    let next = Math.floor(Math.random() * REASONS.length);
+    if (REASONS.length > 1 && next === curReasonIdx) next = (next + 1) % REASONS.length;
+    curReasonIdx = next;
+    jarNum.textContent = `Reason #${String(next + 1).padStart(2, "0")} of ${REASONS.length}`;
+    jarText.textContent = REASONS[next];
+  }
+  document.getElementById("jarPullIcon").addEventListener("click", showRandomReason);
+  document.getElementById("nextReasonBtn").addEventListener("click", showRandomReason);
+  document.getElementById("saveReasonBtn").addEventListener("click", () => {
+    const favs = loadFavs();
+    if (!favs.includes(curReasonIdx)) {
+      favs.unshift(curReasonIdx);
+      saveFavs(favs.slice(0, 12));
+      renderFavs();
+    }
+  });
+  showRandomReason();
+  renderFavs();
+
+  // 2. Redeemable Love Coupons
+  const COUPONS = [
+    { id: "hug", icon: "🤗", tag: "Anytime", title: "Unlimited Warm Hug Pass", desc: "Redeem for one extra-long, no-let-go hug as soon as we meet." },
+    { id: "call", icon: "🌙", tag: "Late Night", title: "Midnight Listening Pass", desc: "Talk about anything — rants, stories, or silence — zero rushing." },
+    { id: "peace", icon: "🕊️", tag: "No Ego", title: "Instant Peace & Calm Card", desc: "Skip the fight and go straight to understanding & soft hugs." },
+    { id: "note", icon: "💌", tag: "From Pugu", title: "Fresh Handwritten Letter", desc: "Claim a new heartfelt note or voice message written just for you." },
+    { id: "date", icon: "🎮", tag: "Together", title: "Your-Choice Movie / Game", desc: "You pick what we watch or play — full attention, zero distractions." },
+    { id: "mood", icon: "🍫", tag: "Care Kit", title: "Bad-Mood Rescue Coupon", desc: "Extra patience, sweetness, and comfort until your smile returns." }
+  ];
+  const COUPON_KEY = "bugu_coupons_v1";
+  const couponGrid = document.getElementById("couponGrid");
+
+  function loadCoupons() {
+    try { return JSON.parse(localStorage.getItem(COUPON_KEY) || "{}"); } catch { return {}; }
+  }
+  function saveCoupons(obj) {
+    try { localStorage.setItem(COUPON_KEY, JSON.stringify(obj)); } catch {}
+  }
+  function renderCoupons() {
+    const state = loadCoupons();
+    couponGrid.innerHTML = COUPONS.map(c => {
+      const done = Boolean(state[c.id]);
+      return `
+        <article class="coupon${done ? " redeemed" : ""}">
+          <div>
+            <div class="c-top"><span class="c-ico">${c.icon}</span><span class="c-tag">${done ? "Redeemed ✓" : c.tag}</span></div>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+          </div>
+          <button type="button" class="c-btn" data-cid="${c.id}">${done ? "Redeemed 💖" : "Redeem Now"}</button>
+        </article>
+      `;
+    }).join("");
+    couponGrid.querySelectorAll(".c-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const st = loadCoupons();
+        st[btn.dataset.cid] = !st[btn.dataset.cid];
+        saveCoupons(st);
+        renderCoupons();
+      });
+    });
+  }
+  document.getElementById("resetCouponsBtn").addEventListener("click", () => {
+    saveCoupons({});
+    renderCoupons();
+  });
+  renderCoupons();
+
+  // 3. Passcode & Date-Locked Secret Vault
+  const vaultPass = document.getElementById("vaultPass");
+  const vaultSecret = document.getElementById("vaultSecret");
+  function tryUnlock() {
+    const val = (vaultPass.value || "").trim().toLowerCase();
+    if (["bugu", "pugu", "meow", "2207", "22072025"].includes(val)) {
+      vaultSecret.classList.add("show");
+      vaultPass.style.borderColor = "#66aa96";
+    } else {
+      vaultPass.value = "";
+      vaultPass.placeholder = "Try 'bugu', 'meow', or '2207' ♡";
+    }
+  }
+  document.getElementById("vaultUnlockBtn").addEventListener("click", tryUnlock);
+  vaultPass.addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
+
+  function updateVaultDates() {
+    const now = Date.now();
+    document.querySelectorAll(".vault-card[data-unlock]").forEach(card => {
+      const target = new Date(card.dataset.unlock).getTime();
+      const diff = target - now;
+      const timerEl = card.querySelector(".v-timer");
+      const bodyEl = card.querySelector(".v-body");
+      if (diff <= 0) {
+        if (bodyEl) bodyEl.textContent = card.dataset.msg || "Unlocked ♡";
+        if (timerEl) timerEl.textContent = "✨ Unlocked for you ♡";
+      } else {
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        if (timerEl) timerEl.textContent = `🔒 Opens in ${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m`;
+      }
+    });
+  }
+  updateVaultDates();
+  setInterval(updateVaultDates, 30000);
+})();
+</script>
+<script defer src="site-nav.js"></script>
+</body>
+</html>

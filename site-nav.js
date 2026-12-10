@@ -25,6 +25,8 @@
     { label: "Gallery", icon: "📷", href: "gallery.html" },
     { label: "Support", icon: "💗", href: "emotional_support.html" },
     { label: "Love Book", icon: "📖", href: "our-love-book.html" },
+    { label: "Timeline", icon: "🗺️", href: "timeline.html" },
+    { label: "Love Jar", icon: "💌", href: "love-corner.html" },
   ];
 
   const SEQUENCES = [
@@ -119,6 +121,8 @@
       "gallery.html": ["Home", "index.html"],
       "emotional_support.html": ["Home", "index.html"],
       "our-love-book.html": ["Home", "index.html"],
+      "timeline.html": ["Home", "index.html"],
+      "love-corner.html": ["Home", "index.html"],
       "early/7daysproposal.html": ["7 Days Menu", "early/7days_menu.html"],
       "anniversaries/1st/1year_anniversary.html": ["Anniversaries", "anniversaries.html"],
       "anniversaries/2nd/2year_anniversary.html": ["Anniversaries", "anniversaries.html"],
