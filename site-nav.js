@@ -205,10 +205,7 @@
   style.textContent = `
     #jnavPill{
       position:fixed;
-      top:12px;
-      left:12px;
-      right:auto;
-      bottom:auto;
+      ${useTopCorner ? "top:max(12px,env(safe-area-inset-top));right:12px;" : "bottom:max(14px,env(safe-area-inset-bottom));right:14px;"}
       z-index:9990;
       display:inline-flex;
       align-items:center;
@@ -222,9 +219,18 @@
       backdrop-filter:blur(16px);
       -webkit-backdrop-filter:blur(16px);
       transition:opacity .25s ease,transform .25s ease;
+      -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;
     }
-    #jnavPill.jnav-ready{
-      transition:top .32s cubic-bezier(.22,1,.36,1),left .32s cubic-bezier(.22,1,.36,1),opacity .25s ease,transform .25s ease;
+    #jnavPill.jnav-custom{right:auto;bottom:auto}
+    #jnavPill.jnav-snap{
+      transition:left .28s cubic-bezier(.22,1,.36,1),top .28s cubic-bezier(.22,1,.36,1),opacity .25s ease,transform .2s ease;
+    }
+    #jnavPill.jnav-dragging{
+      transition:none!important;
+      transform:scale(1.06);
+      cursor:grabbing;
+      touch-action:none;
+      box-shadow:${dark ? "0 16px 38px rgba(0,0,0,.62),0 0 0 3px rgba(255,159,208,.28)" : "0 16px 38px rgba(182,79,131,.26),0 0 0 3px rgba(200,90,145,.2)"};
     }
     #jnavPill.jnav-hidden{opacity:0;pointer-events:none;transform:scale(.92)}
     .jnav-ico{
@@ -241,11 +247,6 @@
     }
     .jnav-ico:active{transform:scale(.92)}
     .jnav-sep{width:1px;height:16px;background:${dark ? "rgba(255,255,255,.16)" : "rgba(74,55,68,.12)"}}
-    @media(max-width:440px){
-      #jnavPill{padding:3px;gap:1px}
-      .jnav-ico{width:28px;height:28px;font-size:12.5px}
-      .jnav-sep{height:14px}
-    }
 
     #jnavModal{
       position:fixed;inset:0;z-index:10050;
@@ -326,13 +327,14 @@
     pill.innerHTML = `<button type="button" class="jnav-ico" id="jnavMenuBtn" aria-label="Quick jump menu" title="Quick Jump (Ctrl+K)">☰</button>`;
   } else {
     pill.innerHTML = `
-      <a class="jnav-ico" id="jnavBackBtn" href="${u(parent[1])}" aria-label="Back to ${parent[0]}" title="Back to ${parent[0]}">←</a>
+      <a class="jnav-ico" id="jnavBackBtn" href="${u(parent[1])}" draggable="false" aria-label="Back to ${parent[0]}" title="Back to ${parent[0]}">←</a>
       <span class="jnav-sep"></span>
       <button type="button" class="jnav-ico" id="jnavMenuBtn" aria-label="Quick jump menu" title="All Sections & Search">☰</button>
       <span class="jnav-sep"></span>
-      <a class="jnav-ico" id="jnavHomeBtn" href="${u("index.html")}" aria-label="Home" title="Home">⌂</a>
+      <a class="jnav-ico" id="jnavHomeBtn" href="${u("index.html")}" draggable="false" aria-label="Home" title="Home">⌂</a>
     `;
   }
+  pill.addEventListener("contextmenu", (e) => e.preventDefault());
   document.body.appendChild(pill);
 
   const modal = document.createElement("div");
@@ -451,215 +453,149 @@
     const introVisible = intro && getComputedStyle(intro).display !== "none" && getComputedStyle(intro).opacity !== "0";
     pill.classList.toggle("jnav-hidden", Boolean(lb || rawVisible || introVisible));
   }
-  const obs = new MutationObserver((muts) => {
-    let relevant = false;
-    for (const m of muts) {
-      const t = m.target;
-      if (t && t.closest && t.closest("#jnavPill, #jnavModal, #jlbOverlay")) continue;
-      if (m.type === "childList" && m.addedNodes.length === 1) {
-        const n = m.addedNodes[0];
-        if (n.nodeType === 1 && /\b(heart|petal|floating|sparkle|dot|confetti)\b/i.test(n.className || "")) continue;
-      }
-      relevant = true;
-      break;
-    }
-    if (!relevant) return;
-    syncOverlayVisibility();
-    scheduleReposition();
-  });
-  obs.observe(document.body, { attributes: true, childList: true, subtree: true, attributeFilter: ["class", "style"] });
+  const obs = new MutationObserver(syncOverlayVisibility);
+  obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "style"] });
   syncOverlayVisibility();
 
-  // Real-time anti-overlap & scroll-safe smart positioning
-  let curSlot = null;
-  let posRaf = 0;
+  // Edge-panel style hold-to-drag & snap to left/right edge (saved across pages)
+  const POS_KEY = "jnav_edge_pos_v1";
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 
-  function ensureScrollClearance() {
+  function applySavedEdgePos() {
     try {
-      const root = document.documentElement;
-      const bodyCs = getComputedStyle(document.body);
-      const htmlCs = getComputedStyle(root);
-      if (bodyCs.overflowY === "hidden" || htmlCs.overflowY === "hidden" || htmlCs.overflowY === "clip") return;
-      if (root.scrollHeight <= window.innerHeight + 20) return;
-      const pb = parseFloat(bodyCs.paddingBottom) || 0;
-      if (pb < 72) document.body.style.paddingBottom = "72px";
+      const raw = localStorage.getItem(POS_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || (saved.edge !== "left" && saved.edge !== "right")) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const rect = pill.getBoundingClientRect();
+      const pw = Math.ceil(rect.width) || (isHome ? 40 : 112);
+      const ph = Math.ceil(rect.height) || 40;
+      const minY = 12;
+      const maxY = Math.max(minY, vh - ph - 12);
+      const x = saved.edge === "left" ? 12 : Math.max(12, vw - pw - 12);
+      const y = clamp(Math.round(minY + (Number(saved.yRatio) || 0) * (maxY - minY)), minY, maxY);
+      pill.classList.add("jnav-custom");
+      pill.style.left = x + "px";
+      pill.style.top = y + "px";
     } catch {}
   }
 
-  function intersectArea(a, b) {
-    const x1 = Math.max(a.l, b.l);
-    const y1 = Math.max(a.t, b.t);
-    const x2 = Math.min(a.r, b.r);
-    const y2 = Math.min(a.b, b.b);
-    return x2 > x1 && y2 > y1 ? (x2 - x1) * (y2 - y1) : 0;
-  }
+  applySavedEdgePos();
+  window.addEventListener("resize", applySavedEdgePos, { passive: true });
 
-  function collectObstacles(vw, vh) {
-    const out = [];
-    const range = document.createRange();
+  let holdTimer = null;
+  let isDragging = false;
+  let suppressClick = false;
+  let pointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let origLeft = 0;
+  let origTop = 0;
+  let curLeft = 0;
+  let curTop = 0;
 
-    const addRect = (r, weight) => {
-      if (!r || r.width < 2 || r.height < 2) return;
-      if (r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) return;
-      out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, w: weight });
-    };
-
-    const isVisible = (el) => {
-      if (!el || el.closest("#jnavPill, #jnavModal, #jlbOverlay")) return false;
-      const cs = getComputedStyle(el);
-      if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) return false;
-      return true;
-    };
-
-    // 1. Strict interactive controls (must never overlap)
-    const controls = document.querySelectorAll(
-      'button, a[href], input, select, textarea, audio, [role="button"], [onclick], .music-btn, .music-toggle, #musicBtn, .toggle, .back, .back-btn, .next-btn, .nav-side, .nav-back, .surpriseBtn, .topbar'
-    );
-    for (const el of controls) {
-      if (!isVisible(el)) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) continue;
-      if (r.width >= vw * 0.92 && r.height >= vh * 0.65) continue;
-      const isLargeCard = el.tagName === "A" && r.width > vw * 0.55 && r.height > 100;
-      if (isLargeCard) {
-        addRect(r, 3);
-        const kids = el.querySelectorAll("h1, h2, h3, p, span, .card-title, .card-label, .card-arrow, .icon, .date-pill, .arrow, img");
-        for (const k of kids) {
-          if (isVisible(k)) addRect(k.getBoundingClientRect(), 4000);
-        }
-      } else {
-        addRect(r, 12000);
+  pill.addEventListener(
+    "click",
+    (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
       }
-    }
+    },
+    true
+  );
 
-    // 2. Readable text lines, headings, images & footer
-    const textEls = document.querySelectorAll("h1, h2, h3, h4, p, li, blockquote, label, figcaption, .caption, .signature, .eyebrow, .subtitle, .intro, .timer, #timer, .date, .status, .chapter, img, footer");
-    for (const el of textEls) {
-      if (!isVisible(el)) continue;
-      const r = el.getBoundingClientRect();
-      if (r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
-      if (el.tagName === "IMG" || el.classList.contains("signature")) {
-        if (r.width < vw * 0.92 || r.height < vh * 0.7) addRect(r, 700);
-        continue;
+  pill.addEventListener("pointerdown", (e) => {
+    if (e.button && e.button !== 0) return;
+    const rect = pill.getBoundingClientRect();
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+    origLeft = rect.left;
+    origTop = rect.top;
+    curLeft = rect.left;
+    curTop = rect.top;
+
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      isDragging = true;
+      suppressClick = true;
+      pill.classList.remove("jnav-snap");
+      pill.classList.add("jnav-custom", "jnav-dragging");
+      pill.style.left = origLeft + "px";
+      pill.style.top = origTop + "px";
+      try {
+        pill.setPointerCapture(pointerId);
+      } catch {}
+      try {
+        if (navigator.vibrate) navigator.vibrate(15);
+      } catch {}
+    }, 240);
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (holdTimer && !isDragging) {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
       }
-      for (const node of el.childNodes) {
-        if (node.nodeType !== 3 || !node.nodeValue || !node.nodeValue.trim()) continue;
-        try {
-          range.selectNodeContents(node);
-          const rects = range.getClientRects();
-          for (const tr of rects) addRect(tr, 500);
-        } catch {}
-      }
+      return;
     }
-    return out;
-  }
-
-  function scoreBox(x, y, pw, ph, obsList) {
-    const box = { l: x - 6, t: y - 6, r: x + pw + 6, b: y + ph + 6 };
-    let score = 0;
-    for (let i = 0; i < obsList.length; i++) {
-      const area = intersectArea(box, obsList[i]);
-      if (area > 0) score += obsList[i].w + area * (obsList[i].w >= 4000 ? 10 : 1);
-    }
-    return score;
-  }
-
-  function buildSlots(vw, vh, pw, ph) {
-    const padX = vw < 520 ? 8 : 14;
-    const padT = vw < 520 ? 8 : 12;
-    const padB = vw < 520 ? 10 : 14;
-    const rx = Math.max(8, vw - pw - padX);
-    const lx = padX;
-    const ty = padT;
-    const by = Math.max(padT, vh - ph - padB);
-    const midY = Math.max(padT, Math.round((vh - ph) / 2));
-    const cx = Math.max(8, Math.round((vw - pw) / 2));
-    const lowTop = Math.min(by, 68);
-    const highBot = Math.max(padT, vh - ph - 72);
-    const midTop = Math.min(by, 118);
-    const midBot = Math.max(padT, vh - ph - 122);
-
-    const base = useTopCorner
-      ? [
-          { id: "tr", x: rx, y: ty },
-          { id: "tl", x: lx, y: ty },
-          { id: "br", x: rx, y: by },
-          { id: "bl", x: lx, y: by },
-        ]
-      : [
-          { id: "tr", x: rx, y: ty },
-          { id: "br", x: rx, y: by },
-          { id: "tl", x: lx, y: ty },
-          { id: "bl", x: lx, y: by },
-        ];
-
-    return base.concat([
-      { id: "bc", x: cx, y: by },
-      { id: "tc", x: cx, y: ty },
-      { id: "tr2", x: rx, y: lowTop },
-      { id: "tl2", x: lx, y: lowTop },
-      { id: "br2", x: rx, y: highBot },
-      { id: "bl2", x: lx, y: highBot },
-      { id: "tr3", x: rx, y: midTop },
-      { id: "tl3", x: lx, y: midTop },
-      { id: "br3", x: rx, y: midBot },
-      { id: "bl3", x: lx, y: midBot },
-      { id: "mr", x: Math.max(8, vw - pw - 8), y: midY },
-      { id: "ml", x: 8, y: midY },
-    ]);
-  }
-
-  function updatePillPosition() {
-    posRaf = 0;
-    if (pill.classList.contains("jnav-hidden")) return;
+    if (!isDragging || (pointerId !== null && e.pointerId !== pointerId)) return;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const rect = pill.getBoundingClientRect();
     const pw = Math.ceil(rect.width) || (isHome ? 40 : 112);
     const ph = Math.ceil(rect.height) || 40;
-    const slots = buildSlots(vw, vh, pw, ph);
-    const obsList = collectObstacles(vw, vh);
+    curLeft = clamp(origLeft + (e.clientX - startX), 8, Math.max(8, vw - pw - 8));
+    curTop = clamp(origTop + (e.clientY - startY), 10, Math.max(10, vh - ph - 10));
+    pill.style.left = curLeft + "px";
+    pill.style.top = curTop + "px";
+  });
 
-    if (curSlot) {
-      const same = slots.find((s) => s.id === curSlot.id) || curSlot;
-      const sx = Math.min(Math.max(8, same.x), Math.max(8, vw - pw - 8));
-      const sy = Math.min(Math.max(8, same.y), Math.max(8, vh - ph - 8));
-      if (scoreBox(sx, sy, pw, ph, obsList) === 0) {
-        pill.style.left = sx + "px";
-        pill.style.top = sy + "px";
-        return;
-      }
+  function finishDrag(e) {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
     }
+    if (!isDragging) return;
+    isDragging = false;
+    try {
+      if (pointerId !== null) pill.releasePointerCapture(pointerId);
+    } catch {}
+    pointerId = null;
 
-    let best = slots[0];
-    let bestScore = Infinity;
-    for (const s of slots) {
-      const sc = scoreBox(s.x, s.y, pw, ph, obsList);
-      if (sc < bestScore) {
-        bestScore = sc;
-        best = s;
-        if (sc === 0) break;
-      }
-    }
-    curSlot = best;
-    pill.style.left = best.x + "px";
-    pill.style.top = best.y + "px";
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = pill.getBoundingClientRect();
+    const pw = Math.ceil(rect.width) || (isHome ? 40 : 112);
+    const ph = Math.ceil(rect.height) || 40;
+    const edge = curLeft + pw / 2 < vw / 2 ? "left" : "right";
+    const snapX = edge === "left" ? 12 : Math.max(12, vw - pw - 12);
+    const minY = 12;
+    const maxY = Math.max(minY, vh - ph - 12);
+    const snapY = clamp(Math.round(curTop), minY, maxY);
+    const yRatio = maxY > minY ? (snapY - minY) / (maxY - minY) : 0;
+
+    pill.classList.remove("jnav-dragging");
+    pill.classList.add("jnav-snap", "jnav-custom");
+    pill.style.left = snapX + "px";
+    pill.style.top = snapY + "px";
+
+    try {
+      localStorage.setItem(POS_KEY, JSON.stringify({ edge, yRatio }));
+    } catch {}
+
+    setTimeout(() => {
+      suppressClick = false;
+    }, 120);
   }
 
-  function scheduleReposition() {
-    if (posRaf) return;
-    posRaf = requestAnimationFrame(updatePillPosition);
-  }
-
-  ensureScrollClearance();
-  updatePillPosition();
-  requestAnimationFrame(() => pill.classList.add("jnav-ready"));
-  window.addEventListener("scroll", scheduleReposition, { passive: true });
-  window.addEventListener("resize", () => { ensureScrollClearance(); scheduleReposition(); }, { passive: true });
-  window.addEventListener("load", () => { ensureScrollClearance(); scheduleReposition(); });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => { ensureScrollClearance(); scheduleReposition(); });
-  }
+  window.addEventListener("pointerup", finishDrag);
+  window.addEventListener("pointercancel", finishDrag);
 
   // Load shared photo lightbox on photo/memory pages (skipped cleanly on Love Book / existing multi-lightboxes)
   if (!document.getElementById("bookStage") && !document.getElementById("jlbOverlay")) {
