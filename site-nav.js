@@ -205,7 +205,10 @@
   style.textContent = `
     #jnavPill{
       position:fixed;
-      ${useTopCorner ? "top:max(12px,env(safe-area-inset-top));right:12px;" : "bottom:max(14px,env(safe-area-inset-bottom));right:14px;"}
+      top:12px;
+      left:12px;
+      right:auto;
+      bottom:auto;
       z-index:9990;
       display:inline-flex;
       align-items:center;
@@ -219,6 +222,9 @@
       backdrop-filter:blur(16px);
       -webkit-backdrop-filter:blur(16px);
       transition:opacity .25s ease,transform .25s ease;
+    }
+    #jnavPill.jnav-ready{
+      transition:top .32s cubic-bezier(.22,1,.36,1),left .32s cubic-bezier(.22,1,.36,1),opacity .25s ease,transform .25s ease;
     }
     #jnavPill.jnav-hidden{opacity:0;pointer-events:none;transform:scale(.92)}
     .jnav-ico{
@@ -235,6 +241,11 @@
     }
     .jnav-ico:active{transform:scale(.92)}
     .jnav-sep{width:1px;height:16px;background:${dark ? "rgba(255,255,255,.16)" : "rgba(74,55,68,.12)"}}
+    @media(max-width:440px){
+      #jnavPill{padding:3px;gap:1px}
+      .jnav-ico{width:28px;height:28px;font-size:12.5px}
+      .jnav-sep{height:14px}
+    }
 
     #jnavModal{
       position:fixed;inset:0;z-index:10050;
@@ -440,9 +451,215 @@
     const introVisible = intro && getComputedStyle(intro).display !== "none" && getComputedStyle(intro).opacity !== "0";
     pill.classList.toggle("jnav-hidden", Boolean(lb || rawVisible || introVisible));
   }
-  const obs = new MutationObserver(syncOverlayVisibility);
-  obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class", "style"] });
+  const obs = new MutationObserver((muts) => {
+    let relevant = false;
+    for (const m of muts) {
+      const t = m.target;
+      if (t && t.closest && t.closest("#jnavPill, #jnavModal, #jlbOverlay")) continue;
+      if (m.type === "childList" && m.addedNodes.length === 1) {
+        const n = m.addedNodes[0];
+        if (n.nodeType === 1 && /\b(heart|petal|floating|sparkle|dot|confetti)\b/i.test(n.className || "")) continue;
+      }
+      relevant = true;
+      break;
+    }
+    if (!relevant) return;
+    syncOverlayVisibility();
+    scheduleReposition();
+  });
+  obs.observe(document.body, { attributes: true, childList: true, subtree: true, attributeFilter: ["class", "style"] });
   syncOverlayVisibility();
+
+  // Real-time anti-overlap & scroll-safe smart positioning
+  let curSlot = null;
+  let posRaf = 0;
+
+  function ensureScrollClearance() {
+    try {
+      const root = document.documentElement;
+      const bodyCs = getComputedStyle(document.body);
+      const htmlCs = getComputedStyle(root);
+      if (bodyCs.overflowY === "hidden" || htmlCs.overflowY === "hidden" || htmlCs.overflowY === "clip") return;
+      if (root.scrollHeight <= window.innerHeight + 20) return;
+      const pb = parseFloat(bodyCs.paddingBottom) || 0;
+      if (pb < 72) document.body.style.paddingBottom = "72px";
+    } catch {}
+  }
+
+  function intersectArea(a, b) {
+    const x1 = Math.max(a.l, b.l);
+    const y1 = Math.max(a.t, b.t);
+    const x2 = Math.min(a.r, b.r);
+    const y2 = Math.min(a.b, b.b);
+    return x2 > x1 && y2 > y1 ? (x2 - x1) * (y2 - y1) : 0;
+  }
+
+  function collectObstacles(vw, vh) {
+    const out = [];
+    const range = document.createRange();
+
+    const addRect = (r, weight) => {
+      if (!r || r.width < 2 || r.height < 2) return;
+      if (r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) return;
+      out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom, w: weight });
+    };
+
+    const isVisible = (el) => {
+      if (!el || el.closest("#jnavPill, #jnavModal, #jlbOverlay")) return false;
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) return false;
+      return true;
+    };
+
+    // 1. Strict interactive controls (must never overlap)
+    const controls = document.querySelectorAll(
+      'button, a[href], input, select, textarea, audio, [role="button"], [onclick], .music-btn, .music-toggle, #musicBtn, .toggle, .back, .back-btn, .next-btn, .nav-side, .nav-back, .surpriseBtn, .topbar'
+    );
+    for (const el of controls) {
+      if (!isVisible(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      if (r.width >= vw * 0.92 && r.height >= vh * 0.65) continue;
+      const isLargeCard = el.tagName === "A" && r.width > vw * 0.55 && r.height > 100;
+      if (isLargeCard) {
+        addRect(r, 3);
+        const kids = el.querySelectorAll("h1, h2, h3, p, span, .card-title, .card-label, .card-arrow, .icon, .date-pill, .arrow, img");
+        for (const k of kids) {
+          if (isVisible(k)) addRect(k.getBoundingClientRect(), 4000);
+        }
+      } else {
+        addRect(r, 12000);
+      }
+    }
+
+    // 2. Readable text lines, headings, images & footer
+    const textEls = document.querySelectorAll("h1, h2, h3, h4, p, li, blockquote, label, figcaption, .caption, .signature, .eyebrow, .subtitle, .intro, .timer, #timer, .date, .status, .chapter, img, footer");
+    for (const el of textEls) {
+      if (!isVisible(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
+      if (el.tagName === "IMG" || el.classList.contains("signature")) {
+        if (r.width < vw * 0.92 || r.height < vh * 0.7) addRect(r, 700);
+        continue;
+      }
+      for (const node of el.childNodes) {
+        if (node.nodeType !== 3 || !node.nodeValue || !node.nodeValue.trim()) continue;
+        try {
+          range.selectNodeContents(node);
+          const rects = range.getClientRects();
+          for (const tr of rects) addRect(tr, 500);
+        } catch {}
+      }
+    }
+    return out;
+  }
+
+  function scoreBox(x, y, pw, ph, obsList) {
+    const box = { l: x - 6, t: y - 6, r: x + pw + 6, b: y + ph + 6 };
+    let score = 0;
+    for (let i = 0; i < obsList.length; i++) {
+      const area = intersectArea(box, obsList[i]);
+      if (area > 0) score += obsList[i].w + area * (obsList[i].w >= 4000 ? 10 : 1);
+    }
+    return score;
+  }
+
+  function buildSlots(vw, vh, pw, ph) {
+    const padX = vw < 520 ? 8 : 14;
+    const padT = vw < 520 ? 8 : 12;
+    const padB = vw < 520 ? 10 : 14;
+    const rx = Math.max(8, vw - pw - padX);
+    const lx = padX;
+    const ty = padT;
+    const by = Math.max(padT, vh - ph - padB);
+    const midY = Math.max(padT, Math.round((vh - ph) / 2));
+    const cx = Math.max(8, Math.round((vw - pw) / 2));
+    const lowTop = Math.min(by, 68);
+    const highBot = Math.max(padT, vh - ph - 72);
+    const midTop = Math.min(by, 118);
+    const midBot = Math.max(padT, vh - ph - 122);
+
+    const base = useTopCorner
+      ? [
+          { id: "tr", x: rx, y: ty },
+          { id: "tl", x: lx, y: ty },
+          { id: "br", x: rx, y: by },
+          { id: "bl", x: lx, y: by },
+        ]
+      : [
+          { id: "tr", x: rx, y: ty },
+          { id: "br", x: rx, y: by },
+          { id: "tl", x: lx, y: ty },
+          { id: "bl", x: lx, y: by },
+        ];
+
+    return base.concat([
+      { id: "bc", x: cx, y: by },
+      { id: "tc", x: cx, y: ty },
+      { id: "tr2", x: rx, y: lowTop },
+      { id: "tl2", x: lx, y: lowTop },
+      { id: "br2", x: rx, y: highBot },
+      { id: "bl2", x: lx, y: highBot },
+      { id: "tr3", x: rx, y: midTop },
+      { id: "tl3", x: lx, y: midTop },
+      { id: "br3", x: rx, y: midBot },
+      { id: "bl3", x: lx, y: midBot },
+      { id: "mr", x: Math.max(8, vw - pw - 8), y: midY },
+      { id: "ml", x: 8, y: midY },
+    ]);
+  }
+
+  function updatePillPosition() {
+    posRaf = 0;
+    if (pill.classList.contains("jnav-hidden")) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = pill.getBoundingClientRect();
+    const pw = Math.ceil(rect.width) || (isHome ? 40 : 112);
+    const ph = Math.ceil(rect.height) || 40;
+    const slots = buildSlots(vw, vh, pw, ph);
+    const obsList = collectObstacles(vw, vh);
+
+    if (curSlot) {
+      const same = slots.find((s) => s.id === curSlot.id) || curSlot;
+      const sx = Math.min(Math.max(8, same.x), Math.max(8, vw - pw - 8));
+      const sy = Math.min(Math.max(8, same.y), Math.max(8, vh - ph - 8));
+      if (scoreBox(sx, sy, pw, ph, obsList) === 0) {
+        pill.style.left = sx + "px";
+        pill.style.top = sy + "px";
+        return;
+      }
+    }
+
+    let best = slots[0];
+    let bestScore = Infinity;
+    for (const s of slots) {
+      const sc = scoreBox(s.x, s.y, pw, ph, obsList);
+      if (sc < bestScore) {
+        bestScore = sc;
+        best = s;
+        if (sc === 0) break;
+      }
+    }
+    curSlot = best;
+    pill.style.left = best.x + "px";
+    pill.style.top = best.y + "px";
+  }
+
+  function scheduleReposition() {
+    if (posRaf) return;
+    posRaf = requestAnimationFrame(updatePillPosition);
+  }
+
+  ensureScrollClearance();
+  updatePillPosition();
+  requestAnimationFrame(() => pill.classList.add("jnav-ready"));
+  window.addEventListener("scroll", scheduleReposition, { passive: true });
+  window.addEventListener("resize", () => { ensureScrollClearance(); scheduleReposition(); }, { passive: true });
+  window.addEventListener("load", () => { ensureScrollClearance(); scheduleReposition(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { ensureScrollClearance(); scheduleReposition(); });
+  }
 
   // Load shared photo lightbox on photo/memory pages (skipped cleanly on Love Book / existing multi-lightboxes)
   if (!document.getElementById("bookStage") && !document.getElementById("jlbOverlay")) {
