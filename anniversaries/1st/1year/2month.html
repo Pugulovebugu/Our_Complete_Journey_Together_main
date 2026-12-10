@@ -178,6 +178,7 @@
     const ec = document.querySelector('.emoji-container');
     if (ec && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setInterval(() => {
+        if (document.hidden || ec.childElementCount > 14) return;
         const span = document.createElement('span');
         span.className = 'emoji select-none';
         span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
@@ -186,7 +187,7 @@
         span.setAttribute('aria-hidden', 'true');
         ec.appendChild(span);
         setTimeout(() => span.remove(), 3000);
-      }, 400);
+      }, 950);
     }
     const btn = document.getElementById('toggleLetterBtn');
     const wrap = document.getElementById('openBtnWrap');

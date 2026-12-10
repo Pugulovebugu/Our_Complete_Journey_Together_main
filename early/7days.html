@@ -217,14 +217,16 @@
             const container = document.querySelector('body');
             
             function createHeart() {
+                if (document.hidden || document.querySelectorAll('.spark-dot').length > 22) return;
                 const heart = document.createElement('div');
+                heart.className = 'spark-dot';
                 heart.innerHTML = '✧';
-                heart.style.position = 'absolute';
+                heart.style.position = 'fixed';
                 heart.style.color = '#f43f5e';
-                heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+                heart.style.fontSize = Math.random() * 14 + 10 + 'px';
                 heart.style.top = Math.random() * 100 + 'vh';
                 heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.opacity = Math.random() * 0.7 + 0.3;
+                heart.style.opacity = Math.random() * 0.65 + 0.25;
                 heart.style.animation = `float ${Math.random() * 4 + 3}s ease-in-out infinite`;
                 heart.style.pointerEvents = 'none';
                 container.appendChild(heart);
@@ -234,7 +236,7 @@
                 }, 5000);
             }
             
-            setInterval(createHeart, 300);
+            setInterval(createHeart, 1000);
         });
     </script>
 <script defer src="../site-nav.js"></script>

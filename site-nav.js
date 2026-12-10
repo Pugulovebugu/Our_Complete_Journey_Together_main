@@ -202,21 +202,18 @@
     try { nightOn = localStorage.getItem(NIGHT_KEY) === "1"; } catch {}
     if (nightOn) document.documentElement.classList.add("jnav-night");
   }
-  const topCornerPages = new Set([
-    "our-love-book.html",
-    "emotionalsupport/touch_me.html",
-    "anniversaries/2nd/2year/13month/code/13month.html",
-  ]);
-  const useTopCorner =
-    topCornerPages.has(rel) ||
-    rel.startsWith("special/valentine/1st/Valentine-week-new-theme/");
+  const useTopCorner = true;
 
   const style = document.createElement("style");
   style.id = "jnavStyles";
   style.textContent = `
+    @media(prefers-reduced-motion:no-preference){
+      @view-transition{navigation:auto}
+      html{scroll-behavior:smooth}
+    }
     #jnavPill{
       position:fixed;
-      ${useTopCorner ? "top:max(12px,env(safe-area-inset-top));right:12px;" : "bottom:max(14px,env(safe-area-inset-bottom));right:14px;"}
+      top:max(12px,env(safe-area-inset-top));right:12px;
       z-index:9990;
       display:inline-flex;
       align-items:center;
@@ -258,15 +255,22 @@
     }
     .jnav-ico:active{transform:scale(.92)}
     .jnav-sep{width:1px;height:16px;background:${dark ? "rgba(255,255,255,.16)" : "rgba(74,55,68,.12)"}}
+    @media(max-width:520px){
+      #jnavPill{padding:3px;gap:1px}
+      .jnav-ico{width:25px;height:25px;font-size:12px}
+      .jnav-sep{height:12px}
+    }
 
     #jnavModal{
       position:fixed;inset:0;z-index:10050;
-      display:none;align-items:center;justify-content:center;padding:16px;
+      display:flex;align-items:center;justify-content:center;padding:16px;
       background:rgba(20,14,24,.56);
       backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
       font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+      opacity:0;visibility:hidden;pointer-events:none;
+      transition:opacity .24s ease,visibility .24s ease;
     }
-    #jnavModal.open{display:flex}
+    #jnavModal.open{opacity:1;visibility:visible;pointer-events:auto}
     #jnavSheet{
       width:min(460px,100%);max-height:82dvh;overflow-y:auto;
       padding:18px 18px 16px;border-radius:26px;text-align:left;
@@ -274,7 +278,10 @@
       color:${dark ? "#f7eef5" : "#3a3038"};
       border:1px solid ${dark ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.95)"};
       box-shadow:0 24px 64px rgba(0,0,0,.32);
+      transform:translateY(18px) scale(.97);opacity:0;
+      transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s ease;
     }
+    #jnavModal.open #jnavSheet{transform:none;opacity:1}
     .jnav-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
     .jnav-head-actions{display:flex;align-items:center;gap:6px}
     .jnav-brand{font-size:.78rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:${dark ? "#f2a7cc" : "#b64f83"}}
@@ -374,7 +381,7 @@
       background:rgba(255,255,255,.08)!important;color:#f6e7f0!important;border-color:rgba(255,190,224,.18)!important;
     }
     @media(prefers-reduced-motion:reduce){
-      #jnavPill,.jnav-ico,.jnav-chip{transition:none!important}
+      #jnavPill,.jnav-ico,.jnav-chip,#jnavModal,#jnavSheet{transition:none!important}
     }
   `;
   document.head.appendChild(style);
@@ -598,12 +605,59 @@
   const POS_KEY = "jnav_edge_pos_v1";
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 
+  // Auto-place default edge pill cleanly away from visible buttons/links when user hasn't dragged it
+  function autoPlaceEdgePill() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = pill.getBoundingClientRect();
+    const pw = Math.ceil(rect.width) || (isHome ? 40 : 112);
+    const ph = Math.ceil(rect.height) || 40;
+    const candidates = [
+      { left: Math.max(8, vw - pw - 8), top: 10 },
+      { left: 8, top: 10 },
+      { left: Math.max(10, vw - pw - 10), top: Math.max(12, vh - ph - 14) },
+      { left: 10, top: Math.max(12, vh - ph - 14) },
+    ];
+    const obstacles = [];
+    for (const el of document.querySelectorAll("a,button,input,select,textarea,.night-btn,.color-btn,.back-btn,.toggle,#musicBtn,.signature,.logo,.brand")) {
+      if (el.closest("#jnavPill,#jnavModal,#jlbOverlay,.nav-hidden")) continue;
+      if (el.offsetParent === null && getComputedStyle(el).position !== "fixed") continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.opacity === "0") continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 10 || r.height < 10 || r.bottom < 0 || r.top > vh) continue;
+      obstacles.push(r);
+    }
+    let best = candidates[0];
+    let minHit = Infinity;
+    for (const c of candidates) {
+      const cr = { left: c.left - 4, top: c.top - 4, right: c.left + pw + 4, bottom: c.top + ph + 4 };
+      let hitArea = 0;
+      for (const o of obstacles) {
+        const ox = Math.max(0, Math.min(cr.right, o.right) - Math.max(cr.left, o.left));
+        const oy = Math.max(0, Math.min(cr.bottom, o.bottom) - Math.max(cr.top, o.top));
+        hitArea += ox * oy;
+      }
+      if (hitArea === 0) { best = c; break; }
+      if (hitArea < minHit) { minHit = hitArea; best = c; }
+    }
+    pill.classList.add("jnav-custom");
+    pill.style.left = best.left + "px";
+    pill.style.top = best.top + "px";
+  }
+
   function applySavedEdgePos() {
     try {
       const raw = localStorage.getItem(POS_KEY);
-      if (!raw) return;
+      if (!raw) {
+        autoPlaceEdgePill();
+        return;
+      }
       const saved = JSON.parse(raw);
-      if (!saved || (saved.edge !== "left" && saved.edge !== "right")) return;
+      if (!saved || (saved.edge !== "left" && saved.edge !== "right")) {
+        autoPlaceEdgePill();
+        return;
+      }
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const rect = pill.getBoundingClientRect();
@@ -616,10 +670,11 @@
       pill.classList.add("jnav-custom");
       pill.style.left = x + "px";
       pill.style.top = y + "px";
-    } catch {}
+    } catch { autoPlaceEdgePill(); }
   }
 
   applySavedEdgePos();
+  if (document.readyState !== "complete") window.addEventListener("load", applySavedEdgePos, { passive: true });
   window.addEventListener("resize", applySavedEdgePos, { passive: true });
 
   let holdTimer = null;

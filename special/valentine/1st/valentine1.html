@@ -49,8 +49,8 @@ h1{
     animation:glow 2s infinite ease-in-out;
 }
 @keyframes glow{
-    0%,100%{ box-shadow:0 0 12px rgba(255,120,180,0.5); }
-    50%{ box-shadow:0 0 20px rgba(255,120,180,0.9); }
+    0%,100%{ opacity:0.78; transform:scaleX(1); }
+    50%{ opacity:1; transform:scaleX(1.06); }
 }
 
 /* Main Card */
@@ -180,6 +180,15 @@ h1{
     100%{ transform:translateY(-80px) scale(0.8); opacity:0; }
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* mobile-card-fix */
+*,*::before,*::after{box-sizing:border-box}
+@media(max-width:600px){
+  body{padding-left:14px!important;padding-right:14px!important}
+  .navbar{width:calc(100% + 28px)!important;margin-left:-14px!important;margin-right:-14px!important}
+  .card,.special,.highlight{width:100%!important;max-width:100%!important;padding:22px 18px!important;border-radius:22px!important}
+  h1{font-size:clamp(2.05rem,8.5vw,3rem)!important}
+}
 </style>
 </head>
 
