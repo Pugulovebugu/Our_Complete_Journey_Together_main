@@ -163,19 +163,9 @@ setTimeout(showMessage,1200);
 
 showMessage();
 
-/* ⏳ TIMER */
-let start = new Date("2025-03-22");
-
-setInterval(()=>{
-let now = new Date();
-let diff = now - start;
-
-let days = Math.floor(diff/(1000*60*60*24));
-let months = Math.floor(days/30.44);
-
+/* ⏳ FIRST MEET MILESTONE */
 document.getElementById("timer").innerText =
-months + " Months • " + days + " Days 💜";
-},1000);
+"22 Mar 2025 → 22 Mar 2026 • 1 Year (365 Days) 💜";
 
 </script>
   

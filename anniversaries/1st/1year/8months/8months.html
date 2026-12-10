@@ -156,35 +156,24 @@ dots.forEach(d=>d.classList.remove('active'));
 dots[index].classList.add('active');
 },3000);
 
-let startDate = new Date('2025-07-22T00:27:00');
+let startDate = new Date('2025-07-22T00:27:00+05:30').getTime();
 
-setInterval(()=>{
-let now = new Date();
-
-let years = now.getFullYear() - startDate.getFullYear();
-let months = now.getMonth() - startDate.getMonth() + (years*12);
-
-let days = now.getDate() - startDate.getDate();
-let hours = now.getHours() - startDate.getHours();
-let minutes = now.getMinutes() - startDate.getMinutes();
-let seconds = now.getSeconds() - startDate.getSeconds();
-
-if(seconds < 0){ seconds += 60; minutes--; }
-if(minutes < 0){ minutes += 60; hours--; }
-if(hours < 0){ hours += 24; days--; }
-if(days < 0){
-  months--;
-  let prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-  days += prevMonth.getDate();
-}
+function updateLoveTimer(){
+const diff = Math.max(0, Date.now() - startDate);
+const days = Math.floor(diff / 86400000);
+const hours = Math.floor((diff % 86400000) / 3600000);
+const minutes = Math.floor((diff % 3600000) / 60000);
+const seconds = Math.floor((diff % 60000) / 1000);
 
 document.getElementById('months').innerText =
-`${months} Months Together`;
+'8 Months Milestone • 22 March 2026';
 
 document.getElementById('timer').innerText =
-`${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+`${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds Since 22 July 2025`;
+}
 
-},1000);
+updateLoveTimer();
+setInterval(updateLoveTimer, 1000);
 
 let eightIndex=0;
 
