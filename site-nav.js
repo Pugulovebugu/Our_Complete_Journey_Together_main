@@ -195,6 +195,13 @@
   }
 
   const dark = isDarkTheme();
+  const NIGHT_KEY = "jnav_night_v1";
+  const FAV_KEY = "bugu_fav_pages_v1";
+  let nightOn = false;
+  if (!dark) {
+    try { nightOn = localStorage.getItem(NIGHT_KEY) === "1"; } catch {}
+    if (nightOn) document.documentElement.classList.add("jnav-night");
+  }
   const topCornerPages = new Set([
     "our-love-book.html",
     "emotionalsupport/touch_me.html",
@@ -269,7 +276,36 @@
       box-shadow:0 24px 64px rgba(0,0,0,.32);
     }
     .jnav-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .jnav-head-actions{display:flex;align-items:center;gap:6px}
     .jnav-brand{font-size:.78rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:${dark ? "#f2a7cc" : "#b64f83"}}
+    .jnav-act{
+      height:30px;padding:0 10px;border-radius:999px;cursor:pointer;font-family:inherit;
+      border:1px solid ${dark ? "rgba(255,255,255,.16)" : "rgba(182,79,131,.2)"};
+      background:${dark ? "rgba(255,255,255,.08)" : "rgba(255,255,255,.86)"};
+      color:inherit;font-size:.72rem;font-weight:600;
+      display:inline-flex;align-items:center;gap:4px;
+      transition:transform .18s ease,border-color .18s ease,background .18s ease;
+    }
+    .jnav-act:hover{transform:translateY(-1px);border-color:${dark ? "rgba(242,167,204,.55)" : "rgba(200,90,145,.5)"}}
+    .jnav-act.active{
+      background:${dark ? "rgba(240,139,184,.24)" : "rgba(200,90,145,.16)"};
+      color:${dark ? "#ffb8da" : "#b64f83"};
+      border-color:${dark ? "rgba(240,139,184,.5)" : "rgba(200,90,145,.45)"};
+    }
+    .jnav-fav-chip{
+      display:inline-flex;align-items:center;border-radius:999px;
+      background:${dark ? "rgba(255,255,255,.09)" : "rgba(255,255,255,.86)"};
+      border:1px solid ${dark ? "rgba(255,255,255,.14)" : "rgba(182,79,131,.16)"};
+      color:${dark ? "#f7eef5" : "#4a3744"};overflow:hidden;
+    }
+    .jnav-fav-chip a{padding:6px 5px 6px 11px;font-size:.73rem;font-weight:600;text-decoration:none!important;color:inherit}
+    .jnav-fav-chip.active{
+      background:${dark ? "rgba(240,139,184,.22)" : "rgba(200,90,145,.14)"};
+      color:${dark ? "#ffb8da" : "#b64f83"};
+      border-color:${dark ? "rgba(240,139,184,.48)" : "rgba(200,90,145,.4)"};
+    }
+    .jnav-fav-del{border:0;background:transparent;color:inherit;opacity:.62;cursor:pointer;padding:6px 9px 6px 3px;font-size:.84rem;line-height:1}
+    .jnav-fav-del:hover{opacity:1;color:#d64584}
     .jnav-close{
       width:32px;height:32px;border:0;border-radius:50%;cursor:pointer;
       background:${dark ? "rgba(255,255,255,.12)" : "rgba(74,55,68,.08)"};
@@ -314,6 +350,29 @@
     .jnav-res:hover{border-color:${dark ? "rgba(242,167,204,.45)" : "rgba(200,90,145,.45)"}}
     .jnav-res b{font-size:.82rem;font-weight:600}
     .jnav-res small{font-size:.68rem;opacity:.72;margin-top:2px}
+    html.jnav-night,html.jnav-night body{
+      background:#17101c!important;
+      background-image:radial-gradient(circle at 18% 12%,rgba(200,90,145,.18),transparent 44%),radial-gradient(circle at 82% 85%,rgba(129,112,201,.16),transparent 46%)!important;
+      color:#efe2ea!important;
+    }
+    html.jnav-night body:before{opacity:.2!important}
+    html.jnav-night body:after{opacity:.05!important}
+    html.jnav-night h1,html.jnav-night h2,html.jnav-night h3,html.jnav-night .eyebrow,html.jnav-night .subtitle,html.jnav-night .intro,html.jnav-night .hero p{color:#eddce6!important}
+    html.jnav-night .card,html.jnav-night .btn,html.jnav-night .card-bg,html.jnav-night .memory-card,html.jnav-night .wish-card,html.jnav-night .milestone,html.jnav-night .jar-box,html.jnav-night .panel,html.jnav-night .letter,html.jnav-night .message-box,html.jnav-night .heartfelt-message-box,html.jnav-night .bg-white,html.jnav-night #love-letter-content{
+      background:rgba(34,23,42,.9)!important;border-color:rgba(255,190,224,.18)!important;color:#f3e6ee!important;box-shadow:0 14px 34px rgba(0,0,0,.44)!important;
+    }
+    html.jnav-night .signature,html.jnav-night .back,html.jnav-night .nav-side,html.jnav-night .pill,html.jnav-night .filter-tab{
+      background:rgba(38,25,48,.86)!important;border-color:rgba(255,190,224,.22)!important;color:#f3dce9!important;
+    }
+    html.jnav-night .signature-name{color:#f48fbd!important}
+    html.jnav-night p,html.jnav-night .btn-desc,html.jnav-night .desc,html.jnav-night .tap,html.jnav-night .date{color:#d9c3d0!important}
+    html.jnav-night .date{background:rgba(200,90,145,.2)!important}
+    html.jnav-night #jnavPill{background:rgba(24,17,34,.9)!important;border-color:rgba(255,190,224,.24)!important}
+    html.jnav-night .jnav-ico{color:#f6e7f0!important}
+    html.jnav-night #jnavSheet{background:rgba(24,17,34,.96)!important;color:#f6e7f0!important;border-color:rgba(255,190,224,.2)!important}
+    html.jnav-night .jnav-chip,html.jnav-night .jnav-res,html.jnav-night .jnav-search,html.jnav-night .jnav-act,html.jnav-night .jnav-fav-chip{
+      background:rgba(255,255,255,.08)!important;color:#f6e7f0!important;border-color:rgba(255,190,224,.18)!important;
+    }
     @media(prefers-reduced-motion:reduce){
       #jnavPill,.jnav-ico,.jnav-chip{transition:none!important}
     }
@@ -363,11 +422,19 @@
   modal.innerHTML = `
     <div id="jnavSheet">
       <div class="jnav-head">
-        <span class="jnav-brand">Bugu ♥ Pugu · Navigate</span>
-        <button type="button" class="jnav-close" id="jnavCloseBtn" aria-label="Close">×</button>
+        <span class="jnav-brand">Bugu ♥ Pugu</span>
+        <div class="jnav-head-actions">
+          <button type="button" class="jnav-act" id="jnavFavBtn" title="Bookmark this page">♡ Save</button>
+          ${!dark ? `<button type="button" class="jnav-act" id="jnavNightBtn" aria-label="Toggle night reading mode" title="Night Reading Mode">${nightOn ? "☀️" : "🌙"}</button>` : ""}
+          <button type="button" class="jnav-close" id="jnavCloseBtn" aria-label="Close">×</button>
+        </div>
       </div>
       <input class="jnav-search" id="jnavSearchInput" type="search" autocomplete="off" placeholder="Search any page… (e.g. 16 month, birthday, hug)">
       ${!isHome ? `<div class="jnav-context">${contextHtml}</div>` : ""}
+      <div id="jnavFavSection" style="display:none">
+        <div class="jnav-sec-title">Saved Favorites ♥</div>
+        <div class="jnav-sections" id="jnavFavList"></div>
+      </div>
       <div class="jnav-sec-title">Chapters</div>
       <div class="jnav-sections">${sectionsHtml}</div>
       <div class="jnav-results" id="jnavResults"></div>
@@ -379,6 +446,71 @@
   let indexLoading = false;
   const searchInput = document.getElementById("jnavSearchInput");
   const resultsBox = document.getElementById("jnavResults");
+  const favBtn = document.getElementById("jnavFavBtn");
+  const nightBtn = document.getElementById("jnavNightBtn");
+  const favSection = document.getElementById("jnavFavSection");
+  const favListEl = document.getElementById("jnavFavList");
+
+  function readFavs() {
+    try {
+      const raw = localStorage.getItem(FAV_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter((x) => x && x.href) : [];
+    } catch { return []; }
+  }
+  function writeFavs(arr) {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(arr.slice(0, 18))); } catch {}
+  }
+  function getPageLabel() {
+    const h1 = document.querySelector("h1")?.textContent?.replace(/\s+/g, " ").trim();
+    const t = (h1 && h1.length <= 42 ? h1 : document.title || rel).replace(/\s+/g, " ").trim();
+    return t.slice(0, 42);
+  }
+  function syncFavUI() {
+    const favs = readFavs();
+    const isSaved = favs.some((f) => f.href === rel);
+    if (favBtn) {
+      favBtn.textContent = isSaved ? "♥ Saved" : "♡ Save";
+      favBtn.classList.toggle("active", isSaved);
+    }
+    if (favSection && favListEl) {
+      favSection.style.display = favs.length ? "" : "none";
+      favListEl.innerHTML = favs.map((f) =>
+        `<span class="jnav-fav-chip${f.href === rel ? " active" : ""}"><a href="${u(f.href)}">♥ ${escapeHtml(f.title || f.href)}</a><button type="button" class="jnav-fav-del" data-href="${escapeHtml(f.href)}" aria-label="Remove favorite">×</button></span>`
+      ).join("");
+    }
+  }
+  syncFavUI();
+
+  if (favBtn) {
+    favBtn.addEventListener("click", () => {
+      const favs = readFavs();
+      const idx = favs.findIndex((f) => f.href === rel);
+      if (idx !== -1) favs.splice(idx, 1);
+      else favs.unshift({ href: rel, title: getPageLabel() });
+      writeFavs(favs);
+      syncFavUI();
+    });
+  }
+  if (favListEl) {
+    favListEl.addEventListener("click", (e) => {
+      const del = e.target.closest(".jnav-fav-del");
+      if (!del) return;
+      const href = del.getAttribute("data-href");
+      writeFavs(readFavs().filter((f) => f.href !== href));
+      syncFavUI();
+    });
+  }
+  if (nightBtn) {
+    nightBtn.addEventListener("click", () => {
+      nightOn = !nightOn;
+      document.documentElement.classList.toggle("jnav-night", nightOn);
+      try { localStorage.setItem(NIGHT_KEY, nightOn ? "1" : "0"); } catch {}
+      nightBtn.textContent = nightOn ? "☀️" : "🌙";
+      nightBtn.classList.toggle("active", nightOn);
+    });
+    nightBtn.classList.toggle("active", nightOn);
+  }
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
@@ -421,6 +553,7 @@
   }
 
   function openModal(focusSearch = false) {
+    syncFavUI();
     modal.classList.add("open");
     ensureIndex();
     if (focusSearch) setTimeout(() => searchInput && searchInput.focus(), 40);

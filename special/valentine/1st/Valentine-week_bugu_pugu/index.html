@@ -234,8 +234,9 @@ h1 {
   <div style="margin-top:26px;"><a href="../valentine1.html" style="display:inline-block;padding:12px 28px;border-radius:999px;background:#fff;color:#d12c6a;text-decoration:none;font-weight:600;box-shadow:0 0 14px rgba(255,255,255,0.7);">← Back to Valentine</a></div>
 </section>
 
-
-
+<audio id="bgMusic" loop preload="none">
+  <source src="../../../../anniversaries/1st/1year/music.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 /* Bokeh Generator */
@@ -272,6 +273,8 @@ createHearts();
 function enterSite() {
   document.getElementById('landing').style.display = 'none';
   document.getElementById('main').style.display = 'block';
+  const bg = document.getElementById('bgMusic');
+  if (bg && bg.paused) bg.play().catch(()=>{});
   unlockDays();
 }
 

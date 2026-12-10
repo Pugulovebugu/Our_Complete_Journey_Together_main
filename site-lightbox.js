@@ -24,8 +24,10 @@
       if (img.closest(".jnav, #jnavModal, #jlbOverlay, #lightbox, #opening, #loader, #cinematicIntro, .signature, nav")) continue;
       if (img.closest("a[href]")) continue;
       const srcAttr = img.getAttribute("src") || "";
-      if (!srcAttr || srcAttr.startsWith("data:") || isGifOrSvg(srcAttr)) continue;
+      if (!srcAttr || srcAttr.startsWith("data:") || isGifOrSvg(srcAttr) || img.hasAttribute("data-no-lightbox")) continue;
       if (/icon-(192|512)\.png/i.test(srcAttr)) continue;
+      const resolvedUrl = img.currentSrc || img.src || srcAttr;
+      if (/Valentine-week-new-theme\/(chocolate2?|kiss2?|promise2?|propose2?|second|first|hug2?|teddy2?|valentine2?)\.webp(\?|#|$)/i.test(resolvedUrl)) continue;
 
       const rect = img.getBoundingClientRect();
       const card = img.closest(".photo, .gallery-item, .memory-card, .photo-card, .moment, .editorial-card, .memory-photo, figure, article");
@@ -74,6 +76,8 @@
       cursor:pointer;transition:background .2s ease,transform .2s ease
     }
     .jlb-pill:hover{background:rgba(255,255,255,.24)}
+    .jlb-pill.active{background:rgba(240,139,184,.38);border-color:rgba(255,190,224,.7);color:#fff}
+    .jlb-pill.hidden{display:none}
     .jlb-actions{display:flex;align-items:center;gap:8px}
     .jlb-close{width:36px;padding:0;justify-content:center;font-size:1.25rem;line-height:1}
     .jlb-stage{
@@ -129,6 +133,7 @@
     <div class="jlb-top">
       <div class="jlb-pill" id="jlbCounter" style="cursor:default">1 / 1</div>
       <div class="jlb-actions">
+        <button type="button" class="jlb-pill" id="jlbPlayBtn" aria-label="Toggle slideshow">▶</button>
         <button type="button" class="jlb-pill" id="jlbZoomBtn" aria-label="Toggle zoom">1×</button>
         <button type="button" class="jlb-pill jlb-close" id="jlbCloseBtn" aria-label="Close photo">×</button>
       </div>
@@ -145,6 +150,7 @@
   const imgEl = document.getElementById("jlbImg");
   const counterEl = document.getElementById("jlbCounter");
   const captionEl = document.getElementById("jlbCaption");
+  const playBtn = document.getElementById("jlbPlayBtn");
   const zoomBtn = document.getElementById("jlbZoomBtn");
   const prevBtn = document.getElementById("jlbPrevBtn");
   const nextBtn = document.getElementById("jlbNextBtn");
@@ -155,6 +161,24 @@
   let panX = 0;
   let panY = 0;
   let prevOverflow = "";
+  let playTimer = null;
+
+  function stopPlay() {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+    }
+    playBtn.textContent = "▶";
+    playBtn.classList.remove("active");
+  }
+  function startPlay() {
+    items = getGalleryItems();
+    if (items.length <= 1) return;
+    stopPlay();
+    playBtn.textContent = "⏸";
+    playBtn.classList.add("active");
+    playTimer = setInterval(() => showAt(curIdx + 1), 3200);
+  }
 
   function applyTransform() {
     imgEl.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
@@ -182,6 +206,8 @@
     const single = items.length <= 1;
     prevBtn.classList.toggle("hidden", single);
     nextBtn.classList.toggle("hidden", single);
+    playBtn.classList.toggle("hidden", single);
+    if (single) stopPlay();
   }
 
   function openAt(idx, directSrc, directCaption) {
@@ -207,12 +233,15 @@
         counterEl.textContent = "1 / 1";
         prevBtn.classList.add("hidden");
         nextBtn.classList.add("hidden");
+        playBtn.classList.add("hidden");
+        stopPlay();
       }
     }
   }
 
   function closeUnified() {
     if (!overlay.classList.contains("open")) return;
+    stopPlay();
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.style.overflow = prevOverflow;
@@ -246,12 +275,18 @@
   }
   bindCards();
 
+  playBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    playTimer ? stopPlay() : startPlay();
+  });
   prevBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    stopPlay();
     showAt(curIdx - 1);
   });
   nextBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    stopPlay();
     showAt(curIdx + 1);
   });
   closeBtn.addEventListener("click", (e) => {
@@ -260,6 +295,7 @@
   });
   zoomBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    stopPlay();
     if (scale === 1) {
       scale = 2;
       applyTransform();
@@ -280,6 +316,7 @@
     e.stopPropagation();
     const now = Date.now();
     if (now - lastTapTime < 280) {
+      stopPlay();
       scale = scale === 1 ? 2 : 1;
       if (scale === 1) {
         panX = 0;
@@ -319,6 +356,7 @@
       const dx = e.clientX - swipeStart.x;
       const dy = e.clientY - swipeStart.y;
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3 && items.length > 1) {
+        stopPlay();
         showAt(dx < 0 ? curIdx + 1 : curIdx - 1);
       }
       swipeStart = null;
@@ -330,7 +368,7 @@
   document.addEventListener("keydown", (e) => {
     if (!overlay.classList.contains("open")) return;
     if (e.key === "Escape") closeUnified();
-    else if (e.key === "ArrowLeft" && items.length > 1) showAt(curIdx - 1);
-    else if (e.key === "ArrowRight" && items.length > 1) showAt(curIdx + 1);
+    else if (e.key === "ArrowLeft" && items.length > 1) { stopPlay(); showAt(curIdx - 1); }
+    else if (e.key === "ArrowRight" && items.length > 1) { stopPlay(); showAt(curIdx + 1); }
   });
 })();

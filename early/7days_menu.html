@@ -4,9 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>7 Days Menu 💖</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add("fonts-loading");
+(function(){var d=false;function s(){if(d)return;d=true;document.documentElement.classList.remove("fonts-loading")}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(s);setTimeout(s,900)})();
+</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap');
 
@@ -425,6 +429,12 @@ body{font-family:'DM Sans',sans-serif;background:#f7f2f6;color:#3a3038}
   .top h1{font-size:clamp(3.2rem,14vw,5rem);letter-spacing:-1.4px}
   .top .intro,.top .subtitle{font-size:.79rem;line-height:1.75;margin-top:15px}
 }
+
+html{overflow-x:hidden;overflow-x:clip}
+body{overflow-x:hidden;overflow-x:clip}
+.page{transition:opacity .18s ease}
+.fonts-loading .page{opacity:0}
+.fonts-loading .page *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
