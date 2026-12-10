@@ -357,28 +357,102 @@
     .jnav-res:hover{border-color:${dark ? "rgba(242,167,204,.45)" : "rgba(200,90,145,.45)"}}
     .jnav-res b{font-size:.82rem;font-weight:600}
     .jnav-res small{font-size:.68rem;opacity:.72;margin-top:2px}
+    html.jnav-night{
+      color-scheme:dark;--ink:#f7ebf3;--muted:#d2b9ca;
+      --text-main:#f7ebf3;--text-sub:#d2b9ca;
+      --card-bg:rgba(29,19,39,.94);--glass:rgba(29,19,39,.92);
+      --btn-bg:rgba(44,29,58,.95);--btn-text:#f7ebf3;
+    }
     html.jnav-night,html.jnav-night body{
-      background:#17101c!important;
-      background-image:radial-gradient(circle at 18% 12%,rgba(200,90,145,.18),transparent 44%),radial-gradient(circle at 82% 85%,rgba(129,112,201,.16),transparent 46%)!important;
-      color:#efe2ea!important;
+      background:#120b18!important;
+      background-image:radial-gradient(circle at 18% 12%,rgba(208,88,150,.16),transparent 42%),radial-gradient(circle at 82% 86%,rgba(128,110,206,.16),transparent 44%)!important;
+      color:#f7ebf3!important;
     }
-    html.jnav-night body:before{opacity:.2!important}
-    html.jnav-night body:after{opacity:.05!important}
-    html.jnav-night h1,html.jnav-night h2,html.jnav-night h3,html.jnav-night .eyebrow,html.jnav-night .subtitle,html.jnav-night .intro,html.jnav-night .hero p{color:#eddce6!important}
-    html.jnav-night .card,html.jnav-night .btn,html.jnav-night .card-bg,html.jnav-night .memory-card,html.jnav-night .wish-card,html.jnav-night .milestone,html.jnav-night .jar-box,html.jnav-night .panel,html.jnav-night .letter,html.jnav-night .message-box,html.jnav-night .heartfelt-message-box,html.jnav-night .bg-white,html.jnav-night #love-letter-content{
-      background:rgba(34,23,42,.9)!important;border-color:rgba(255,190,224,.18)!important;color:#f3e6ee!important;box-shadow:0 14px 34px rgba(0,0,0,.44)!important;
+    html.jnav-night body:before{opacity:.14!important}
+    html.jnav-night body:after{opacity:.04!important}
+    html.jnav-night .orb,html.jnav-night .ambient-orb,html.jnav-night .hero:before{opacity:.14!important}
+    html.jnav-night .card,html.jnav-night .btn,html.jnav-night .card-bg,html.jnav-night .memory-card,html.jnav-night .wish-card,
+    html.jnav-night .milestone,html.jnav-night .t-item,html.jnav-night .stat-pill,html.jnav-night .counter,
+    html.jnav-night .counter-wrap,html.jnav-night .search-box,html.jnav-night .search-results,html.jnav-night .jar-card,
+    html.jnav-night .coupon,html.jnav-night .vault-card,html.jnav-night .fav-chip,html.jnav-night .panel,
+    html.jnav-night .letter,html.jnav-night .letter-shell,html.jnav-night .memory,html.jnav-night .reason,
+    html.jnav-night .promise,html.jnav-night .message-box,html.jnav-night .container,html.jnav-night .photo,
+    html.jnav-night .photo-card,html.jnav-night .navbar,html.jnav-night .nav,html.jnav-night .topbar,
+    html.jnav-night footer,html.jnav-night .footer,html.jnav-night [class*="bg-white"],html.jnav-night [class*="bg-rose-"]{
+      background:rgba(29,19,39,.92)!important;background-image:none!important;
+      border-color:rgba(244,174,214,.22)!important;color:#f7ebf3!important;
+      box-shadow:0 14px 36px rgba(0,0,0,.46)!important;
     }
-    html.jnav-night .signature,html.jnav-night .back,html.jnav-night .nav-side,html.jnav-night .pill,html.jnav-night .filter-tab{
-      background:rgba(38,25,48,.86)!important;border-color:rgba(255,190,224,.22)!important;color:#f3dce9!important;
+    html.jnav-night .jar-note,html.jnav-night .timebox,html.jnav-night .special,html.jnav-night .highlight,
+    html.jnav-night .heartfelt-message-box,html.jnav-night .block,html.jnav-night .secret-reveal,
+    html.jnav-night #love-letter-content{
+      background:rgba(20,13,28,.95)!important;background-image:none!important;
+      border-color:rgba(244,174,214,.28)!important;color:#f7ebf3!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 22px rgba(0,0,0,.35)!important;
     }
-    html.jnav-night .signature-name{color:#f48fbd!important}
-    html.jnav-night p,html.jnav-night .btn-desc,html.jnav-night .desc,html.jnav-night .tap,html.jnav-night .date{color:#d9c3d0!important}
-    html.jnav-night .date{background:rgba(200,90,145,.2)!important}
-    html.jnav-night #jnavPill{background:rgba(24,17,34,.9)!important;border-color:rgba(255,190,224,.24)!important}
-    html.jnav-night .jnav-ico{color:#f6e7f0!important}
-    html.jnav-night #jnavSheet{background:rgba(24,17,34,.96)!important;color:#f6e7f0!important;border-color:rgba(255,190,224,.2)!important}
+    html.jnav-night .hero-art:before,html.jnav-night .art-core,html.jnav-night .heart-mark,
+    html.jnav-night .jar-orb,html.jnav-night .card-icon,html.jnav-night .reason .symbol,html.jnav-night .photo-media{
+      background:rgba(36,23,48,.92)!important;background-image:none!important;
+      border-color:rgba(244,174,214,.26)!important;color:#ff9fd0!important;
+    }
+    html.jnav-night .signature,html.jnav-night .back,html.jnav-night .back-btn,html.jnav-night .nav-side,
+    html.jnav-night .nav-back,html.jnav-night .pill,html.jnav-night .milestone-pill,html.jnav-night .tab-btn,
+    html.jnav-night .filter-btn,html.jnav-night .filter-tab,html.jnav-night .btn-ghost,html.jnav-night .t-date,
+    html.jnav-night .v-badge,html.jnav-night .date,html.jnav-night .tag,html.jnav-night .photo-num,
+    html.jnav-night .t-go,html.jnav-night .search-clear,html.jnav-night .meta-pill,html.jnav-night .chip{
+      background:rgba(42,28,56,.92)!important;background-image:none!important;
+      border-color:rgba(244,174,214,.28)!important;color:#f6dbe9!important;
+    }
+    html.jnav-night h1,html.jnav-night h2,html.jnav-night h3,html.jnav-night h4,
+    html.jnav-night .card-title,html.jnav-night .btn-title,html.jnav-night .t-title,
+    html.jnav-night .number,html.jnav-night .timebox strong,html.jnav-night .stat-pill b,
+    html.jnav-night .counter-heading,html.jnav-night .k-title,html.jnav-night .jar-text,
+    html.jnav-night .coupon h3,html.jnav-night .vault-card h3,html.jnav-night .memory h3,
+    html.jnav-night .promise blockquote,html.jnav-night .hero h2,html.jnav-night .section-head h2{
+      color:#fdf4f9!important;text-shadow:none!important;
+    }
+    html.jnav-night h1 em,html.jnav-night .hero h1 em{
+      background:linear-gradient(90deg,#ff8ac4,#b5a4ff,#90c4ff)!important;
+      -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+    }
+    html.jnav-night p,html.jnav-night li,html.jnav-night small,html.jnav-night .eyebrow,
+    html.jnav-night .section-kicker,html.jnav-night .kicker,html.jnav-night .subtitle,
+    html.jnav-night .intro,html.jnav-night .hero-sub,html.jnav-night .card-desc,html.jnav-night .btn-desc,
+    html.jnav-night .t-desc,html.jnav-night .desc,html.jnav-night .label,html.jnav-night .timebox span,
+    html.jnav-night .stat-pill span,html.jnav-night .search-count,html.jnav-night .search-result-desc,
+    html.jnav-night .tiny-note,html.jnav-night .gallery-tip,html.jnav-night .sub,html.jnav-night .when,
+    html.jnav-night .tap,html.jnav-night .jar-meta,html.jnav-night .reset-row,html.jnav-night .secret-reveal,
+    html.jnav-night [class*="text-gray-"],html.jnav-night [class*="text-purple-"],html.jnav-night [class*="text-pink-"],
+    html.jnav-night .card p,html.jnav-night .reason p,html.jnav-night .container p{
+      color:#dbc4d5!important;
+    }
+    html.jnav-night .signature-name,html.jnav-night .jar-num,html.jnav-night .c-tag,
+    html.jnav-night .v-timer,html.jnav-night .t-date,html.jnav-night .t-go,html.jnav-night .arrow,
+    html.jnav-night .search-icon,html.jnav-night .date-pill,html.jnav-night .reset-link,
+    html.jnav-night .navbar a,html.jnav-night .nav a,html.jnav-night .search-result-title,
+    html.jnav-night .card span:not(.card-title):not(.card-desc):not(.card-icon):not(.arrow),
+    html.jnav-night .special span{
+      color:#ff9fd0!important;
+    }
+    html.jnav-night .tab-btn.active,html.jnav-night .filter-btn.active,html.jnav-night .btn-primary,
+    html.jnav-night .c-btn,html.jnav-night #installBanner,html.jnav-night #toggleLetterBtn,
+    html.jnav-night #foreverYesBtn,html.jnav-night button[class*="bg-pink-"],html.jnav-night button[class*="from-rose-"]{
+      background:linear-gradient(120deg,#c85a91,#8170c9)!important;color:#ffffff!important;border-color:transparent!important;
+    }
+    html.jnav-night .coupon.redeemed .c-btn{background:#4e927f!important;color:#fff!important}
+    html.jnav-night #journeySearch,html.jnav-night .pass-input,html.jnav-night input,html.jnav-night textarea{
+      background:rgba(20,13,28,.94)!important;color:#fdf4f9!important;border-color:rgba(244,174,214,.28)!important;
+    }
+    html.jnav-night #journeySearch::placeholder,html.jnav-night input::placeholder,html.jnav-night textarea::placeholder{
+      color:#b496ac!important;
+    }
+    html.jnav-night .search-result{color:#f7ebf3!important}
+    html.jnav-night .search-result:hover{background:rgba(255,255,255,.08)!important}
+    html.jnav-night #jnavPill{background:rgba(22,14,32,.92)!important;border-color:rgba(244,174,214,.28)!important}
+    html.jnav-night .jnav-ico{color:#fdf4f9!important}
+    html.jnav-night #jnavSheet{background:rgba(22,14,32,.97)!important;color:#fdf4f9!important;border-color:rgba(244,174,214,.24)!important}
     html.jnav-night .jnav-chip,html.jnav-night .jnav-res,html.jnav-night .jnav-search,html.jnav-night .jnav-act,html.jnav-night .jnav-fav-chip{
-      background:rgba(255,255,255,.08)!important;color:#f6e7f0!important;border-color:rgba(255,190,224,.18)!important;
+      background:rgba(255,255,255,.08)!important;color:#fdf4f9!important;border-color:rgba(244,174,214,.2)!important;
     }
     @media(prefers-reduced-motion:reduce){
       #jnavPill,.jnav-ico,.jnav-chip,#jnavModal,#jnavSheet{transition:none!important}
