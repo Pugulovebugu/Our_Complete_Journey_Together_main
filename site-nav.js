@@ -55,6 +55,7 @@
       { label: "Month 14", href: "anniversaries/2nd/2year/14month/14month.html" },
       { label: "Month 15", href: "anniversaries/2nd/2year/15month/15month.html" },
       { label: "Month 16", href: "anniversaries/2nd/2year/16month/16month.html" },
+      { label: "Month 17", href: "anniversaries/2nd/2year/17month/17month.html" },
     ],
     [
       { label: "Birthdays", href: "gallery/gallery_birthdays.html" },
