@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070914">
+<title>Happy New Year 2027 — Bugu ♥ Pugu 🎆</title>
+<meta name="description" content="Our 2nd New Year Together — 2027 Midnight Fireworks, 12 Monthly Wishes, and Forever Promises for Bugu &amp; Pugu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#050711;
+  --bg-1:#0b1024;
+  --bg-2:#151836;
+  --ivory:#fbf6ee;
+  --muted:#cbc4d8;
+  --dim:#8c87a6;
+  --gold:#f4d18c;
+  --gold-soft:rgba(244,209,140,.20);
+  --rose:#f29db5;
+  --rose-soft:rgba(242,157,181,.18);
+  --glass:rgba(15,19,42,.70);
+  --line:rgba(244,209,140,.22);
+  --line-soft:rgba(255,255,255,.10);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --script:'Parisienne',cursive;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ivory);
+  font-family:var(--sans);
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(244,209,140,.14),transparent 34%),
+    radial-gradient(circle at 84% 16%,rgba(242,157,181,.14),transparent 32%),
+    radial-gradient(circle at 50% 90%,rgba(90,74,175,.20),transparent 45%),
+    linear-gradient(170deg,var(--bg-0) 0%,var(--bg-1) 52%,var(--bg-2) 100%);
+}
+
+#fireworksCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 20px;
+  background:rgba(5,7,17,.78);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.brand{
+  text-decoration:none;
+  color:var(--ivory);
+  font-family:var(--serif);
+  font-size:1.3rem;
+  font-weight:600;
+}
+.brand span{color:var(--rose)}
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pill-btn{
+  appearance:none;
+  border:1px solid var(--line);
+  background:var(--glass);
+  color:var(--gold);
+  font:600 .8rem var(--sans);
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+.pill-btn:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(28,34,72,.88)}
+.pill-btn.playing{border-color:var(--rose);color:var(--rose);box-shadow:0 0 18px var(--rose-soft)}
+
+.wrap{
+  position:relative;
+  z-index:2;
+  max-width:1040px;
+  margin:0 auto;
+  padding:32px 20px 92px;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:34px 14px 36px;
+}
+.ny-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--glass);
+  color:var(--gold);
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.hero h1{
+  margin:18px 0 8px;
+  font-family:var(--serif);
+  font-size:clamp(2.8rem,7.5vw,5.4rem);
+  font-weight:600;
+  line-height:1.02;
+  letter-spacing:-.02em;
+  background:linear-gradient(120deg,#fffaf2 12%,#f4d18c 50%,#f29db5 92%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero .script-sub{
+  font-family:var(--script);
+  font-size:clamp(1.55rem,4vw,2.35rem);
+  color:var(--rose);
+  margin:4px 0 14px;
+}
+.hero p{
+  max-width:650px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:1.02rem;
+  line-height:1.8;
+}
+.hero-cta{
+  margin-top:22px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.cta-gold{
+  appearance:none;
+  border:0;
+  padding:12px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  color:#140e1a;
+  font:700 .88rem var(--sans);
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(244,209,140,.24);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.cta-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(244,209,140,.34)}
+
+/* COUNTDOWN */
+.countdown-box{
+  margin:28px auto 0;
+  max-width:680px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:20px 18px;
+}
+.cd-label{
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+.cd-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+.cd-cell{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line-soft);
+  border-radius:16px;
+  padding:12px 8px;
+}
+.cd-num{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,4vw,2.3rem);
+  font-weight:700;
+  color:var(--ivory);
+  line-height:1;
+}
+.cd-unit{
+  margin-top:4px;
+  font-size:.7rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--dim);
+}
+.cd-celebrate{
+  display:none;
+  font-family:var(--script);
+  font-size:clamp(1.9rem,5vw,2.7rem);
+  color:var(--gold);
+  padding:8px 0;
+}
+
+/* PANELS */
+.panel{
+  margin-top:30px;
+  background:var(--glass);
+  border:1px solid var(--line-soft);
+  border-radius:26px;
+  padding:28px 24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.38);
+}
+.panel-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.panel-kicker{
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.panel-title{
+  margin:4px 0 0;
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,3.6vw,2.25rem);
+  font-weight:600;
+}
+.panel-sub{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:.93rem;
+}
+
+/* 2026 RECAP */
+.recap-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.recap-card{
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line-soft);
+  border-radius:18px;
+  padding:18px;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.recap-card:hover{transform:translateY(-3px);border-color:var(--line)}
+.recap-date{
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--rose);
+}
+.recap-card h3{
+  margin:6px 0 6px;
+  font-family:var(--serif);
+  font-size:1.35rem;
+  color:var(--ivory);
+}
+.recap-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:.9rem;
+  line-height:1.65;
+}
+
+/* 12 WISHES FOR 2027 */
+.wishes-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.wish-card{
+  appearance:none;
+  text-align:left;
+  border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.03);
+  border-radius:18px;
+  padding:15px 14px;
+  color:var(--muted);
+  cursor:pointer;
+  min-height:118px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+.wish-card:hover{transform:translateY(-3px);border-color:var(--line)}
+.wish-card.opened{
+  border-color:rgba(244,209,140,.52);
+  background:linear-gradient(155deg,rgba(244,209,140,.13),rgba(242,157,181,.10));
+  color:var(--ivory);
+}
+.wish-month{
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.wish-text{
+  margin-top:8px;
+  font-size:.86rem;
+  line-height:1.5;
+}
+
+/* POLAROIDS */
+.polaroids{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.polaroid{
+  background:linear-gradient(160deg,rgba(255,250,242,.08),rgba(255,250,242,.02));
+  border:1px solid var(--line-soft);
+  border-radius:18px;
+  padding:10px 10px 16px;
+  cursor:pointer;
+  transition:transform .35s ease,border-color .3s ease;
+}
+.polaroid:hover{transform:translateY(-6px);border-color:var(--gold)}
+.polaroid img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:12px;
+}
+.polaroid .cap{
+  margin-top:10px;
+  padding:0 4px;
+  font-family:var(--script);
+  font-size:1.25rem;
+  color:var(--ivory);
+}
+.polaroid .tag{
+  display:inline-block;
+  margin-top:5px;
+  margin-left:4px;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+/* MIDNIGHT TOAST FINALE */
+.finale{
+  margin-top:32px;
+  text-align:center;
+  padding:36px 22px;
+  border-radius:28px;
+  border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(244,209,140,.11),rgba(15,19,42,.86),rgba(242,157,181,.11));
+}
+.toast-btn{
+  appearance:none;
+  width:92px;
+  height:92px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  background:radial-gradient(circle at 35% 30%,rgba(244,209,140,.30),rgba(242,157,181,.20));
+  font-size:2.1rem;
+  cursor:pointer;
+  box-shadow:0 0 32px rgba(244,209,140,.25);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.toast-btn:hover{transform:scale(1.08);box-shadow:0 0 46px rgba(244,209,140,.42)}
+.finale h2{
+  margin:18px 0 8px;
+  font-family:var(--serif);
+  font-size:clamp(1.8rem,4vw,2.6rem);
+}
+.finale p{
+  max-width:580px;
+  margin:0 auto 22px;
+  color:var(--muted);
+  line-height:1.78;
+}
+.nav-links{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+@media (max-width:860px){
+  .wishes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .recap-grid{grid-template-columns:1fr}
+  .wishes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .polaroids{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .topbar{padding:12px 14px}
+  .wrap{padding:22px 14px 84px}
+  .panel{padding:22px 16px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a href="../newyear_main.html" class="brand">Bugu <span>♥</span> Pugu</a>
+  <div class="topbar-right">
+    <button class="pill-btn" id="musicBtn" type="button">♪ Play Song</button>
+    <a class="pill-btn" href="../1st/newyearcelebration.html">← 1st New Year</a>
+  </div>
+</header>
+
+<audio id="bgMusic" loop preload="none">
+  <source src="../../../anniversaries/2nd/2year/14month/music.mp3" type="audio/mpeg">
+</audio>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="ny-badge">🎆 2nd New Year Together • 01 January 2027</div>
+    <h1>Welcome 2027, My Bugu</h1>
+    <div class="script-sub">Different year on the calendar, same heartbeat beside you</div>
+    <p>
+      2026 gave us our first full year, our loudest laughs, and our quietest midnight calls.
+      Now we step into 2027 together — still choosing each other, still building forever.
+    </p>
+    <div class="hero-cta">
+      <button class="cta-gold" id="launchBtn" type="button">🎆 Launch Midnight Fireworks</button>
+      <a class="pill-btn" href="#wishes2027">✨ Open 12 Wishes</a>
+    </div>
+
+    <div class="countdown-box">
+      <div class="cd-label" id="cdLabel">Countdown to 2027 Midnight (IST)</div>
+      <div class="cd-grid" id="cdGrid">
+        <div class="cd-cell"><div class="cd-num" id="cdDays">00</div><div class="cd-unit">Days</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdHours">00</div><div class="cd-unit">Hours</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdMins">00</div><div class="cd-unit">Minutes</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdSecs">00</div><div class="cd-unit">Seconds</div></div>
+      </div>
+      <div class="cd-celebrate" id="cdCelebrate">Happy New Year 2027, My Bugu! 🥂✨</div>
+    </div>
+  </section>
+
+  <!-- 2026 HIGHLIGHTS -->
+  <section class="panel" aria-labelledby="recapTitle">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">2026 Highlights</div>
+        <h2 class="panel-title" id="recapTitle">Everything 2026 Built For Us</h2>
+        <p class="panel-sub">Four chapters from the year we turned love into home.</p>
+      </div>
+    </div>
+    <div class="recap-grid">
+      <article class="recap-card">
+        <div class="recap-date">February 2026</div>
+        <h3>Our First Valentine Week 💘</h3>
+        <p>Seven days of roses, promises, and discovering how effortless it feels to love you out loud.</p>
+      </article>
+      <article class="recap-card">
+        <div class="recap-date">22 July 2026</div>
+        <h3>One Full Year Official 💍</h3>
+        <p>365 days since 12:27 AM — our first full orbit together, stronger and softer than day one.</p>
+      </article>
+      <article class="recap-card">
+        <div class="recap-date">5 September 2026</div>
+        <h3>Your 2nd Birthday With Me 💜</h3>
+        <p>Wrapped in lavender, endless smiles, and the sweetest birthday wishes straight from my heart.</p>
+      </article>
+      <article class="recap-card">
+        <div class="recap-date">December 2026</div>
+        <h3>17 Months &amp; Solstice Warmth 🕯️</h3>
+        <p>Even in the coldest month of the year, one late-night call with you felt warmer than summer.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 12 WISHES FOR 12 MONTHS OF 2027 -->
+  <section class="panel" id="wishes2027" aria-labelledby="wishesTitle">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">2027 Wish Jar</div>
+        <h2 class="panel-title" id="wishesTitle">12 Wishes for 12 Months of 2027</h2>
+        <p class="panel-sub">Tap each month to unseal my wish for us in 2027.</p>
+      </div>
+      <button class="pill-btn" id="revealAllBtn" type="button">✨ Reveal All 12</button>
+    </div>
+    <div class="wishes-grid" id="wishesGrid"></div>
+  </section>
+
+  <!-- FAVORITE 2026 FRAMES -->
+  <section class="panel" aria-labelledby="framesTitle">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Carrying Into 2027</div>
+        <h2 class="panel-title" id="framesTitle">Frames I Want to Keep Forever</h2>
+        <p class="panel-sub">Tap any frame to open it full screen.</p>
+      </div>
+    </div>
+    <div class="polaroids">
+      <article class="polaroid">
+        <img src="../../../gallery/photos/moments/moment_m12.webp" alt="Our 1st Year glow carried into 2027" loading="lazy" decoding="async">
+        <div class="cap">The year-one glow I never want to lose</div>
+        <span class="tag">Moments • 2026</span>
+      </article>
+      <article class="polaroid">
+        <img src="../../../gallery/photos/traditional/traditional_11.webp" alt="Lavender grace &amp; timeless smile" loading="lazy" decoding="async">
+        <div class="cap">Elegance, grace &amp; my favorite sight</div>
+        <span class="tag">Traditional • 2026</span>
+      </article>
+      <article class="polaroid">
+        <img src="../../../gallery/photos/selfies/selfie_m17.webp" alt="December smile stepping into 2027" loading="lazy" decoding="async">
+        <div class="cap">Stepping into 2027 with your smile</div>
+        <span class="tag">Winter • M17</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- MIDNIGHT TOAST FINALE -->
+  <section class="finale">
+    <button class="toast-btn" id="toastBtn" type="button" aria-label="Toast to 2027">🥂</button>
+    <h2 id="toastHeading">Tap to Clink Glasses for 2027</h2>
+    <p id="toastBody">Here’s to 365 brand-new days of Bugu ♥ Pugu — more video calls, more laughs, and zero days without knowing how deeply you are loved.</p>
+    <div class="nav-links">
+      <a class="pill-btn" href="../newyear_main.html">New Year Hub</a>
+      <a class="pill-btn" href="../../../timeline.html">Story Timeline</a>
+      <a class="pill-btn" href="../../../love-corner.html">Love Jar &amp; Vault</a>
+      <a class="pill-btn" href="../../../index.html">Home ⌂</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  // 1. Live Countdown to 2027-01-01 00:00:00 IST
+  const TARGET = new Date("2027-01-01T00:00:00+05:30").getTime();
+  const cdDays = document.getElementById("cdDays");
+  const cdHours = document.getElementById("cdHours");
+  const cdMins = document.getElementById("cdMins");
+  const cdSecs = document.getElementById("cdSecs");
+  const cdGrid = document.getElementById("cdGrid");
+  const cdCelebrate = document.getElementById("cdCelebrate");
+  const cdLabel = document.getElementById("cdLabel");
+
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function updateCountdown(){
+    const diff = TARGET - Date.now();
+    if(diff <= 0){
+      cdGrid.style.display = "none";
+      cdLabel.textContent = "01 January 2027 • 12:00 AM IST";
+      cdCelebrate.style.display = "block";
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    cdDays.textContent = pad(d);
+    cdHours.textContent = pad(h);
+    cdMins.textContent = pad(m);
+    cdSecs.textContent = pad(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 2. 12 Wishes for 2027
+  const wishes = [
+    ["January", "Start 2027 calm, cozy, and wrapped in late-night smiles — Month 18 awaits."],
+    ["February", "Our 2nd Valentine Week — even sweeter promises and extra blush."],
+    ["March", "Two years since 'Hey Meow' — celebrating the tiny hello that changed my life."],
+    ["April", "More carefree laughter and random afternoon selfies just because."],
+    ["May", "Patience and warmth on every busy day — always your safe place."],
+    ["June", "Counting down with full hearts toward our second anniversary."],
+    ["July", "22 July 2027 — Two Whole Years of Bugu ♥ Pugu!"],
+    ["August", "Month 25 & Year Three — loving you deeper without even trying."],
+    ["September", "5 September 2027 — making your 3rd birthday with me unforgettable."],
+    ["October", "Festive lights, matching smiles, and glowing memories."],
+    ["November", "Cozy evenings, long talks, and zero unspoken feelings."],
+    ["December", "Ending 2027 exactly where we began it — hand in hand, heart to heart."]
+  ];
+
+  const wishesGrid = document.getElementById("wishesGrid");
+  wishes.forEach(([mon, text]) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "wish-card";
+    card.innerHTML = `<div class="wish-month">${mon} 2027</div><div class="wish-text">Tap to unseal wish 🔒</div>`;
+    card.addEventListener("click", () => {
+      card.classList.add("opened");
+      card.querySelector(".wish-text").textContent = text;
+    });
+    wishesGrid.appendChild(card);
+  });
+
+  document.getElementById("revealAllBtn").addEventListener("click", () => {
+    wishesGrid.querySelectorAll(".wish-card").forEach((card, i) => {
+      card.classList.add("opened");
+      card.querySelector(".wish-text").textContent = wishes[i][1];
+    });
+  });
+
+  // 3. Music toggle
+  const audio = document.getElementById("bgMusic");
+  const musicBtn = document.getElementById("musicBtn");
+  musicBtn.addEventListener("click", () => {
+    if(audio.paused){
+      audio.play().then(() => {
+        musicBtn.textContent = "❚❚ Pause Song";
+        musicBtn.classList.add("playing");
+      }).catch(() => {});
+    } else {
+      audio.pause();
+      musicBtn.textContent = "♪ Play Song";
+      musicBtn.classList.remove("playing");
+    }
+  });
+
+  // 4. Fireworks Canvas
+  const canvas = document.getElementById("fireworksCanvas");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0;
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const stars = Array.from({length: 55}, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: 0.7 + Math.random() * 1.4,
+    a: 0.25 + Math.random() * 0.55
+  }));
+
+  const sparks = [];
+  const palette = ["#f4d18c", "#f29db5", "#fff4dc", "#9dc2ff", "#ffba8c"];
+
+  function burst(x, y, count = 38){
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    for(let i = 0; i < count; i++){
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+      const spd = 1.4 + Math.random() * 3.8;
+      sparks.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        alpha: 1,
+        decay: 0.014 + Math.random() * 0.014,
+        color,
+        r: 1.4 + Math.random() * 1.6
+      });
+    }
+  }
+
+  function launchSalvo(n = 4){
+    for(let i = 0; i < n; i++){
+      setTimeout(() => {
+        burst(W * (0.18 + Math.random() * 0.64), H * (0.16 + Math.random() * 0.36), 44);
+      }, i * 240);
+    }
+  }
+
+  document.getElementById("launchBtn").addEventListener("click", () => launchSalvo(5));
+  document.getElementById("toastBtn").addEventListener("click", () => {
+    launchSalvo(6);
+    document.getElementById("toastHeading").textContent = "Cheers to 2027, Bugu ♥ Pugu! 🥂✨";
+    document.getElementById("toastBody").textContent = "Every wish sealed, every firework yours — Happy 2nd New Year together, my love.";
+  });
+
+  // Gentle ambient fireworks every few seconds
+  setTimeout(() => launchSalvo(2), 500);
+  setInterval(() => {
+    if(!document.hidden && sparks.length < 160){
+      burst(W * (0.2 + Math.random() * 0.6), H * (0.15 + Math.random() * 0.35), 32);
+    }
+  }, 3400);
+
+  function frame(){
+    ctx.clearRect(0, 0, W, H);
+    for(const s of stars){
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,248,236,${s.a})`;
+      ctx.fill();
+    }
+    for(let i = sparks.length - 1; i >= 0; i--){
+      const p = sparks[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.038;
+      p.vx *= 0.985;
+      p.alpha -= p.decay;
+      if(p.alpha <= 0){ sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+
+<script defer src="../../../site-lightbox.js"></script>
+<script defer src="../../../site-nav.js"></script>
+</body>
+</html>
