@@ -316,8 +316,8 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
   <p class="intro">The little celebrations, memories and moments that make our story feel even more special.</p>
 </header>
 
-<section class="grid" aria-label="Special days">
-  <a class="btn" href="special/newyear/newyear_main.html">
+<section class="grid" id="specialGrid" aria-label="Special days">
+  <a class="btn" data-event="newyear" href="special/newyear/newyear_main.html">
     <div class="btn-icon">✨</div>
     <div class="btn-copy">
       <span class="btn-label">A new chapter • Latest</span>
@@ -327,7 +327,7 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
     <span class="arrow">↗</span>
   </a>
 
-  <a class="btn" href="special/valentine/valentines.html">
+  <a class="btn" data-event="valentine" href="special/valentine/valentines.html">
     <div class="btn-icon">💗</div>
     <div class="btn-copy">
       <span class="btn-label">A little love</span>
@@ -337,7 +337,7 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
     <span class="arrow">↗</span>
   </a>
 
-  <a class="btn" href="special/girlfriend/girlfriends_day.html">
+  <a class="btn" data-event="girlfriend" href="special/girlfriend/girlfriends_day.html">
     <div class="btn-icon">💐</div>
     <div class="btn-copy">
       <span class="btn-label">A day for you</span>
@@ -347,7 +347,7 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
     <span class="arrow">↗</span>
   </a>
 
-  <a class="btn" href="special/birthdays/birthday_main.html">
+  <a class="btn" data-event="birthday" href="special/birthdays/birthday_main.html">
     <div class="btn-icon">🎂</div>
     <div class="btn-copy">
       <span class="btn-label">Celebrate you</span>
@@ -357,7 +357,7 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
     <span class="arrow">↗</span>
   </a>
 
-  <a class="btn" href="special/sorrypages/sorry_menu.html">
+  <a class="btn" data-event="sorry" href="special/sorrypages/sorry_menu.html">
     <div class="btn-icon">💔</div>
     <div class="btn-copy">
       <span class="btn-label">From the heart</span>
@@ -367,6 +367,40 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
     <span class="arrow">↗</span>
   </a>
 </section>
+<script>
+(() => {
+  const grid = document.getElementById('specialGrid');
+  if (!grid) return;
+  const now = new Date();
+  const mmdd = (now.getMonth() + 1) * 100 + now.getDate();
+  // Cyclic annual order: New Year -> Valentine's -> Girlfriend's Day -> Birthdays (+ Sorry always last)
+  let order;
+  if (mmdd >= 1215 || mmdd <= 131) {
+    order = ['newyear', 'valentine', 'girlfriend', 'birthday', 'sorry'];
+  } else if (mmdd <= 724) {
+    order = ['valentine', 'girlfriend', 'birthday', 'newyear', 'sorry'];
+  } else if (mmdd <= 831) {
+    order = ['girlfriend', 'birthday', 'newyear', 'valentine', 'sorry'];
+  } else {
+    order = ['birthday', 'newyear', 'valentine', 'girlfriend', 'sorry'];
+  }
+  const byKey = {};
+  grid.querySelectorAll('.btn[data-event]').forEach(el => {
+    byKey[el.dataset.event] = el;
+    const lbl = el.querySelector('.btn-label');
+    if (lbl) lbl.textContent = lbl.textContent.replace(/\s*•\s*Latest$/i, '');
+  });
+  order.forEach((key, idx) => {
+    const el = byKey[key];
+    if (!el) return;
+    if (idx === 0) {
+      const lbl = el.querySelector('.btn-label');
+      if (lbl) lbl.textContent = lbl.textContent + ' • Latest';
+    }
+    grid.appendChild(el);
+  });
+})();
+</script>
 
 <div class="bottom-navigation">
   <a class="early-days" href="anniversaries.html">← 🌙 Our Anniversaries </a>
