@@ -433,13 +433,13 @@ body{
 <header class="topbar">
   <a href="../newyear_main.html" class="brand">Bugu <span>♥</span> Pugu</a>
   <div class="topbar-right">
-    <button class="pill-btn" id="musicBtn" type="button">♪ Play Song</button>
+    <button class="pill-btn" id="musicBtn" type="button">♪ New Year's Day</button>
     <a class="pill-btn" href="../1st/newyearcelebration.html">← 1st New Year</a>
   </div>
 </header>
 
 <audio id="bgMusic" loop preload="none">
-  <source src="../../../anniversaries/2nd/2year/14month/music.mp3" type="audio/mpeg">
+  <source src="newyearsday.mp3" type="audio/mpeg">
 </audio>
 
 <main class="wrap">
@@ -631,12 +631,12 @@ body{
   musicBtn.addEventListener("click", () => {
     if(audio.paused){
       audio.play().then(() => {
-        musicBtn.textContent = "❚❚ Pause Song";
+        musicBtn.textContent = "❚❚ New Year's Day";
         musicBtn.classList.add("playing");
       }).catch(() => {});
     } else {
       audio.pause();
-      musicBtn.textContent = "♪ Play Song";
+      musicBtn.textContent = "♪ New Year's Day";
       musicBtn.classList.remove("playing");
     }
   });
