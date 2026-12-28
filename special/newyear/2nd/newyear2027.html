@@ -72,13 +72,16 @@ body{
   font-family:var(--serif);
   font-size:1.3rem;
   font-weight:600;
+  white-space:nowrap;
+  flex-shrink:0;
 }
 .brand span{color:var(--rose)}
 .topbar-right{
   display:flex;
   align-items:center;
   gap:8px;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
+  min-width:0;
 }
 .pill-btn{
   appearance:none;
@@ -93,6 +96,7 @@ body{
   display:inline-flex;
   align-items:center;
   gap:6px;
+  white-space:nowrap;
   transition:transform .25s ease,border-color .25s ease,background .25s ease;
 }
 .pill-btn:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(28,34,72,.88)}
@@ -420,7 +424,10 @@ body{
   .polaroids{grid-template-columns:1fr}
 }
 @media (max-width:520px){
-  .topbar{padding:12px 14px}
+  .topbar{padding:10px 12px;gap:8px}
+  .brand{font-size:1.08rem}
+  .topbar-right{gap:6px}
+  .topbar .pill-btn{padding:6px 10px;font-size:.72rem}
   .wrap{padding:22px 14px 84px}
   .panel{padding:22px 16px;border-radius:20px}
 }
