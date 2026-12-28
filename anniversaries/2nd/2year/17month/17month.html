@@ -470,13 +470,13 @@ body{
 <header class="topbar">
   <a href="../../2year_anniversary.html" class="brand">Bugu <span>♥</span> Pugu</a>
   <div class="topbar-right">
-    <button class="pill-btn" id="musicBtn" type="button">♪ Play Song</button>
+    <button class="pill-btn" id="musicBtn" type="button">♪ Snowman</button>
     <a class="pill-btn" href="../16month/16month.html">← Month 16</a>
   </div>
 </header>
 
 <audio id="bgMusic" loop preload="none">
-  <source src="../14month/music.mp3" type="audio/mpeg">
+  <source src="snowman.mp3" type="audio/mpeg">
 </audio>
 
 <main class="wrap">
@@ -683,12 +683,12 @@ body{
   musicBtn.addEventListener("click", () => {
     if(audio.paused){
       audio.play().then(() => {
-        musicBtn.textContent = "❚❚ Pause Song";
+        musicBtn.textContent = "❚❚ Snowman";
         musicBtn.classList.add("playing");
       }).catch(() => {});
     } else {
       audio.pause();
-      musicBtn.textContent = "♪ Play Song";
+      musicBtn.textContent = "♪ Snowman";
       musicBtn.classList.remove("playing");
     }
   });
