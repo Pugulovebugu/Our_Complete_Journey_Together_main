@@ -1038,6 +1038,12 @@
         animation: none;
         mix-blend-mode: normal;
       }
+      @media (max-width: 760px) {
+        .card, .btn, .btn-box, .gallery-card, .t-item, .vault-card, .coupon {
+          backdrop-filter: blur(8px) !important;
+          -webkit-backdrop-filter: blur(8px) !important;
+        }
+      }
     `;
     document.head.appendChild(mStyle);
   }
