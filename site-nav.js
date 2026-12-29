@@ -1044,6 +1044,14 @@
           -webkit-backdrop-filter: blur(8px) !important;
         }
       }
+      .btn-box { position: relative; }
+      .btn-box.ocjt-box-link { cursor: pointer; }
+      .btn-box.ocjt-box-link > a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+      }
     `;
     document.head.appendChild(mStyle);
   }
@@ -1164,8 +1172,21 @@
     }
   };
 
+  // Make entire .btn-box cards clickable anywhere (not just the inner <a> text)
+  document.querySelectorAll(".btn-box").forEach((box) => {
+    const link = box.querySelector("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (!href || href.startsWith("#") || link.getAttribute("aria-disabled") === "true") return;
+    box.classList.add("ocjt-box-link");
+    box.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      link.click();
+    });
+  });
+
   document.addEventListener("pointerdown", (e) => {
-    const target = e.target.closest(".btn, .pill-btn, .hero-btn, .cta-gold, .tab-pill, .c-btn, .j-btn, .nav-pill, .back-btn, .candle-btn, .wish-card");
+    const target = e.target.closest(".btn, .btn-box.ocjt-box-link, .day-card, .gallery-card, .card, .pill-btn, .hero-btn, .cta-gold, .tab-pill, .c-btn, .j-btn, .nav-pill, .back-btn, .candle-btn, .wish-card");
     if (!target || target.getAttribute("aria-disabled") === "true") return;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (typeof target.animate === "function") {
