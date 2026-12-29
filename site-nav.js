@@ -569,10 +569,12 @@
     favBtn.addEventListener("click", () => {
       const favs = readFavs();
       const idx = favs.findIndex((f) => f.href === rel);
-      if (idx !== -1) favs.splice(idx, 1);
+      const added = idx === -1;
+      if (!added) favs.splice(idx, 1);
       else favs.unshift({ href: rel, title: getPageLabel() });
       writeFavs(favs);
       syncFavUI();
+      if (window.ocjtToast) window.ocjtToast(added ? "Saved to Favorites ♥" : "Removed from Favorites", added ? "♥" : "♡");
     });
   }
   if (favListEl) {
@@ -1126,21 +1128,49 @@
     if (e.pointerType === "mouse" || e.buttons > 0) spawnSparkle(e.clientX, e.clientY);
   }, { passive: true });
 
-  // Desktop Magnetic Pull on Primary Buttons
+  // Desktop Magnetic Pull & Polaroid 3D Perspective Tilt
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.addEventListener("pointermove", (e) => {
       const btn = e.target.closest(".cta-gold, .hero-btn, .pill-btn");
-      if (!btn || btn.closest("#jnavPill")) return;
-      const r = btn.getBoundingClientRect();
-      const mx = ((e.clientX - r.left) / r.width - 0.5) * 6;
-      const my = ((e.clientY - r.top) / r.height - 0.5) * 4;
-      btn.style.transform = `translate(${mx.toFixed(1)}px, ${my.toFixed(1)}px)`;
+      if (btn && !btn.closest("#jnavPill")) {
+        const r = btn.getBoundingClientRect();
+        const mx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        const my = ((e.clientY - r.top) / r.height - 0.5) * 4;
+        btn.style.transform = `translate(${mx.toFixed(1)}px, ${my.toFixed(1)}px)`;
+        return;
+      }
+      const pol = e.target.closest(".polaroid, .gallery .photo");
+      if (pol) {
+        const r = pol.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        pol.style.transform = `perspective(700px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-4px)`;
+      }
     }, { passive: true });
     document.addEventListener("pointerout", (e) => {
       const btn = e.target.closest(".cta-gold, .hero-btn, .pill-btn");
       if (btn) btn.style.transform = "";
+      const pol = e.target.closest(".polaroid, .gallery .photo");
+      if (pol && !pol.contains(e.relatedTarget)) pol.style.transform = "";
     }, { passive: true });
   }
+
+  // Global Floating Toast Notification (bottom pill)
+  const toastEl = document.createElement("div");
+  toastEl.id = "ocjtToast";
+  toastEl.style.cssText = "position:fixed;left:50%;bottom:68px;transform:translateX(-50%) translateY(18px);z-index:99996;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(22,14,32,.9);color:#fbf3ea;border:1px solid rgba(244,209,140,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 32px rgba(0,0,0,.3);font:600 .8rem 'DM Sans',system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .26s ease,transform .26s cubic-bezier(.22,1,.36,1);white-space:nowrap;max-width:calc(100vw - 28px);";
+  document.body.appendChild(toastEl);
+  let toastTimer = null;
+  window.ocjtToast = function (msg, icon = "✨") {
+    toastEl.innerHTML = `<span>${icon}</span><span>${String(msg).replace(/</g, "&lt;")}</span>`;
+    toastEl.style.opacity = "1";
+    toastEl.style.transform = "translateX(-50%) translateY(0)";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.style.opacity = "0";
+      toastEl.style.transform = "translateX(-50%) translateY(18px)";
+    }, 2400);
+  };
 
   window.ocjtBurst = function (el, opts) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

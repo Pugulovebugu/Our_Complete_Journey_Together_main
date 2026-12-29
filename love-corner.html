@@ -163,6 +163,23 @@ h1 em{
   flex:1;min-width:160px;padding:10px 14px;border-radius:14px;outline:0;
   border:1px solid rgba(182,79,131,.26);background:#fff;font:500 .84rem 'DM Sans',sans-serif;color:#3a3038
 }
+.slide-unlock-wrap{
+  position:relative;margin-top:12px;height:44px;border-radius:999px;overflow:hidden;
+  background:rgba(182,79,131,.11);border:1px solid rgba(182,79,131,.24);
+  display:flex;align-items:center;justify-content:center;
+}
+.slide-unlock-label{
+  font-size:.76rem;font-weight:700;letter-spacing:.6px;color:#9b4873;pointer-events:none;
+}
+.slide-unlock-range{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0.02;cursor:grab;z-index:2;
+}
+.slide-unlock-thumb{
+  position:absolute;left:4px;top:4px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,#c85a91,#8170c9);color:#fff;font-size:.95rem;
+  display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 16px rgba(198,79,139,.28);
+  transition:left .15s ease;
+}
 .secret-reveal{
   display:none;margin-top:14px;padding:16px;border-radius:18px;background:rgba(255,244,249,.82);
   border:1px solid rgba(200,90,145,.25);color:#46343e;font-size:.86rem;line-height:1.75
@@ -253,6 +270,11 @@ h1 em{
         <div class="pass-row">
           <input type="text" class="pass-input" id="vaultPass" placeholder="Enter secret word…">
           <button type="button" class="btn-primary" id="vaultUnlockBtn">Unlock 💌</button>
+        </div>
+        <div class="slide-unlock-wrap" id="slideUnlockWrap">
+          <div class="slide-unlock-thumb" id="slideThumb">🔐</div>
+          <span class="slide-unlock-label" id="slideLabel">Slide to Unlock Secret Note ›››</span>
+          <input type="range" min="0" max="100" value="0" class="slide-unlock-range" id="slideRange" aria-label="Slide to unlock secret note">
         </div>
         <div class="secret-reveal" id="vaultSecret">
           <strong>For My Bugu ♥</strong><br><br>
@@ -375,6 +397,7 @@ h1 em{
       saveFavs(favs.slice(0, 12));
       renderFavs();
       if (window.ocjtBurst) window.ocjtBurst(e.currentTarget);
+      if (window.ocjtToast) window.ocjtToast("Saved to Love Jar ♥", "🫙");
     }
   });
   showRandomReason();
@@ -420,6 +443,7 @@ h1 em{
         st[btn.dataset.cid] = next;
         saveCoupons(st);
         if (next && window.ocjtBurst) window.ocjtBurst(e.currentTarget, { icons: ["💖", "🎟️", "✨"] });
+        if (window.ocjtToast) window.ocjtToast(next ? "Coupon Redeemed ✓" : "Coupon Refreshed", next ? "🎟️" : "↻");
         renderCoupons();
       });
     });
@@ -433,12 +457,16 @@ h1 em{
   // 3. Passcode & Date-Locked Secret Vault
   const vaultPass = document.getElementById("vaultPass");
   const vaultSecret = document.getElementById("vaultSecret");
+  function unlockVaultSuccess() {
+    vaultSecret.classList.add("show");
+    vaultPass.style.borderColor = "#66aa96";
+    if (window.ocjtBurst) window.ocjtBurst(vaultSecret, { count: 16 });
+    if (window.ocjtToast) window.ocjtToast("Secret Note Unlocked 🔓", "💌");
+  }
   function tryUnlock() {
     const val = (vaultPass.value || "").trim().toLowerCase();
     if (["bugu", "pugu", "meow", "2207", "22072025"].includes(val)) {
-      vaultSecret.classList.add("show");
-      vaultPass.style.borderColor = "#66aa96";
-      if (window.ocjtBurst) window.ocjtBurst(vaultSecret, { count: 16 });
+      unlockVaultSuccess();
     } else {
       vaultPass.value = "";
       vaultPass.placeholder = "Try 'bugu', 'meow', or '2207' ♡";
@@ -449,6 +477,32 @@ h1 em{
   }
   document.getElementById("vaultUnlockBtn").addEventListener("click", tryUnlock);
   vaultPass.addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock(); });
+
+  const slideRange = document.getElementById("slideRange");
+  const slideThumb = document.getElementById("slideThumb");
+  const slideLabel = document.getElementById("slideLabel");
+  const slideWrap = document.getElementById("slideUnlockWrap");
+  if (slideRange && slideThumb && slideWrap) {
+    slideRange.addEventListener("input", () => {
+      const pct = Number(slideRange.value);
+      const maxX = Math.max(0, slideWrap.clientWidth - 42);
+      slideThumb.style.left = Math.round(4 + (pct / 100) * maxX) + "px";
+      if (pct >= 88) {
+        slideRange.value = 100;
+        slideThumb.style.left = (4 + maxX) + "px";
+        slideThumb.textContent = "🔓";
+        slideLabel.textContent = "Unlocked for Bugu ♥";
+        slideRange.disabled = true;
+        unlockVaultSuccess();
+      }
+    });
+    slideRange.addEventListener("change", () => {
+      if (Number(slideRange.value) < 88) {
+        slideRange.value = 0;
+        slideThumb.style.left = "4px";
+      }
+    });
+  }
 
   function updateVaultDates() {
     const now = Date.now();

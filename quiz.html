@@ -120,8 +120,12 @@ h1 em{
 
 .result-box{display:none;text-align:center;padding:12px 4px}
 .result-box.show{display:block}
-.badge-emoji{font-size:3.2rem;margin-bottom:8px}
-.result-score{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:#b64f83;margin:4px 0}
+.badge-emoji{font-size:2.8rem;margin-bottom:6px}
+.score-ring-wrap{position:relative;width:136px;height:136px;margin:8px auto 12px;display:grid;place-items:center}
+.score-ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring-bg{fill:none;stroke:rgba(198,79,139,.14);stroke-width:9}
+.score-ring-fg{fill:none;stroke:#c85a91;stroke-width:9;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.result-score{position:relative;z-index:1;font-family:var(--serif);font-size:2rem;font-weight:700;color:#b64f83;margin:0}
 .result-rank{font-family:var(--script);font-size:2rem;color:var(--violet);margin:2px 0 10px}
 .result-msg{max-width:480px;margin:0 auto 22px;color:var(--muted);line-height:1.7;font-size:.95rem}
 .result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -167,7 +171,13 @@ h1 em{
 
     <div class="result-box" id="resultBox">
       <div class="badge-emoji" id="resEmoji">💍</div>
-      <div class="result-score" id="resScore">10 / 10</div>
+      <div class="score-ring-wrap">
+        <svg class="score-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="score-ring-bg" cx="60" cy="60" r="54"/>
+          <circle class="score-ring-fg" id="scoreRingFg" cx="60" cy="60" r="54"/>
+        </svg>
+        <div class="result-score" id="resScore">10 / 10</div>
+      </div>
       <div class="result-rank" id="resRank">Certified Soulmate</div>
       <p class="result-msg" id="resMsg"></p>
       <div class="result-actions">
@@ -331,10 +341,20 @@ h1 em{
     progFill.style.width = "100%";
     quizPlay.style.display = "none";
     resultBox.classList.add("show");
-    if (score > loadBest()) saveBest(score);
+    const prevBest = loadBest();
+    const isNewBest = score > prevBest;
+    if (isNewBest) saveBest(score);
     updateBestUI();
 
     document.getElementById("resScore").textContent = `${score} / ${QUESTIONS.length}`;
+    const ringFg = document.getElementById("scoreRingFg");
+    if (ringFg) {
+      ringFg.style.strokeDashoffset = "339.3";
+      requestAnimationFrame(() => {
+        ringFg.style.strokeDashoffset = String(339.3 * (1 - score / QUESTIONS.length));
+      });
+    }
+    if (isNewBest && window.ocjtToast) window.ocjtToast(`New Best Score: ${score}/${QUESTIONS.length} 🎉`, "🏆");
     const emojiEl = document.getElementById("resEmoji");
     const rankEl = document.getElementById("resRank");
     const msgEl = document.getElementById("resMsg");
