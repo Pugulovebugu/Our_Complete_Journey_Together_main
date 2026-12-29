@@ -1186,8 +1186,8 @@
   });
 
   document.addEventListener("pointerdown", (e) => {
-    const target = e.target.closest(".btn, .btn-box.ocjt-box-link, .day-card, .gallery-card, .card, .pill-btn, .hero-btn, .cta-gold, .tab-pill, .c-btn, .j-btn, .nav-pill, .back-btn, .candle-btn, .wish-card");
-    if (!target || target.getAttribute("aria-disabled") === "true") return;
+    const target = e.target.closest(".btn, .btn-box.ocjt-box-link, .option-card, .day-card, .day-btn, .surprise-main, .gallery-card, .memory-card, .support-card, .anniversary-card, .card, .pill-btn, .hero-btn, .cta-gold, .tab-pill, .c-btn, .j-btn, .nav-pill, .back-btn, .back, .nav-side, .nav-back, .early-days, .special-days, .anniversary-btn, .candle-btn, .wish-card");
+    if (!target || target.getAttribute("aria-disabled") === "true" || target.classList.contains("locked-card")) return;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (typeof target.animate === "function") {
         target.animate(
