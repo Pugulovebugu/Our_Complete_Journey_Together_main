@@ -1,7 +1,7 @@
 // -------------------------------
 // PWA CACHE SETTINGS
 // -------------------------------
-const CACHE_NAME = "ocjt-cache-v20261229g";
+const CACHE_NAME = "ocjt-cache-v20261229h";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",

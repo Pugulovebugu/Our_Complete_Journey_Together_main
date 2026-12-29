@@ -1249,7 +1249,7 @@
 
   let activeAudio = null;
   function inferTrackTitle(aud) {
-    const src = (aud.currentSrc || aud.querySelector("source")?.src || "").toLowerCase();
+    const src = (aud.currentSrc || aud.src || aud.querySelector?.("source")?.src || "").toLowerCase();
     if (src.includes("snowman")) return "Sia — Snowman";
     if (src.includes("newyearsday")) return "Taylor Swift — New Year's Day";
     if (src.includes("happy-birthday")) return "Birthday Song";
@@ -1257,12 +1257,24 @@
     if (src.includes("music.mp3")) return "Our Song ♪";
     return "Playing Audio";
   }
-  document.addEventListener("play", (e) => {
-    if (e.target && e.target.tagName === "AUDIO") {
-      activeAudio = e.target;
-      document.getElementById("ocjtNpTitle").textContent = inferTrackTitle(activeAudio);
-      npBar.classList.add("show");
+  function showNowPlaying(aud) {
+    activeAudio = aud;
+    document.getElementById("ocjtNpTitle").textContent = inferTrackTitle(aud);
+    npBar.classList.add("show");
+    if (!aud.dataset.ocjtNpHooked) {
+      aud.dataset.ocjtNpHooked = "1";
+      aud.addEventListener("pause", () => { if (activeAudio === aud) npBar.classList.remove("show"); });
+      aud.addEventListener("ended", () => { if (activeAudio === aud) npBar.classList.remove("show"); });
     }
+  }
+  const origPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    const res = origPlay.apply(this, arguments);
+    if (this.tagName === "AUDIO") showNowPlaying(this);
+    return res;
+  };
+  document.addEventListener("play", (e) => {
+    if (e.target && e.target.tagName === "AUDIO") showNowPlaying(e.target);
   }, true);
   document.addEventListener("pause", (e) => {
     if (e.target === activeAudio) npBar.classList.remove("show");
