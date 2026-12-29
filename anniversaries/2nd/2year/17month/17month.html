@@ -416,20 +416,34 @@ body{
   background:linear-gradient(155deg,rgba(240,141,168,.12),rgba(33,14,25,.82),rgba(242,196,141,.10));
 }
 .seal-btn{
+  position:relative;
+  overflow:hidden;
   appearance:none;
   width:88px;
   height:88px;
   border-radius:50%;
   border:2px solid var(--amber);
-  background:radial-gradient(circle at 35% 30%,rgba(242,196,141,.32),rgba(240,141,168,.22));
+  background:radial-gradient(circle at 35% 30%,rgba(242,196,141,.22),rgba(240,141,168,.14));
   color:var(--ivory);
   font-size:2rem;
   cursor:pointer;
   box-shadow:0 0 32px rgba(240,141,168,.28);
-  transition:transform .25s ease,box-shadow .25s ease;
+  transition:transform .25s ease,box-shadow .25s ease,color .4s ease;
 }
+.seal-btn::before{
+  content:"";
+  position:absolute;
+  inset:-15%;
+  border-radius:42%;
+  background:linear-gradient(135deg,var(--amber),var(--rose));
+  transform:translateY(105%) rotate(0deg);
+  transition:transform .85s cubic-bezier(.22,1,.36,1);
+  z-index:0;
+}
+.seal-btn span{position:relative;z-index:1}
 .seal-btn:hover{transform:scale(1.08);box-shadow:0 0 44px rgba(242,196,141,.42)}
-.seal-btn.sealed{background:linear-gradient(135deg,var(--amber),var(--rose));color:#1c0c15}
+.seal-btn.sealed{color:#1c0c15}
+.seal-btn.sealed::before{transform:translateY(0%) rotate(180deg)}
 .finale h2{
   margin:18px 0 8px;
   font-family:var(--serif);
@@ -603,7 +617,7 @@ body{
 
   <!-- FINALE SEAL -->
   <section class="finale">
-    <button class="seal-btn" id="sealBtn" type="button" aria-label="Seal 17 Months Anniversary">♥</button>
+    <button class="seal-btn" id="sealBtn" type="button" aria-label="Seal 17 Months Anniversary"><span>♥</span></button>
     <h2 id="finaleHeading">Tap the Heart to Seal Month 17</h2>
     <p id="finaleText">22 December 2026 — Seventeen months of choosing you, laughing with you, and loving you deeper every day.</p>
     <div class="nav-links">
@@ -746,6 +760,16 @@ body{
     requestAnimationFrame(draw);
   }
   draw();
+
+  window.addEventListener("load", () => {
+    document.querySelectorAll(".stat-val").forEach((el, i) => {
+      if (window.ocjtOdometer) window.ocjtOdometer(el, el.textContent.trim(), 850 + i * 160);
+    });
+    const tn = document.querySelector(".tabs-nav");
+    if (tn && window.ocjtAttachTabGlider) {
+      window.ocjtAttachTabGlider(tn, ".tab-pill", ".tab-pill.active", "linear-gradient(135deg, rgba(242,196,141,.28), rgba(240,141,168,.24))");
+    }
+  });
 })();
 </script>
 

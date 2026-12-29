@@ -405,7 +405,7 @@ h1 em{
       return `
         <article class="coupon${done ? " redeemed" : ""}">
           <div>
-            <div class="c-top"><span class="c-ico">${c.icon}</span><span class="c-tag">${done ? "Redeemed ✓" : c.tag}</span></div>
+            <div class="c-top"><span class="c-ico">${c.icon}</span><span class="c-tag">${done ? '<svg class="ocjt-check-svg" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;"><path d="M5 13l4 4L19 7"/></svg> Redeemed' : c.tag}</span></div>
             <h3>${c.title}</h3>
             <p>${c.desc}</p>
           </div>

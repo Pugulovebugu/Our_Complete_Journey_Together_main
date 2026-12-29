@@ -398,6 +398,18 @@ h1 em{
       });
     });
   });
+
+  window.addEventListener("load", () => {
+    const fr = document.querySelector(".filter-row");
+    if (fr && window.ocjtAttachTabGlider) {
+      window.ocjtAttachTabGlider(fr, ".filter-btn", ".filter-btn.active", "linear-gradient(135deg, rgba(214,89,146,.16), rgba(126,107,200,.14))");
+    }
+    const sd = document.getElementById("statDays");
+    if (sd && window.ocjtOdometer) {
+      const daysVal = Math.max(0, Math.floor((Date.now() - start) / 86400000));
+      window.ocjtOdometer(sd, daysVal, 950);
+    }
+  });
 })();
 </script>
 <script defer src="site-nav.js"></script>

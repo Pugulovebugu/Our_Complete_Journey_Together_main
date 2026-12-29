@@ -299,16 +299,17 @@ h1 em{
     const buttons = optsBox.querySelectorAll(".opt-btn");
     buttons.forEach(b => b.disabled = true);
 
+    const checkSvg = '<svg class="ocjt-check-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
     if (choice === item.ans) {
       score++;
       btn.classList.add("correct");
-      btn.lastElementChild.textContent = "✓";
+      btn.lastElementChild.innerHTML = checkSvg;
       if (window.ocjtBurst) window.ocjtBurst(btn, { icons: ["♥", "✨", "💗"] });
     } else {
       btn.classList.add("wrong", "ocjt-shake");
       btn.lastElementChild.textContent = "✗";
       buttons[item.ans].classList.add("correct");
-      buttons[item.ans].lastElementChild.textContent = "✓";
+      buttons[item.ans].lastElementChild.innerHTML = checkSvg;
     }
 
     qScore.textContent = `Score: ${score}`;

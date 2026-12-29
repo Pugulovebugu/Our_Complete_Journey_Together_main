@@ -585,12 +585,31 @@
     });
   }
   if (nightBtn) {
-    nightBtn.addEventListener("click", () => {
-      nightOn = !nightOn;
-      document.documentElement.classList.toggle("jnav-night", nightOn);
-      try { localStorage.setItem(NIGHT_KEY, nightOn ? "1" : "0"); } catch {}
-      nightBtn.textContent = nightOn ? "☀️" : "🌙";
-      nightBtn.classList.toggle("active", nightOn);
+    nightBtn.addEventListener("click", (e) => {
+      const nextNight = !nightOn;
+      const applyTheme = () => {
+        nightOn = nextNight;
+        document.documentElement.classList.toggle("jnav-night", nightOn);
+        try { localStorage.setItem(NIGHT_KEY, nightOn ? "1" : "0"); } catch {}
+        nightBtn.textContent = nightOn ? "☀️" : "🌙";
+        nightBtn.classList.toggle("active", nightOn);
+      };
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce && typeof document.startViewTransition === "function") {
+        const r = nightBtn.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+        const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        const vt = document.startViewTransition(applyTheme);
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+            { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        }).catch(() => {});
+      } else {
+        applyTheme();
+      }
     });
     nightBtn.classList.toggle("active", nightOn);
   }
@@ -637,6 +656,15 @@
 
   function openModal(focusSearch = false) {
     syncFavUI();
+    const dlg = modal.querySelector(".jnav-dialog");
+    const mBtn = document.getElementById("jnavMenuBtn");
+    if (dlg && mBtn) {
+      const dr = dlg.getBoundingClientRect();
+      const br = mBtn.getBoundingClientRect();
+      if (dr.width && br.width) {
+        dlg.style.transformOrigin = `${Math.round(br.left + br.width / 2 - dr.left)}px ${Math.round(br.top + br.height / 2 - dr.top)}px`;
+      }
+    }
     modal.classList.add("open");
     ensureIndex();
     if (focusSearch) setTimeout(() => searchInput && searchInput.focus(), 40);
@@ -804,6 +832,9 @@
     }, 240);
   });
 
+  let lastDragX = 0;
+  let tiltTimer = null;
+
   window.addEventListener("pointermove", (e) => {
     if (holdTimer && !isDragging) {
       if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) {
@@ -820,8 +851,16 @@
     const ph = Math.ceil(rect.height) || 40;
     curLeft = clamp(origLeft + (e.clientX - startX), 8, Math.max(8, vw - pw - 8));
     curTop = clamp(origTop + (e.clientY - startY), 10, Math.max(10, vh - ph - 10));
+    const vx = e.clientX - (lastDragX || e.clientX);
+    lastDragX = e.clientX;
+    const deg = clamp(vx * 0.55, -12, 12);
     pill.style.left = curLeft + "px";
     pill.style.top = curTop + "px";
+    pill.style.transform = `scale(1.05) rotate(${deg.toFixed(1)}deg)`;
+    clearTimeout(tiltTimer);
+    tiltTimer = setTimeout(() => {
+      if (isDragging) pill.style.transform = "scale(1.05) rotate(0deg)";
+    }, 80);
   });
 
   function finishDrag(e) {
@@ -852,6 +891,8 @@
     pill.classList.add("jnav-snap", "jnav-custom");
     pill.style.left = snapX + "px";
     pill.style.top = snapY + "px";
+    pill.style.transform = "";
+    lastDragX = 0;
 
     try {
       localStorage.setItem(POS_KEY, JSON.stringify({ edge, yRatio }));
@@ -954,8 +995,137 @@
         line-height: 1;
         will-change: transform, opacity;
       }
+      .ocjt-sparkle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 99998;
+        font-size: 11px;
+        line-height: 1;
+        will-change: transform, opacity;
+      }
+      .ocjt-check-svg {
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+        flex-shrink: 0;
+      }
+      .ocjt-check-svg path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 24;
+        stroke-dashoffset: 24;
+        animation: ocjtCheckDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      @keyframes ocjtCheckDraw {
+        to { stroke-dashoffset: 0; }
+      }
+      .ocjt-tab-host {
+        position: relative;
+      }
+      .ocjt-tab-glider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-radius: 999px;
+        pointer-events: none;
+        z-index: 0;
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1), height 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      ::view-transition-old(root), ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
     `;
     document.head.appendChild(mStyle);
+  }
+
+  window.ocjtOdometer = function (el, target, duration = 900) {
+    if (!el) return;
+    const end = Number(target);
+    if (Number.isNaN(end)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = String(end);
+      return;
+    }
+    const startT = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - startT) / duration);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(end * ease));
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = String(end);
+    }
+    requestAnimationFrame(tick);
+  };
+
+  window.ocjtAttachTabGlider = function (container, btnSelector, activeSelector, bgStyle) {
+    if (!container) return;
+    container.classList.add("ocjt-tab-host");
+    const glider = document.createElement("span");
+    glider.className = "ocjt-tab-glider";
+    glider.style.background = bgStyle || "linear-gradient(135deg, rgba(242,196,141,.28), rgba(240,141,168,.24))";
+    container.insertBefore(glider, container.firstChild);
+    function move() {
+      const act = container.querySelector(activeSelector);
+      if (!act) return;
+      glider.style.width = act.offsetWidth + "px";
+      glider.style.height = act.offsetHeight + "px";
+      glider.style.transform = `translate(${act.offsetLeft}px, ${act.offsetTop}px)`;
+    }
+    container.querySelectorAll(btnSelector).forEach((b) => {
+      b.style.position = "relative";
+      b.style.zIndex = "1";
+      b.addEventListener("click", () => requestAnimationFrame(move));
+    });
+    window.addEventListener("resize", move, { passive: true });
+    requestAnimationFrame(move);
+  };
+
+  // Throttled Sparkles Pointer/Touch Trail
+  let lastSparkle = 0;
+  function spawnSparkle(x, y) {
+    const now = performance.now();
+    if (now - lastSparkle < 48 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    lastSparkle = now;
+    const sp = document.createElement("span");
+    sp.className = "ocjt-sparkle";
+    sp.textContent = Math.random() > 0.4 ? "✦" : "♥";
+    sp.style.left = x + "px";
+    sp.style.top = y + "px";
+    sp.style.color = Math.random() > 0.5 ? "#f4d18c" : "#f29db5";
+    document.body.appendChild(sp);
+    const dx = (Math.random() - 0.5) * 18;
+    const dy = -10 - Math.random() * 14;
+    sp.animate(
+      [
+        { transform: "translate(-50%,-50%) scale(0.8)", opacity: 0.85 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`, opacity: 0 }
+      ],
+      { duration: 540, easing: "ease-out", fill: "forwards" }
+    );
+    setTimeout(() => sp.remove(), 580);
+  }
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse" || e.buttons > 0) spawnSparkle(e.clientX, e.clientY);
+  }, { passive: true });
+
+  // Desktop Magnetic Pull on Primary Buttons
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("pointermove", (e) => {
+      const btn = e.target.closest(".cta-gold, .hero-btn, .pill-btn");
+      if (!btn || btn.closest("#jnavPill")) return;
+      const r = btn.getBoundingClientRect();
+      const mx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      const my = ((e.clientY - r.top) / r.height - 0.5) * 4;
+      btn.style.transform = `translate(${mx.toFixed(1)}px, ${my.toFixed(1)}px)`;
+    }, { passive: true });
+    document.addEventListener("pointerout", (e) => {
+      const btn = e.target.closest(".cta-gold, .hero-btn, .pill-btn");
+      if (btn) btn.style.transform = "";
+    }, { passive: true });
   }
 
   window.ocjtBurst = function (el, opts) {
