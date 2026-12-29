@@ -156,17 +156,23 @@ h1 em{
 }
 .section-kicker.extras-kicker{margin:46px 0 20px}
 .extras-grid{
-  width:100%;max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
+  width:100%;max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px
 }
 .extra-card{grid-column:auto!important;min-height:185px;animation-delay:1.06s}
 .extra-card:nth-child(2){animation-delay:1.14s}
+.extra-card:nth-child(3){animation-delay:1.22s}
 .extra-card:nth-child(1) .card-icon{background:linear-gradient(135deg,rgba(220,235,255,.92),rgba(232,219,252,.78))}
 .extra-card:nth-child(2) .card-icon{background:linear-gradient(135deg,rgba(255,222,238,.92),rgba(255,235,216,.78))}
+.extra-card:nth-child(3) .card-icon{background:linear-gradient(135deg,rgba(255,218,236,.92),rgba(218,214,255,.78))}
 @media(max-width:760px){
   .milestone-pill{font-size:.6rem;padding:7px 14px;margin-top:12px}
   .section-kicker.extras-kicker{margin:34px 0 16px}
-  .extras-grid{gap:11px}
+  .extras-grid{gap:11px;grid-template-columns:repeat(3,minmax(0,1fr))}
   .extra-card{min-height:152px}
+}
+@media(max-width:560px){
+  .extras-grid{grid-template-columns:1fr}
+  .extra-card{min-height:120px}
 }
 
 /* cards */
@@ -371,6 +377,11 @@ h1 em{
       <span class="arrow">↗</span><span class="card-icon">💌</span>
       <span class="card-title">Love Jar &amp; Vault</span>
       <span class="card-desc">Daily reasons, coupons &amp; secret notes.</span>
+    </a>
+    <a class="card extra-card" href="quiz.html">
+      <span class="arrow">↗</span><span class="card-icon">💘</span>
+      <span class="card-title">Couple Quiz</span>
+      <span class="card-desc">How well do you know our story?</span>
     </a>
   </nav>
 

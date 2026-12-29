@@ -43,6 +43,18 @@ h2{margin:12px 0 0;font-family:'Cormorant Garamond',serif;font-size:1.55rem;font
 .btn-box:after{content:"♥";position:absolute;right:11px;top:8px;font-family:serif;font-size:.72rem;color:rgba(204,102,150,.24);transform:rotate(12deg)}
 .btn-box:hover{transform:translateY(-7px) scale(1.018);box-shadow:0 28px 60px rgba(72,49,65,.13),inset 0 1px 0 white;border-color:rgba(255,255,255,.98)}
 .btn-box:hover:before{transform:translateX(40%) rotate(10deg)}
+.val-teaser{width:100%;max-width:900px;margin:26px auto 6px;padding:24px 20px 22px;border-radius:26px;border:1px solid rgba(255,255,255,.82);background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,234,244,.36));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 42px rgba(72,49,65,.08),inset 0 1px 0 white;animation:cardIn .7s .12s cubic-bezier(.2,.8,.2,1) both}
+.vt-kicker{font-size:.6rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:#b64f83}
+.vt-title{margin:8px 0 4px;font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:600;color:#352b32}
+.vt-sub{margin:0 auto 16px;max-width:520px;font-size:.76rem;color:var(--muted);line-height:1.6}
+.vt-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px;margin:0 auto 14px}
+.vt-cell{padding:10px 6px;border-radius:16px;background:rgba(255,255,255,.58);border:1px solid rgba(210,138,170,.28)}
+.vt-num{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:#b64f83;line-height:1}
+.vt-unit{margin-top:3px;font-size:.55rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#927d89}
+.vt-bar{max-width:460px;height:7px;margin:0 auto 14px;border-radius:999px;background:rgba(200,90,145,.14);overflow:hidden}
+.vt-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#e77eb2,#8170c9);transition:width .5s ease}
+.vt-chips{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.vt-chip{padding:5px 10px;border-radius:999px;font-size:.63rem;font-weight:600;color:#7a4e67;background:rgba(255,255,255,.65);border:1px solid rgba(210,138,170,.25)}
 .btn-box a{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;color:#493941}
 .btn-box a:hover{color:#b64f83}
 .date{position:relative;z-index:1;margin-top:9px;padding:4px 10px;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(255,240,247,.55);color:#b4668a;font-size:.49rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;box-shadow:0 3px 10px rgba(255,140,185,.12);transition:.35s}
@@ -98,6 +110,27 @@ body{overflow-x:hidden;overflow-x:clip}
 <h2>Every Valentine, another beautiful chapter 💘</h2>
 <p class="subtitle">A little collection of Valentines, wishes, smiles and memories — saved here so every year can be revisited again and again.</p>
 </header>
+<section class="val-teaser" aria-label="2nd Valentine Week Countdown Teaser">
+  <div class="vt-kicker">💘 Coming Next • 07 – 14 February 2027</div>
+  <h3 class="vt-title">7 Days of Love Loading…</h3>
+  <p class="vt-sub">Our 2nd Valentine Week unlocks soon — seven brand-new surprises waiting for Bugu.</p>
+  <div class="vt-cd">
+    <div class="vt-cell"><div class="vt-num" id="vtD">00</div><div class="vt-unit">Days</div></div>
+    <div class="vt-cell"><div class="vt-num" id="vtH">00</div><div class="vt-unit">Hours</div></div>
+    <div class="vt-cell"><div class="vt-num" id="vtM">00</div><div class="vt-unit">Mins</div></div>
+    <div class="vt-cell"><div class="vt-num" id="vtS">00</div><div class="vt-unit">Secs</div></div>
+  </div>
+  <div class="vt-bar"><div class="vt-fill" id="vtFill"></div></div>
+  <div class="vt-chips">
+    <span class="vt-chip">🌹 Rose</span>
+    <span class="vt-chip">💍 Propose</span>
+    <span class="vt-chip">🍫 Chocolate</span>
+    <span class="vt-chip">🧸 Teddy</span>
+    <span class="vt-chip">🤞 Promise</span>
+    <span class="vt-chip">🤗 Hug</span>
+    <span class="vt-chip">💘 Valentine</span>
+  </div>
+</section>
 <div class="grid">
 <div class="btn-box"><a href="1st/valentines_1.html">1st Valentine</a><div class="date">07 Feb 2026</div></div>
 <div class="btn-box"><a href="#coming-soon" onclick="return false;" aria-disabled="true" style="opacity:0.7;cursor:default;">2nd Valentine</a><div class="date">07 Feb 2027</div></div>
@@ -156,6 +189,28 @@ body{overflow-x:hidden;overflow-x:clip}
     setInterval(update, 1000);
   }
   );
+
+  const vtTarget = new Date("2027-02-07T00:00:00+05:30").getTime();
+  const vtStart = new Date("2026-02-14T00:00:00+05:30").getTime();
+  function updateTeaser() {
+    const now = Date.now();
+    const diff = vtTarget - now;
+    const pct = Math.max(0, Math.min(100, ((now - vtStart) / (vtTarget - vtStart)) * 100));
+    const fill = document.getElementById("vtFill");
+    if (fill) fill.style.width = pct.toFixed(1) + "%";
+    const dEl = document.getElementById("vtD"), hEl = document.getElementById("vtH"), mEl = document.getElementById("vtM"), sEl = document.getElementById("vtS");
+    if (!dEl) return;
+    if (diff <= 0) {
+      dEl.textContent = "00"; hEl.textContent = "00"; mEl.textContent = "00"; sEl.textContent = "00";
+      return;
+    }
+    dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+    hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+    mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+  }
+  updateTeaser();
+  setInterval(updateTeaser, 1000);
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     function createHeart(){

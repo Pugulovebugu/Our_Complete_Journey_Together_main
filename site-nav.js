@@ -27,6 +27,7 @@
     { label: "Love Book", icon: "📖", href: "our-love-book.html" },
     { label: "Timeline", icon: "🗺️", href: "timeline.html" },
     { label: "Love Jar", icon: "💌", href: "love-corner.html" },
+    { label: "Quiz", icon: "💘", href: "quiz.html" },
   ];
 
   const SEQUENCES = [

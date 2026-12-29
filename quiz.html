@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f2f6">
+<title>Couple Quiz — How Well Do You Know Us? 💘</title>
+<meta name="description" content="How Well Do You Know Us? A playful Bugu ♥ Pugu story quiz with sweet reactions and score badges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3a3038;
+  --muted:#8f7886;
+  --pink:#c85a91;
+  --violet:#7f6cc8;
+  --glass:rgba(255,255,255,.58);
+  --line:rgba(255,255,255,.82);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --script:'Parisienne',cursive;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#f7f2f6;
+  overflow-x:hidden;
+  padding:22px 16px 86px;
+}
+body:before{
+  content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 14%,rgba(255,132,190,.28),transparent 26%),
+    radial-gradient(circle at 88% 14%,rgba(130,116,224,.24),transparent 28%),
+    radial-gradient(circle at 86% 82%,rgba(99,174,226,.20),transparent 26%),
+    radial-gradient(circle at 16% 86%,rgba(255,180,119,.20),transparent 24%);
+}
+.wrap{max-width:720px;margin:0 auto}
+.sig{
+  width:max-content;margin:0 auto 20px;padding:7px 18px 6px;
+  display:flex;align-items:center;gap:7px;text-decoration:none;
+  border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.45);backdrop-filter:blur(14px);
+}
+.sig-name{font-family:var(--script);font-size:1.85rem;line-height:1;color:#b64f83}
+.sig-heart{color:#d56b9d;font-size:1rem}
+
+.hero{text-align:center;margin-bottom:24px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.66rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:#a0788d;
+}
+h1{
+  margin:10px 0 8px;font-family:var(--serif);font-size:clamp(2.3rem,7vw,3.8rem);
+  font-weight:600;line-height:1;letter-spacing:-.03em;
+}
+h1 em{
+  font-style:italic;
+  background:linear-gradient(90deg,#c64f8b,#7e6bc7);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{margin:0 auto;max-width:520px;color:var(--muted);font-size:.94rem;line-height:1.65}
+.best-pill{
+  display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);
+  font-size:.76rem;font-weight:600;color:#8e5875;
+}
+
+.quiz-card{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:26px 22px;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 22px 52px rgba(72,49,65,.09),inset 0 1px 0 white;
+}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.q-num{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a85582}
+.q-score{font-size:.78rem;font-weight:700;color:var(--violet)}
+.prog-track{height:8px;border-radius:999px;background:rgba(198,79,139,.12);overflow:hidden;margin-bottom:20px}
+.prog-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#e06aa5,#7e6bc7);transition:width .4s ease}
+
+.q-title{
+  margin:0 0 18px;font-family:var(--serif);font-size:clamp(1.45rem,4vw,1.9rem);
+  font-weight:600;line-height:1.25;color:var(--ink);
+}
+.opts{display:grid;gap:10px}
+.opt-btn{
+  appearance:none;width:100%;text-align:left;
+  padding:14px 16px;border-radius:16px;
+  border:1px solid rgba(200,90,145,.20);
+  background:rgba(255,255,255,.72);
+  color:var(--ink);font:500 .94rem var(--sans);
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.opt-btn:hover:not(:disabled){transform:translateY(-2px);border-color:#c85a91;background:rgba(255,255,255,.95)}
+.opt-btn:disabled{cursor:default}
+.opt-btn.correct{border-color:#3d9174;background:rgba(61,145,116,.14);color:#1f5e48;font-weight:600}
+.opt-btn.wrong{border-color:#d45b7a;background:rgba(212,91,122,.13);color:#922b47}
+
+.reaction{
+  margin-top:16px;padding:14px 16px;border-radius:16px;
+  background:rgba(255,255,255,.68);border:1px solid rgba(200,90,145,.22);
+  font-size:.9rem;line-height:1.55;color:#5a4351;display:none;
+}
+.reaction.show{display:block}
+.next-row{margin-top:16px;display:flex;justify-content:flex-end;display:none}
+.next-row.show{display:flex}
+.cta-gold{
+  appearance:none;border:0;padding:12px 22px;border-radius:999px;
+  background:linear-gradient(135deg,#e06aa5,#7e6bc7);
+  color:#fff;font:600 .9rem var(--sans);cursor:pointer;
+  box-shadow:0 10px 24px rgba(198,79,139,.25);
+}
+
+.result-box{display:none;text-align:center;padding:12px 4px}
+.result-box.show{display:block}
+.badge-emoji{font-size:3.2rem;margin-bottom:8px}
+.result-score{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:#b64f83;margin:4px 0}
+.result-rank{font-family:var(--script);font-size:2rem;color:var(--violet);margin:2px 0 10px}
+.result-msg{max-width:480px;margin:0 auto 22px;color:var(--muted);line-height:1.7;font-size:.95rem}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pill-btn{
+  text-decoration:none;padding:11px 18px;border-radius:999px;
+  border:1px solid rgba(200,90,145,.28);background:rgba(255,255,255,.72);
+  color:#8e5875;font:600 .86rem var(--sans);cursor:pointer;
+}
+
+@media(max-width:520px){
+  .quiz-card{padding:20px 16px;border-radius:22px}
+  .opt-btn{padding:12px 14px;font-size:.89rem}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a href="index.html" class="sig" aria-label="Back to Home">
+    <span class="sig-name">Bugu</span><span class="sig-heart">♥</span><span class="sig-name">Pugu</span>
+  </a>
+
+  <header class="hero">
+    <div class="eyebrow">💘 Our Story Trivia</div>
+    <h1>How Well Do You <em>Know Us?</em></h1>
+    <p class="sub">Ten little questions straight from our journey — let’s see how many dates &amp; memories you remember by heart.</p>
+    <div class="best-pill" id="bestPill">Best Score: 0 / 10 ✨</div>
+  </header>
+
+  <section class="quiz-card">
+    <div id="quizPlay">
+      <div class="q-top">
+        <span class="q-num" id="qNum">Question 1 of 10</span>
+        <span class="q-score" id="qScore">Score: 0</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <h2 class="q-title" id="qTitle"></h2>
+      <div class="opts" id="optsBox"></div>
+      <div class="reaction" id="reactionBox"></div>
+      <div class="next-row" id="nextRow">
+        <button type="button" class="cta-gold" id="nextBtn">Next Question →</button>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="badge-emoji" id="resEmoji">💍</div>
+      <div class="result-score" id="resScore">10 / 10</div>
+      <div class="result-rank" id="resRank">Certified Soulmate</div>
+      <p class="result-msg" id="resMsg"></p>
+      <div class="result-actions">
+        <button type="button" class="cta-gold" id="retryBtn">Play Again ↻</button>
+        <a class="pill-btn" href="timeline.html">Story Timeline</a>
+        <a class="pill-btn" href="index.html">Home ⌂</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const QUESTIONS = [
+    {
+      q: "What were the very first words that started our story on Telegram?",
+      opts: ["Hey Meow", "Good Morning", "Hi Stranger", "Hello Cutie"],
+      ans: 0,
+      note: "22 March 2025 — one tiny 'Hey Meow' in a Telegram game changed everything! 🐱💗"
+    },
+    {
+      q: "At what exact midnight time did our official relationship begin on 22 July 2025?",
+      opts: ["12:00 AM", "12:15 AM", "12:27 AM", "1:05 AM"],
+      ans: 2,
+      note: "12:27 AM IST — the clock struck love, and every countdown on this site still tracks that exact minute. 🌙"
+    },
+    {
+      q: "When do we celebrate Bugu's Birthday every single year?",
+      opts: ["22 August", "5 September", "14 February", "22 July"],
+      ans: 1,
+      note: "5 September — our brightest day of the year! 🎂✨"
+    },
+    {
+      q: "Which color theme matched Bugu's 1st Birthday celebration (2025)?",
+      opts: ["Royal Blue", "Emerald Green", "Sunlit Yellow", "Ruby Red"],
+      ans: 2,
+      note: "Sunlit Yellow — bright, warm, and glowing just like your smile. 💛"
+    },
+    {
+      q: "Which dreamy color theme wrapped Bugu's 2nd Birthday (2026)?",
+      opts: ["Dreamy Lavender", "Mint Cream", "Peach Gold", "Midnight Silver"],
+      ans: 0,
+      note: "Dreamy Lavender — soft, royal, and unforgettable! 💜"
+    },
+    {
+      q: "On which day of every month do we celebrate our monthly anniversary?",
+      opts: ["1st", "14th", "22nd", "25th"],
+      ans: 2,
+      note: "The 22nd of every month — forever our favorite number on the calendar. 🗓️♥"
+    },
+    {
+      q: "What question did our 16th Month chapter finally answer from the heart?",
+      opts: ["Where should we travel?", "What does love mean to me?", "What is my favorite color?", "Who texted first?"],
+      ans: 1,
+      note: "'What does love actually mean to you?' — and the answer looked just like you. 💌"
+    },
+    {
+      q: "Which song plays on our 17th Month Winter Solstice page?",
+      opts: ["Snowman (Sia)", "Perfect", "Daylight", "Lover"],
+      ans: 0,
+      note: "Sia's Snowman — warm candles, falling snow, and our 17th chapter! 🕯️❄️"
+    },
+    {
+      q: "How many illustrated pages are inside Our Love Book?",
+      opts: ["50 pages", "100 pages", "135 pages", "200 pages"],
+      ans: 2,
+      note: "135 full pages of memories, feelings, and promises bound together. 📖💞"
+    },
+    {
+      q: "And finally… who is Pugu's favorite person in the entire universe?",
+      opts: ["Bugu ♥", "Bugu (obviously)", "My Bugu forever", "All of the above"],
+      ans: 3,
+      note: "Always you, Bugu — in every year, every season, and every lifetime. 💍✨"
+    }
+  ];
+
+  const BEST_KEY = "ocjt_quiz_best_v1";
+  let idx = 0, score = 0, locked = false;
+
+  const qNum = document.getElementById("qNum");
+  const qScore = document.getElementById("qScore");
+  const progFill = document.getElementById("progFill");
+  const qTitle = document.getElementById("qTitle");
+  const optsBox = document.getElementById("optsBox");
+  const reactionBox = document.getElementById("reactionBox");
+  const nextRow = document.getElementById("nextRow");
+  const nextBtn = document.getElementById("nextBtn");
+  const quizPlay = document.getElementById("quizPlay");
+  const resultBox = document.getElementById("resultBox");
+  const bestPill = document.getElementById("bestPill");
+
+  function loadBest() {
+    try { return Number(localStorage.getItem(BEST_KEY) || 0); } catch { return 0; }
+  }
+  function saveBest(val) {
+    try { localStorage.setItem(BEST_KEY, String(val)); } catch {}
+  }
+  function updateBestUI() {
+    bestPill.textContent = `Best Score: ${loadBest()} / ${QUESTIONS.length} ✨`;
+  }
+  updateBestUI();
+
+  function renderQ() {
+    locked = false;
+    const item = QUESTIONS[idx];
+    qNum.textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+    qScore.textContent = `Score: ${score}`;
+    progFill.style.width = `${(idx / QUESTIONS.length) * 100}%`;
+    qTitle.textContent = item.q;
+    reactionBox.classList.remove("show");
+    nextRow.classList.remove("show");
+    nextBtn.textContent = idx === QUESTIONS.length - 1 ? "See My Score ✨" : "Next Question →";
+
+    optsBox.innerHTML = "";
+    item.opts.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.innerHTML = `<span>${opt}</span><span></span>`;
+      btn.addEventListener("click", () => pick(i, btn));
+      optsBox.appendChild(btn);
+    });
+  }
+
+  function pick(choice, btn) {
+    if (locked) return;
+    locked = true;
+    const item = QUESTIONS[idx];
+    const buttons = optsBox.querySelectorAll(".opt-btn");
+    buttons.forEach(b => b.disabled = true);
+
+    if (choice === item.ans) {
+      score++;
+      btn.classList.add("correct");
+      btn.lastElementChild.textContent = "✓";
+      if (window.ocjtBurst) window.ocjtBurst(btn, { icons: ["♥", "✨", "💗"] });
+    } else {
+      btn.classList.add("wrong", "ocjt-shake");
+      btn.lastElementChild.textContent = "✗";
+      buttons[item.ans].classList.add("correct");
+      buttons[item.ans].lastElementChild.textContent = "✓";
+    }
+
+    qScore.textContent = `Score: ${score}`;
+    reactionBox.textContent = item.note;
+    reactionBox.classList.add("show");
+    nextRow.classList.add("show");
+  }
+
+  nextBtn.addEventListener("click", () => {
+    idx++;
+    if (idx < QUESTIONS.length) {
+      renderQ();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    progFill.style.width = "100%";
+    quizPlay.style.display = "none";
+    resultBox.classList.add("show");
+    if (score > loadBest()) saveBest(score);
+    updateBestUI();
+
+    document.getElementById("resScore").textContent = `${score} / ${QUESTIONS.length}`;
+    const emojiEl = document.getElementById("resEmoji");
+    const rankEl = document.getElementById("resRank");
+    const msgEl = document.getElementById("resMsg");
+
+    if (score >= 9) {
+      emojiEl.textContent = "💍";
+      rankEl.textContent = "Certified Soulmate";
+      msgEl.textContent = "You remember every heartbeat, every date, and every little chapter of us. Forever looks so good on you, Bugu!";
+    } else if (score >= 6) {
+      emojiEl.textContent = "💗";
+      rankEl.textContent = "Sweet Memory Keeper";
+      msgEl.textContent = "So close to perfection! Our story has so many cute chapters — and we’re still writing the best ones.";
+    } else {
+      emojiEl.textContent = "💌";
+      rankEl.textContent = "Time for a Story Re-Read!";
+      msgEl.textContent = "Looks like you owe Pugu a cozy late-night call to revisit all our favorite dates together!";
+    }
+    if (window.ocjtBurst) window.ocjtBurst(resultBox, { count: 20, icons: ["💍", "♥", "✨", "🎉"] });
+  }
+
+  document.getElementById("retryBtn").addEventListener("click", () => {
+    idx = 0; score = 0;
+    resultBox.classList.remove("show");
+    quizPlay.style.display = "block";
+    renderQ();
+  });
+
+  renderQ();
+})();
+</script>
+<script defer src="site-nav.js"></script>
+</body>
+</html>
