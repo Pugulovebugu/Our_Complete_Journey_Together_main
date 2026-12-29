@@ -259,14 +259,15 @@
   function bindCards() {
     items = getGalleryItems();
     items.forEach((it, idx) => {
-      if (it.el.dataset.jlbBound) return;
-      it.el.dataset.jlbBound = "1";
-      it.el.classList.add("jlb-clickable");
+      const clickTarget = it.card || it.el;
+      if (clickTarget.dataset.jlbBound) return;
+      clickTarget.dataset.jlbBound = "1";
+      clickTarget.classList.add("jlb-clickable");
       if (it.card && it.card.getAttribute("onclick")?.includes("openLightbox")) {
         // Inline onclick calls our overridden window.openLightbox cleanly
         return;
       }
-      it.el.addEventListener("click", (e) => {
+      clickTarget.addEventListener("click", (e) => {
         if (e.target.closest("a, button, input, label")) return;
         e.stopPropagation();
         openAt(idx);

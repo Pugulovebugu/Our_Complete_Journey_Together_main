@@ -909,7 +909,7 @@
   // Load shared photo lightbox on photo/memory pages (skipped cleanly on Love Book / existing multi-lightboxes)
   if (!document.getElementById("bookStage") && !document.getElementById("jlbOverlay")) {
     const lbScript = document.createElement("script");
-    lbScript.src = u("site-lightbox.js?v=20261209g");
+    lbScript.src = u("site-lightbox.js?v=20261229g");
     lbScript.defer = true;
     document.body.appendChild(lbScript);
   }
