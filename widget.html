@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c6be6">
+<title>Relationship Widget Themes — Bugu ♥ Pugu</title>
+<meta name="description" content="Cute upgraded Relationship Widget themes for Bugu &amp; Pugu with live IST counter and 6 pastel/night palettes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:#120f1e;
+  color:#fff;
+  padding:22px 16px 90px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:background .5s ease;
+}
+.top{text-align:center;max-width:560px;margin-bottom:22px}
+.kicker{
+  font-size:.66rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;
+  color:rgba(255,255,255,.72);
+}
+h1{
+  margin:8px 0 6px;font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,6vw,2.9rem);font-weight:700;line-height:1.05;
+}
+.sub{margin:0;font-size:.86rem;color:rgba(255,255,255,.74);line-height:1.55}
+
+/* THEME PICKER PILLS */
+.picker{
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  max-width:600px;margin:0 auto 24px;
+}
+.t-pill{
+  appearance:none;border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.10);color:#fff;
+  padding:8px 14px;border-radius:999px;font:600 .78rem 'DM Sans',sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.t-pill:hover{transform:translateY(-2px)}
+.t-pill.active{
+  background:#fff;color:#221833;border-color:#fff;
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+.swatch{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+
+/* UPGRADED WIDGET CARD */
+.widget-stage{width:min(100%,410px);margin:0 auto}
+.w-card{
+  position:relative;overflow:hidden;
+  border-radius:30px;padding:22px 22px 20px;
+  border:1.5px solid var(--w-border, rgba(255,255,255,.65));
+  background:var(--w-bg);
+  color:var(--w-ink, #fff);
+  box-shadow:0 28px 65px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:background .45s ease,border-color .45s ease,color .35s ease;
+}
+.w-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 18% 12%,rgba(255,255,255,.24),transparent 45%);
+}
+.w-top{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.w-heart-left{
+  display:inline-flex;align-items:center;gap:5px;font-size:1.15rem;
+  color:var(--w-muted-heart, rgba(255,255,255,.45));
+}
+.w-spark{font-size:.75rem;color:var(--w-accent);animation:twinkle 2.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.18)}}
+
+.w-moon-badge{
+  position:absolute;top:-14px;right:-14px;
+  width:78px;height:78px;border-radius:50%;
+  background:var(--w-corner, rgba(255,255,255,.16));
+  display:flex;align-items:center;justify-content:center;
+  padding:14px 14px 0 0;font-size:1.45rem;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+}
+
+.w-names{
+  position:relative;z-index:2;
+  margin:10px 0 4px;font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,9vw,2.85rem);font-weight:700;line-height:1;
+  letter-spacing:-.01em;
+}
+.w-names .mid-heart{
+  color:var(--w-accent);margin:0 6px;font-size:.82em;
+  display:inline-block;animation:beat 1.8s ease-in-out infinite;
+}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+.w-ymd{
+  position:relative;z-index:2;
+  font-size:1.05rem;font-weight:700;letter-spacing:.01em;
+  margin-top:6px;
+}
+.w-hms{
+  position:relative;z-index:2;
+  font-size:.84rem;font-weight:500;opacity:.88;margin-top:4px;
+}
+
+.w-divider{
+  position:relative;z-index:2;
+  display:flex;align-items:center;gap:10px;margin:14px 0 10px;
+}
+.w-divider i{flex:1;height:1px;background:var(--w-line, rgba(255,255,255,.45))}
+.w-divider span{font-size:.78rem;color:var(--w-accent)}
+
+.w-bottom{
+  position:relative;z-index:2;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:8px;
+}
+.w-since{
+  font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.88;
+}
+.w-next-pill{
+  display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;
+  background:var(--w-pill-bg, rgba(255,255,255,.20));
+  border:1px solid rgba(255,255,255,.26);
+  font-size:.66rem;font-weight:700;letter-spacing:.03em;
+}
+.w-cats{
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;
+  user-select:none;
+}
+.w-cats-row{font-size:1.55rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
+.w-cloud{font-size:.64rem;font-weight:700;opacity:.82;margin-top:2px}
+
+/* HEX SPEC BOX FOR ANDROID STUDIO */
+.spec-box{
+  margin-top:20px;width:min(100%,410px);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:20px;padding:14px 16px;font-size:.78rem;line-height:1.65;
+  color:rgba(255,255,255,.86);
+}
+.spec-box b{color:#f4d18c}
+.back-row{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.back-link{
+  text-decoration:none;color:#fff;padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);
+  font:600 .8rem 'DM Sans',sans-serif;
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="kicker">🐾 Upgraded Widget Studio</div>
+  <h1>Bugu ♥ Pugu Widget Themes</h1>
+  <p class="sub">Tap any theme below to preview the upgraded pastel-glass widget design with live IST counter &amp; next milestone pill.</p>
+</header>
+
+<div class="picker" id="themePicker"></div>
+
+<section class="widget-stage" aria-label="Live relationship widget preview">
+  <div class="w-card" id="wCard">
+    <div class="w-moon-badge" id="wCorner">🌙</div>
+    <div class="w-top">
+      <div class="w-heart-left"><span>♥</span><span class="w-spark">✦</span></div>
+    </div>
+    <div class="w-names">Bugu<span class="mid-heart">♡</span>Pugu</div>
+    <div class="w-ymd" id="wYmd">1 Year · 5 Months · 7 Days</div>
+    <div class="w-hms" id="wHms">525 days · 00 hours · 00 min · 00 sec</div>
+    <div class="w-divider"><i></i><span>♥</span><i></i></div>
+    <div class="w-bottom">
+      <div>
+        <div class="w-since">SINCE 22 JULY 2025</div>
+        <div class="w-next-pill" id="wNext">✨ Month 18 in 24d</div>
+      </div>
+      <div class="w-cats">
+        <div class="w-cats-row" id="wDeco">🐱💤🐈‍⬛</div>
+        <div class="w-cloud">☁️ forever us ☁️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spec-box" id="specBox"></div>
+
+<div class="back-row">
+  <a class="back-link" href="index.html">← Home ⌂</a>
+  <a class="back-link" href="timeline.html">Story Timeline 🗺️</a>
+</div>
+
+<script>
+(() => {
+  const THEMES = [
+    {
+      key: "lavender",
+      name: "💜 Lavender Cloud",
+      swatch: "#7F73EE",
+      pageBg: "#17142b",
+      bg: "linear-gradient(135deg, #9A8CF5 0%, #6D62DF 55%, #584BC7 100%)",
+      border: "rgba(255,255,255,.72)",
+      ink: "#FFFFFF",
+      accent: "#FFB6D9",
+      mutedHeart: "rgba(63,47,145,.45)",
+      corner: "rgba(74,60,175,.55)",
+      line: "rgba(255,255,255,.55)",
+      pillBg: "rgba(255,255,255,.20)",
+      cornerIcon: "🌙",
+      deco: "🐱💤🐈‍⬛",
+      spec: "Gradient: #9A8CF5 → #6D62DF → #584BC7 · Accent: #FFB6D9"
+    },
+    {
+      key: "blush",
+      name: "🍓 Strawberry Milk",
+      swatch: "#FF9EC4",
+      pageBg: "#26121c",
+      bg: "linear-gradient(135deg, #FFD6E8 0%, #FFA8CE 55%, #F27FB3 100%)",
+      border: "rgba(255,255,255,.85)",
+      ink: "#591335",
+      accent: "#D81B60",
+      mutedHeart: "rgba(216,27,96,.30)",
+      corner: "rgba(255,255,255,.35)",
+      line: "rgba(89,19,53,.28)",
+      pillBg: "rgba(255,255,255,.48)",
+      cornerIcon: "🌸",
+      deco: "🐱🎀🐈",
+      spec: "Gradient: #FFD6E8 → #FFA8CE → #F27FB3 · Ink: #591335 · Accent: #D81B60"
+    },
+    {
+      key: "peach",
+      name: "🍑 Honey Peach",
+      swatch: "#FFA987",
+      pageBg: "#271610",
+      bg: "linear-gradient(135deg, #FFE0CC 0%, #FFB596 55%, #F58F6C 100%)",
+      border: "rgba(255,255,255,.82)",
+      ink: "#5A210D",
+      accent: "#D9481C",
+      mutedHeart: "rgba(217,72,28,.28)",
+      corner: "rgba(255,255,255,.34)",
+      line: "rgba(90,33,13,.25)",
+      pillBg: "rgba(255,255,255,.45)",
+      cornerIcon: "☀️",
+      deco: "🐱🧡🐈",
+      spec: "Gradient: #FFE0CC → #FFB596 → #F58F6C · Ink: #5A210D · Accent: #D9481C"
+    },
+    {
+      key: "matcha",
+      name: "🍵 Matcha Cloud",
+      swatch: "#7AD1A6",
+      pageBg: "#0f2018",
+      bg: "linear-gradient(135deg, #DDF7E8 0%, #9CE0BE 55%, #65C396 100%)",
+      border: "rgba(255,255,255,.82)",
+      ink: "#0F3D28",
+      accent: "#167A4D",
+      mutedHeart: "rgba(22,122,77,.28)",
+      corner: "rgba(255,255,255,.36)",
+      line: "rgba(15,61,40,.25)",
+      pillBg: "rgba(255,255,255,.46)",
+      cornerIcon: "🍀",
+      deco: "🐱🍵🐈",
+      spec: "Gradient: #DDF7E8 → #9CE0BE → #65C396 · Ink: #0F3D28 · Accent: #167A4D"
+    },
+    {
+      key: "midnight",
+      name: "🌙 Velvet Night",
+      swatch: "#1D1633",
+      pageBg: "#090710",
+      bg: "linear-gradient(135deg, #16112B 0%, #26183D 55%, #371B42 100%)",
+      border: "rgba(244,209,140,.55)",
+      ink: "#FFF6EC",
+      accent: "#F29DB5",
+      mutedHeart: "rgba(244,209,140,.42)",
+      corner: "rgba(244,209,140,.16)",
+      line: "rgba(244,209,140,.38)",
+      pillBg: "rgba(244,209,140,.16)",
+      cornerIcon: "✨",
+      deco: "🌙💤🐾",
+      spec: "Gradient: #16112B → #26183D → #371B42 · Border: #F4D18C · Accent: #F29DB5"
+    },
+    {
+      key: "vanilla",
+      name: "🧁 Vanilla Sugar",
+      swatch: "#F5DDA8",
+      pageBg: "#211b11",
+      bg: "linear-gradient(135deg, #FFFBF0 0%, #FDE7BD 55%, #F5CE87 100%)",
+      border: "rgba(255,255,255,.88)",
+      ink: "#4E3410",
+      accent: "#C97518",
+      mutedHeart: "rgba(201,117,24,.28)",
+      corner: "rgba(255,255,255,.45)",
+      line: "rgba(78,52,16,.24)",
+      pillBg: "rgba(255,255,255,.55)",
+      cornerIcon: "🍯",
+      deco: "🐱🧁🐈",
+      spec: "Gradient: #FFFBF0 → #FDE7BD → #F5CE87 · Ink: #4E3410 · Accent: #C97518"
+    }
+  ];
+
+  const picker = document.getElementById("themePicker");
+  const wCard = document.getElementById("wCard");
+  const specBox = document.getElementById("specBox");
+
+  function applyTheme(t) {
+    document.body.style.background = t.pageBg;
+    wCard.style.setProperty("--w-bg", t.bg);
+    wCard.style.setProperty("--w-border", t.border);
+    wCard.style.setProperty("--w-ink", t.ink);
+    wCard.style.setProperty("--w-accent", t.accent);
+    wCard.style.setProperty("--w-muted-heart", t.mutedHeart);
+    wCard.style.setProperty("--w-corner", t.corner);
+    wCard.style.setProperty("--w-line", t.line);
+    wCard.style.setProperty("--w-pill-bg", t.pillBg);
+    document.getElementById("wCorner").textContent = t.cornerIcon;
+    document.getElementById("wDeco").textContent = t.deco;
+    specBox.innerHTML = `<b>${t.name}</b><br>${t.spec}`;
+    picker.querySelectorAll(".t-pill").forEach(b => b.classList.toggle("active", b.dataset.key === t.key));
+  }
+
+  THEMES.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "t-pill";
+    b.dataset.key = t.key;
+    b.innerHTML = `<span class="swatch" style="background:${t.swatch}"></span><span>${t.name}</span>`;
+    b.addEventListener("click", () => applyTheme(t));
+    picker.appendChild(b);
+  });
+  applyTheme(THEMES[0]);
+
+  const START = new Date("2025-07-22T00:27:00+05:30");
+  function tick() {
+    const now = new Date();
+    let years = now.getFullYear() - START.getFullYear();
+    let months = now.getMonth() - START.getMonth();
+    if (months < 0) { years--; months += 12; }
+    let cursor = new Date(START);
+    cursor.setFullYear(cursor.getFullYear() + years);
+    cursor.setMonth(cursor.getMonth() + months);
+    if (cursor > now) {
+      months--;
+      if (months < 0) { years--; months = 11; }
+      cursor = new Date(START);
+      cursor.setFullYear(cursor.getFullYear() + years);
+      cursor.setMonth(cursor.getMonth() + months);
+    }
+    const diff = now - cursor;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const totalDays = Math.floor((now - START) / 86400000);
+    document.getElementById("wYmd").textContent =
+      `${years} ${years === 1 ? "Year" : "Years"} · ${months} ${months === 1 ? "Month" : "Months"} · ${d} ${d === 1 ? "Day" : "Days"}`;
+    document.getElementById("wHms").textContent =
+      `${totalDays} days · ${String(h).padStart(2, "0")} hours · ${String(m).padStart(2, "0")} min · ${String(s).padStart(2, "0")} sec`;
+
+    const totalMonths = years * 12 + months;
+    const nextNum = totalMonths + 1;
+    const nextDate = new Date(START);
+    nextDate.setMonth(nextDate.getMonth() + nextNum);
+    const rem = Math.max(0, Math.ceil((nextDate - now) / 86400000));
+    document.getElementById("wNext").textContent = `✨ Month ${nextNum} in ${rem}d`;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+<script defer src="site-nav.js"></script>
+</body>
+</html>
