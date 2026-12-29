@@ -1162,9 +1162,17 @@
     const target = e.target.closest(".btn, .pill-btn, .hero-btn, .cta-gold, .tab-pill, .c-btn, .j-btn, .nav-pill, .back-btn, .candle-btn, .wish-card");
     if (!target || target.getAttribute("aria-disabled") === "true") return;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      target.classList.remove("ocjt-jelly");
-      void target.offsetWidth;
-      target.classList.add("ocjt-jelly");
+      if (typeof target.animate === "function") {
+        target.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(0.96, 1.03)" },
+            { transform: "scale(1.02, 0.99)" },
+            { transform: "scale(1)" }
+          ],
+          { duration: 340, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+      }
       if (getComputedStyle(target).position === "static") target.classList.add("ocjt-ripple-host");
       else target.style.overflow = target.style.overflow || "hidden";
       const r = target.getBoundingClientRect();
