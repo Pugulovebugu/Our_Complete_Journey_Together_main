@@ -154,6 +154,14 @@ h1 em{
   color:#9c537b;font-size:.66rem;font-weight:600;letter-spacing:.35px;
   box-shadow:0 8px 22px rgba(72,49,65,.06),inset 0 1px 0 white
 }
+.milestone-prog{
+  width:min(100%,320px);height:6px;margin:10px auto 0;border-radius:999px;
+  background:rgba(198,79,139,.13);overflow:hidden
+}
+.milestone-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#e06aa5,#7e6bc7);transition:width .6s ease
+}
 .section-kicker.extras-kicker{margin:46px 0 20px}
 .extras-grid{
   width:100%;max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px
@@ -316,6 +324,7 @@ h1 em{
       <div class="unit"><div class="number" id="relTime">00:00:00</div><div class="label">Hours · Minutes · Seconds</div></div>
     </div>
     <div class="milestone-pill" id="nextMilestonePill">✨ Counting every day together</div>
+    <div class="milestone-prog" aria-hidden="true"><div class="milestone-fill" id="nextMilestoneFill"></div></div>
   </section>
 
   <section class="search-wrap" aria-label="Search our journey">
@@ -435,6 +444,12 @@ function updateRelationshipCounter(){
     const remDays = Math.max(0, Math.ceil((nextDate - now) / 86400000));
     const mStr = nextDate.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
     pill.textContent = `✨ ${totalDays} Total Days · Next: Month ${nextMonthNum} on ${mStr} (${remDays}d left)`;
+    const fill = document.getElementById("nextMilestoneFill");
+    if (fill) {
+      const span = nextDate - cursor;
+      const pct = span > 0 ? Math.max(0, Math.min(100, ((now - cursor) / span) * 100)) : 100;
+      fill.style.width = pct.toFixed(1) + "%";
+    }
   }
 }
 updateRelationshipCounter();

@@ -1176,4 +1176,101 @@
       setTimeout(() => rip.remove(), 600);
     }
   }, { passive: true });
+
+  // Top Reading Progress Line
+  const scrollBar = document.createElement("div");
+  scrollBar.id = "ocjtScrollProg";
+  scrollBar.style.cssText = "position:fixed;top:0;left:0;height:2.5px;width:0%;z-index:99995;pointer-events:none;background:linear-gradient(90deg,#e06aa5,#f4d18c,#7e6bc7);transition:width 0.08s linear;opacity:0;";
+  document.body.appendChild(scrollBar);
+  function updateScrollBar() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    if (max < window.innerHeight * 0.25) {
+      scrollBar.style.opacity = "0";
+      return;
+    }
+    scrollBar.style.opacity = "1";
+    const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
+    scrollBar.style.width = pct.toFixed(1) + "%";
+  }
+  window.addEventListener("scroll", updateScrollBar, { passive: true });
+  window.addEventListener("resize", updateScrollBar, { passive: true });
+  if (document.readyState !== "complete") window.addEventListener("load", updateScrollBar, { passive: true });
+  updateScrollBar();
+
+  // Unified Floating "Now Playing" Mini-Bar for any <audio> on the page
+  const npStyle = document.createElement("style");
+  npStyle.textContent = `
+    #ocjtNowPlaying {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 9990;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(24, 16, 34, 0.86);
+      color: #fbf3ea;
+      border: 1px solid rgba(244, 209, 140, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+      font: 600 0.78rem "DM Sans", system-ui, sans-serif;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    #ocjtNowPlaying.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    #ocjtNowPlaying button {
+      appearance: none;
+      border: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(244, 209, 140, 0.22);
+      color: #f4d18c;
+      font: 700 0.72rem "DM Sans", system-ui, sans-serif;
+      cursor: pointer;
+    }
+  `;
+  document.head.appendChild(npStyle);
+
+  const npBar = document.createElement("div");
+  npBar.id = "ocjtNowPlaying";
+  npBar.setAttribute("aria-live", "polite");
+  npBar.innerHTML = `<span class="ocjt-wave"><i></i><i></i><i></i></span><span id="ocjtNpTitle">Playing Song</span><button type="button" id="ocjtNpPause">Pause</button>`;
+  document.body.appendChild(npBar);
+
+  let activeAudio = null;
+  function inferTrackTitle(aud) {
+    const src = (aud.currentSrc || aud.querySelector("source")?.src || "").toLowerCase();
+    if (src.includes("snowman")) return "Sia — Snowman";
+    if (src.includes("newyearsday")) return "Taylor Swift — New Year's Day";
+    if (src.includes("happy-birthday")) return "Birthday Song";
+    if (src.includes("voice-note")) return "Voice Note";
+    if (src.includes("music.mp3")) return "Our Song ♪";
+    return "Playing Audio";
+  }
+  document.addEventListener("play", (e) => {
+    if (e.target && e.target.tagName === "AUDIO") {
+      activeAudio = e.target;
+      document.getElementById("ocjtNpTitle").textContent = inferTrackTitle(activeAudio);
+      npBar.classList.add("show");
+    }
+  }, true);
+  document.addEventListener("pause", (e) => {
+    if (e.target === activeAudio) npBar.classList.remove("show");
+  }, true);
+  document.addEventListener("ended", (e) => {
+    if (e.target === activeAudio) npBar.classList.remove("show");
+  }, true);
+  document.getElementById("ocjtNpPause").addEventListener("click", () => {
+    if (activeAudio && !activeAudio.paused) activeAudio.pause();
+  });
 })();
