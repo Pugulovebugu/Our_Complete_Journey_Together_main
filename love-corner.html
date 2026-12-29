@@ -368,12 +368,13 @@ h1 em{
   }
   document.getElementById("jarPullIcon").addEventListener("click", showRandomReason);
   document.getElementById("nextReasonBtn").addEventListener("click", showRandomReason);
-  document.getElementById("saveReasonBtn").addEventListener("click", () => {
+  document.getElementById("saveReasonBtn").addEventListener("click", (e) => {
     const favs = loadFavs();
     if (!favs.includes(curReasonIdx)) {
       favs.unshift(curReasonIdx);
       saveFavs(favs.slice(0, 12));
       renderFavs();
+      if (window.ocjtBurst) window.ocjtBurst(e.currentTarget);
     }
   });
   showRandomReason();
@@ -413,10 +414,12 @@ h1 em{
       `;
     }).join("");
     couponGrid.querySelectorAll(".c-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
         const st = loadCoupons();
-        st[btn.dataset.cid] = !st[btn.dataset.cid];
+        const next = !st[btn.dataset.cid];
+        st[btn.dataset.cid] = next;
         saveCoupons(st);
+        if (next && window.ocjtBurst) window.ocjtBurst(e.currentTarget, { icons: ["💖", "🎟️", "✨"] });
         renderCoupons();
       });
     });
@@ -435,9 +438,13 @@ h1 em{
     if (["bugu", "pugu", "meow", "2207", "22072025"].includes(val)) {
       vaultSecret.classList.add("show");
       vaultPass.style.borderColor = "#66aa96";
+      if (window.ocjtBurst) window.ocjtBurst(vaultSecret, { count: 16 });
     } else {
       vaultPass.value = "";
       vaultPass.placeholder = "Try 'bugu', 'meow', or '2207' ♡";
+      vaultPass.classList.remove("ocjt-shake");
+      void vaultPass.offsetWidth;
+      vaultPass.classList.add("ocjt-shake");
     }
   }
   document.getElementById("vaultUnlockBtn").addEventListener("click", tryUnlock);

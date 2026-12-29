@@ -665,13 +665,14 @@ body{
     grid.appendChild(btn);
   });
 
-  document.getElementById("lightAllBtn").addEventListener("click", () => {
+  document.getElementById("lightAllBtn").addEventListener("click", (e) => {
     grid.querySelectorAll(".candle-btn").forEach((b, idx) => {
       lit.add(idx);
       b.classList.add("lit");
     });
     whisperBox.textContent = whispers[16];
     updateWarmth();
+    if(window.ocjtBurst) window.ocjtBurst(e.currentTarget, { icons: ["🕯️", "✨", "♥"] });
   });
 
   // Tabs
@@ -690,7 +691,7 @@ body{
   musicBtn.addEventListener("click", () => {
     if(audio.paused){
       audio.play().then(() => {
-        musicBtn.textContent = "❚❚ Snowman";
+        musicBtn.innerHTML = '<span class="ocjt-wave"><i></i><i></i><i></i></span> Snowman';
         musicBtn.classList.add("playing");
       }).catch(() => {});
     } else {
@@ -704,6 +705,7 @@ body{
   const sealBtn = document.getElementById("sealBtn");
   sealBtn.addEventListener("click", () => {
     sealBtn.classList.add("sealed");
+    if(window.ocjtBurst) window.ocjtBurst(sealBtn, { count: 16 });
     document.getElementById("finaleHeading").textContent = "Happy 17 Months Anniversary, Bugu! ♥";
     document.getElementById("finaleText").textContent = "518 days together, 17 chapters sealed, and a whole lifetime still waiting for us.";
   });

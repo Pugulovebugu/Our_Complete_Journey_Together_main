@@ -625,11 +625,12 @@ body{
     wishesGrid.appendChild(card);
   });
 
-  document.getElementById("revealAllBtn").addEventListener("click", () => {
+  document.getElementById("revealAllBtn").addEventListener("click", (e) => {
     wishesGrid.querySelectorAll(".wish-card").forEach((card, i) => {
       card.classList.add("opened");
       card.querySelector(".wish-text").textContent = wishes[i][1];
     });
+    if(window.ocjtBurst) window.ocjtBurst(e.currentTarget, { icons: ["✨", "🎆", "♥"] });
   });
 
   // 3. Music toggle
@@ -638,7 +639,7 @@ body{
   musicBtn.addEventListener("click", () => {
     if(audio.paused){
       audio.play().then(() => {
-        musicBtn.textContent = "❚❚ New Year's Day";
+        musicBtn.innerHTML = '<span class="ocjt-wave"><i></i><i></i><i></i></span> New Year\'s Day';
         musicBtn.classList.add("playing");
       }).catch(() => {});
     } else {
@@ -694,9 +695,13 @@ body{
     }
   }
 
-  document.getElementById("launchBtn").addEventListener("click", () => launchSalvo(5));
-  document.getElementById("toastBtn").addEventListener("click", () => {
+  document.getElementById("launchBtn").addEventListener("click", (e) => {
+    launchSalvo(5);
+    if(window.ocjtBurst) window.ocjtBurst(e.currentTarget, { icons: ["🎆", "✨", "♥"] });
+  });
+  document.getElementById("toastBtn").addEventListener("click", (e) => {
     launchSalvo(6);
+    if(window.ocjtBurst) window.ocjtBurst(e.currentTarget, { count: 16, icons: ["🥂", "✨", "♥"] });
     document.getElementById("toastHeading").textContent = "Cheers to 2027, Bugu ♥ Pugu! 🥂✨";
     document.getElementById("toastBody").textContent = "Every wish sealed, every firework yours — Happy 2nd New Year together, my love.";
   });

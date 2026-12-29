@@ -871,4 +871,138 @@
     lbScript.defer = true;
     document.body.appendChild(lbScript);
   }
+
+  // Global micro-interactions inspired by "36 Ways to Press a Button"
+  if (!document.getElementById("ocjtMicroStyle")) {
+    const mStyle = document.createElement("style");
+    mStyle.id = "ocjtMicroStyle";
+    mStyle.textContent = `
+      @keyframes ocjtJelly {
+        0% { transform: scale(1); }
+        30% { transform: scale(0.95, 1.04); }
+        60% { transform: scale(1.03, 0.98); }
+        100% { transform: scale(1); }
+      }
+      @keyframes ocjtRipple {
+        from { transform: translate(-50%, -50%) scale(0); opacity: 0.45; }
+        to { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+      }
+      @keyframes ocjtShake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-6px); }
+        40% { transform: translateX(6px); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(4px); }
+      }
+      @keyframes ocjtWave {
+        0%, 100% { transform: scaleY(0.35); }
+        50% { transform: scaleY(1); }
+      }
+      .ocjt-jelly { animation: ocjtJelly 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+      .ocjt-shake { animation: ocjtShake 0.38s ease; }
+      .ocjt-ripple-host { position: relative; overflow: hidden; }
+      .ocjt-ripple {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(255,255,255,0.42) 0%, rgba(244,180,205,0.18) 55%, transparent 72%);
+        animation: ocjtRipple 0.55s ease-out forwards;
+      }
+      .btn .arrow, .t-item .t-go { transition: transform 0.25s ease; }
+      .btn:hover .arrow, .btn:active .arrow, .t-item:hover .t-go { transform: translateX(4px); }
+      .cta-gold, .hero-btn.primary { position: relative; overflow: hidden; }
+      .cta-gold::after, .hero-btn.primary::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -75%;
+        width: 50%;
+        height: 200%;
+        background: linear-gradient(120deg, transparent, rgba(255,255,255,0.38), transparent);
+        transform: skewX(-20deg);
+        transition: left 0.65s ease;
+        pointer-events: none;
+      }
+      .cta-gold:hover::after, .hero-btn.primary:hover::after { left: 135%; }
+      .ocjt-wave {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 12px;
+        margin-right: 4px;
+        vertical-align: middle;
+      }
+      .ocjt-wave i {
+        display: block;
+        width: 2.5px;
+        height: 100%;
+        border-radius: 2px;
+        background: currentColor;
+        transform-origin: bottom;
+        animation: ocjtWave 0.75s ease-in-out infinite;
+      }
+      .ocjt-wave i:nth-child(2) { animation-delay: 0.15s; }
+      .ocjt-wave i:nth-child(3) { animation-delay: 0.3s; }
+      .ocjt-burst-dot {
+        position: fixed;
+        pointer-events: none;
+        z-index: 99999;
+        font-size: 13px;
+        line-height: 1;
+        will-change: transform, opacity;
+      }
+    `;
+    document.head.appendChild(mStyle);
+  }
+
+  window.ocjtBurst = function (el, opts) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const icons = (opts && opts.icons) || ["♥", "✨", "✦", "💗"];
+    const count = (opts && opts.count) || 12;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement("span");
+      dot.className = "ocjt-burst-dot";
+      dot.textContent = icons[i % icons.length];
+      dot.style.left = cx + "px";
+      dot.style.top = cy + "px";
+      dot.style.color = i % 2 === 0 ? "#f29db5" : "#f4d18c";
+      document.body.appendChild(dot);
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 36 + Math.random() * 48;
+      const tx = Math.cos(ang) * dist;
+      const ty = Math.sin(ang) * dist - 14;
+      dot.animate(
+        [
+          { transform: "translate(-50%,-50%) scale(0.5)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.15)`, opacity: 0 }
+        ],
+        { duration: 680 + Math.random() * 220, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" }
+      );
+      setTimeout(() => dot.remove(), 950);
+    }
+  };
+
+  document.addEventListener("pointerdown", (e) => {
+    const target = e.target.closest(".btn, .pill-btn, .hero-btn, .cta-gold, .tab-pill, .c-btn, .j-btn, .nav-pill, .back-btn, .candle-btn, .wish-card");
+    if (!target || target.getAttribute("aria-disabled") === "true") return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.classList.remove("ocjt-jelly");
+      void target.offsetWidth;
+      target.classList.add("ocjt-jelly");
+      if (getComputedStyle(target).position === "static") target.classList.add("ocjt-ripple-host");
+      else target.style.overflow = target.style.overflow || "hidden";
+      const r = target.getBoundingClientRect();
+      const rip = document.createElement("span");
+      rip.className = "ocjt-ripple";
+      rip.style.left = (e.clientX - r.left) + "px";
+      rip.style.top = (e.clientY - r.top) + "px";
+      target.appendChild(rip);
+      setTimeout(() => rip.remove(), 600);
+    }
+  }, { passive: true });
 })();
