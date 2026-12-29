@@ -332,6 +332,45 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
   .top h1{font-size:clamp(3.2rem,14vw,5rem);letter-spacing:-1.4px}
   .top .intro,.top .subtitle{font-size:.79rem;line-height:1.75;margin-top:15px}
 }
+.surprise-trigger{
+  margin:18px auto 0;display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,#e06aa5,#7e6bc7);color:#fff;
+  font:600 .85rem 'DM Sans',sans-serif;cursor:pointer;
+  box-shadow:0 14px 32px rgba(198,79,139,.22);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.surprise-trigger:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(198,79,139,.3)}
+.sm-modal{
+  position:fixed;inset:0;z-index:9990;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(16,10,20,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.sm-modal.open{display:flex}
+.sm-card{
+  position:relative;width:min(100%,420px);padding:14px 14px 20px;border-radius:24px;
+  background:rgba(255,250,253,.96);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 28px 70px rgba(20,10,24,.35);text-align:center;color:#352b32;
+}
+.sm-close{
+  position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;
+  border:0;background:rgba(53,43,50,.10);color:#352b32;font-size:1.1rem;cursor:pointer;
+}
+.sm-cat{
+  display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:999px;
+  background:rgba(198,79,139,.12);color:#b64f83;font-size:.66rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+}
+.sm-img{display:block;width:100%;max-height:54vh;object-fit:contain;border-radius:16px;background:#f2e9ef}
+.sm-cap{margin:12px 6px 14px;font-family:'Cormorant Garamond',serif;font-size:1.32rem;font-weight:600;line-height:1.25;color:#3a3038}
+.sm-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.sm-btn{
+  padding:9px 16px;border-radius:999px;font:600 .78rem 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;
+}
+.sm-btn.primary{border:0;background:linear-gradient(135deg,#e06aa5,#7e6bc7);color:#fff}
+.sm-btn.secondary{border:1px solid rgba(198,79,139,.28);background:#fff;color:#9b4873}
+html.jnav-night .sm-card{background:#181428;color:#f5eef8;border-color:rgba(255,255,255,.14)}
+html.jnav-night .sm-cap{color:#f5eef8}
+html.jnav-night .sm-close{background:rgba(255,255,255,.12);color:#fff}
+html.jnav-night .sm-btn.secondary{background:rgba(255,255,255,.08);color:#f2b8d5;border-color:rgba(255,255,255,.18)}
 </style>
 
 </head>
@@ -353,6 +392,7 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
     <div class="eyebrow"><span></span> Our little memories <span></span></div>
     <h1>Photo <em>Gallery</em> 📸</h1>
     <p class="subtitle">Choose what you want to relive today…</p>
+    <button type="button" class="surprise-trigger cta-gold" id="surpriseBtn">🎲 Surprise Memory</button>
   </header>
 
   <section class="gallery-grid" aria-label="Photo gallery categories">
@@ -419,6 +459,64 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
   }
   for (let i = 0; i < 8; i++) setTimeout(createFloat, i * 650);
   setInterval(createFloat, 2500);
+})();
+</script>
+
+<script>
+(() => {
+  const modal = document.createElement('div');
+  modal.className = 'sm-modal';
+  modal.id = 'surpriseModal';
+  modal.setAttribute('aria-hidden', 'true');
+  modal.innerHTML = `
+    <div class="sm-card" role="dialog" aria-modal="true" aria-label="Surprise Memory">
+      <button type="button" class="sm-close" id="smClose" aria-label="Close">×</button>
+      <span class="sm-cat" id="smCat">Memory</span>
+      <img class="sm-img" id="smImg" alt="Surprise memory">
+      <div class="sm-cap" id="smCap"></div>
+      <div class="sm-actions">
+        <button type="button" class="sm-btn primary" id="smNext">🎲 Another Memory</button>
+        <a class="sm-btn secondary" id="smLink" href="gallery.html">Open Gallery ↗</a>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+
+  let pool = null;
+  let lastIdx = -1;
+  async function showRandom(triggerEl) {
+    if (!pool) {
+      try {
+        const res = await fetch('gallery/surprise-index.json?v=20261229');
+        if (res.ok) pool = await res.json();
+      } catch {}
+    }
+    if (!pool || !pool.length) return;
+    let i = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && i === lastIdx) i = (i + 1) % pool.length;
+    lastIdx = i;
+    const item = pool[i];
+    document.getElementById('smCat').textContent = item.cat;
+    document.getElementById('smImg').src = item.src;
+    document.getElementById('smImg').alt = item.cap;
+    document.getElementById('smCap').textContent = item.cap;
+    document.getElementById('smLink').href = item.page;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    if (window.ocjtBurst && triggerEl) window.ocjtBurst(triggerEl, { icons: ['📸', '♥', '✨'] });
+  }
+
+  document.getElementById('surpriseBtn').addEventListener('click', (e) => showRandom(e.currentTarget));
+  document.getElementById('smNext').addEventListener('click', (e) => showRandom(e.currentTarget));
+  document.getElementById('smClose').addEventListener('click', () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  });
 })();
 </script>
 
