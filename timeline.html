@@ -173,8 +173,8 @@ h1 em{
 
     <div class="stats-strip">
       <div class="stat-pill"><b id="statDays">0</b><span>Days Since Yes</span></div>
-      <div class="stat-pill"><b id="statChapters">16+</b><span>Monthly Chapters</span></div>
-      <div class="stat-pill"><b id="statNext">--</b><span>Until Month 17</span></div>
+      <div class="stat-pill"><b id="statChapters">17+</b><span>Monthly Chapters</span></div>
+      <div class="stat-pill"><b id="statNext">--</b><span>Until Month 18</span></div>
     </div>
 
     <div class="filter-bar" role="tablist" aria-label="Filter milestones">
@@ -376,7 +376,7 @@ h1 em{
 <script>
 (() => {
   const start = new Date("2025-07-22T00:27:00+05:30").getTime();
-  const nextM17 = new Date("2026-12-22T00:27:00+05:30").getTime();
+  const nextM17 = new Date("2027-01-22T00:27:00+05:30").getTime();
   function refreshStats(){
     const now = Date.now();
     document.getElementById("statDays").textContent = Math.max(0, Math.floor((now - start) / 86400000)).toLocaleString("en-IN");
@@ -400,7 +400,7 @@ h1 em{
   });
 
   window.addEventListener("load", () => {
-    const fr = document.querySelector(".filter-row");
+    const fr = document.querySelector(".filter-bar, .filter-row");
     if (fr && window.ocjtAttachTabGlider) {
       window.ocjtAttachTabGlider(fr, ".filter-btn", ".filter-btn.active", "linear-gradient(135deg, rgba(214,89,146,.16), rgba(126,107,200,.14))");
     }

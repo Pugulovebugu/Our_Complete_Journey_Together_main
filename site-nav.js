@@ -1062,7 +1062,7 @@
   };
 
   window.ocjtAttachTabGlider = function (container, btnSelector, activeSelector, bgStyle) {
-    if (!container) return;
+    if (!container || container.classList.contains("ocjt-tab-host")) return;
     container.classList.add("ocjt-tab-host");
     const glider = document.createElement("span");
     glider.className = "ocjt-tab-glider";
@@ -1273,4 +1273,10 @@
   document.getElementById("ocjtNpPause").addEventListener("click", () => {
     if (activeAudio && !activeAudio.paused) activeAudio.pause();
   });
+
+  // Auto-attach tab glider on timeline & 17month so defer/load timing never misses
+  const tlFilter = document.querySelector(".filter-bar, .filter-row");
+  if (tlFilter) window.ocjtAttachTabGlider(tlFilter, ".filter-btn", ".filter-btn.active", "linear-gradient(135deg, rgba(214,89,146,.16), rgba(126,107,200,.14))");
+  const m17Tabs = document.querySelector(".tabs-nav");
+  if (m17Tabs) window.ocjtAttachTabGlider(m17Tabs, ".tab-pill", ".tab-pill.active", "linear-gradient(135deg, rgba(242,196,141,.28), rgba(240,141,168,.24))");
 })();
