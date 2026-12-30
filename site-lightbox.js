@@ -59,10 +59,11 @@
       position:fixed;inset:0;z-index:10050;display:flex;flex-direction:column;
       align-items:center;justify-content:center;padding:62px 18px 66px;
       background:rgba(24,14,21,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-      opacity:0;pointer-events:none;transition:opacity .24s ease;user-select:none;
+      opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease;user-select:none;
       font-family:'DM Sans',system-ui,sans-serif;touch-action:none
     }
-    #jlbOverlay.open{opacity:1;pointer-events:auto}
+    #jlbOverlay.open{opacity:1;visibility:visible;pointer-events:auto}
+    #jlbOverlay:not(.open) *{pointer-events:none!important}
     .jlb-top{
       position:fixed;top:14px;left:16px;right:16px;z-index:2;
       display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none
