@@ -358,6 +358,72 @@
     }
     .jnav-res:hover{border-color:${dark ? "rgba(242,167,204,.45)" : "rgba(200,90,145,.45)"}}
     .jnav-res b{font-size:.82rem;font-weight:600}
+    .jnav-theme-row{display:flex;flex-wrap:wrap;gap:6px}
+    .jnav-tchip{
+      display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;
+      font-size:.71rem;font-weight:600;cursor:pointer;font-family:inherit;
+      color:${dark ? "#f7eef5" : "#4a3744"};
+      background:${dark ? "rgba(255,255,255,.08)" : "rgba(255,255,255,.86)"};
+      border:1px solid ${dark ? "rgba(255,255,255,.15)" : "rgba(182,79,131,.18)"};
+      transition:transform .18s ease,border-color .18s ease,background .18s ease;
+    }
+    .jnav-tchip:hover{transform:translateY(-1px)}
+    .jnav-tchip.active{
+      background:linear-gradient(135deg,#ff5c97,#9b6bff);color:#fff;border-color:transparent;
+      box-shadow:0 6px 16px rgba(182,79,131,.28);
+    }
+    .jnav-tdot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+
+    /* Ambient Celestial Overlay & Particle Canvas */
+    #jnavFxCanvas{
+      position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.65;
+    }
+    html[data-celestial]::before{
+      content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:var(--celestial-wash, transparent);
+      transition:background .6s ease;
+    }
+
+    /* Mobile Bottom Floating Dock */
+    #jnavDock{
+      display:none;
+    }
+    @media(max-width:860px){
+      body{padding-bottom:calc(74px + env(safe-area-inset-bottom))!important}
+      #jnavDock{
+        position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));
+        transform:translateX(-50%);z-index:9985;
+        display:flex;align-items:center;gap:4px;
+        padding:5px 7px;border-radius:999px;
+        background:${dark ? "rgba(18,14,28,.84)" : "rgba(255,255,255,.86)"};
+        border:1px solid ${dark ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.95)"};
+        box-shadow:0 12px 32px rgba(0,0,0,.18);
+        backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+        font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+      }
+      .jnav-dock-a{
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:1px;padding:5px 10px;border-radius:999px;text-decoration:none!important;
+        color:${dark ? "#e8dce6" : "#5a3d4e"};font-size:.58rem;font-weight:700;
+        letter-spacing:.02em;transition:background .2s ease,color .2s ease,transform .18s ease;
+      }
+      .jnav-dock-a span{font-size:14px;line-height:1}
+      .jnav-dock-a.active{
+        background:linear-gradient(135deg,rgba(255,92,151,.18),rgba(155,107,255,.16));
+        color:${dark ? "#ff9fd0" : "#c83e7b"};
+      }
+      .jnav-dock-a:active{transform:scale(.92)}
+    }
+
+    /* Double-tap Heart Burst */
+    .ocjt-burst{
+      position:fixed;pointer-events:none;z-index:99998;font-size:18px;
+      animation:ocjtBurst .9s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes ocjtBurst{
+      0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0deg)}
+      100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot))}
+    }
     .jnav-res small{font-size:.68rem;opacity:.72;margin-top:2px}
     html.jnav-night{
       color-scheme:dark;--ink:#f7ebf3;--muted:#d2b9ca;
@@ -373,7 +439,9 @@
     html.jnav-night body:before{opacity:.14!important}
     html.jnav-night body:after{opacity:.04!important}
     html.jnav-night .orb,html.jnav-night .ambient-orb,html.jnav-night .hero:before{opacity:.14!important}
-    html.jnav-night .card,html.jnav-night .btn,html.jnav-night .card-bg,html.jnav-night .memory-card,html.jnav-night .wish-card,
+    html.jnav-night .card,html.jnav-night .btn,html.jnav-night .btn-box,html.jnav-night .day-card,
+    html.jnav-night .anniversary-card,html.jnav-night .gallery-card,html.jnav-night .bento-card,
+    html.jnav-night .seal-card,html.jnav-night .card-bg,html.jnav-night .memory-card,html.jnav-night .wish-card,
     html.jnav-night .milestone,html.jnav-night .t-item,html.jnav-night .stat-pill,html.jnav-night .counter,
     html.jnav-night .counter-wrap,html.jnav-night .search-box,html.jnav-night .search-results,html.jnav-night .jar-card,
     html.jnav-night .coupon,html.jnav-night .vault-card,html.jnav-night .fav-chip,html.jnav-night .panel,
@@ -381,9 +449,10 @@
     html.jnav-night .promise,html.jnav-night .message-box,html.jnav-night .container,html.jnav-night .photo,
     html.jnav-night .photo-card,html.jnav-night .navbar,html.jnav-night .nav,html.jnav-night .topbar,
     html.jnav-night footer,html.jnav-night .footer,html.jnav-night [class*="bg-white"],html.jnav-night [class*="bg-rose-"]{
-      background:rgba(29,19,39,.92)!important;background-image:none!important;
-      border-color:rgba(244,174,214,.22)!important;color:#f7ebf3!important;
-      box-shadow:0 14px 36px rgba(0,0,0,.46)!important;
+      background-color:rgba(30,19,43,.94)!important;
+      background-image:linear-gradient(145deg,rgba(38,24,52,.94),rgba(21,13,33,.96))!important;
+      border-color:rgba(244,174,214,.25)!important;color:#fdf4f9!important;
+      box-shadow:0 14px 36px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)!important;
     }
     html.jnav-night .jar-note,html.jnav-night .timebox,html.jnav-night .special,html.jnav-night .highlight,
     html.jnav-night .heartfelt-message-box,html.jnav-night .block,html.jnav-night .secret-reveal,
@@ -401,12 +470,14 @@
     html.jnav-night .nav-back,html.jnav-night .pill,html.jnav-night .milestone-pill,html.jnav-night .tab-btn,
     html.jnav-night .filter-btn,html.jnav-night .filter-tab,html.jnav-night .btn-ghost,html.jnav-night .t-date,
     html.jnav-night .v-badge,html.jnav-night .date,html.jnav-night .tag,html.jnav-night .photo-num,
-    html.jnav-night .t-go,html.jnav-night .search-clear,html.jnav-night .meta-pill,html.jnav-night .chip{
-      background:rgba(42,28,56,.92)!important;background-image:none!important;
-      border-color:rgba(244,174,214,.28)!important;color:#f6dbe9!important;
+    html.jnav-night .t-go,html.jnav-night .search-clear,html.jnav-night .meta-pill,html.jnav-night .chip,
+    html.jnav-night .bento-chip,html.jnav-night .g-fbtn:not(.active){
+      background:rgba(46,30,62,.92)!important;background-image:none!important;
+      border-color:rgba(244,174,214,.3)!important;color:#f8e2ef!important;
     }
     html.jnav-night h1,html.jnav-night h2,html.jnav-night h3,html.jnav-night h4,
     html.jnav-night .card-title,html.jnav-night .btn-title,html.jnav-night .t-title,
+    html.jnav-night .btn-box a,html.jnav-night .day-card h2,html.jnav-night .bento-title,
     html.jnav-night .number,html.jnav-night .timebox strong,html.jnav-night .stat-pill b,
     html.jnav-night .counter-heading,html.jnav-night .k-title,html.jnav-night .jar-text,
     html.jnav-night .coupon h3,html.jnav-night .vault-card h3,html.jnav-night .memory h3,
@@ -417,6 +488,7 @@
       background:linear-gradient(90deg,#ff8ac4,#b5a4ff,#90c4ff)!important;
       -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
     }
+    html.jnav-night .bento-sub,html.jnav-night .bento-kicker,
     html.jnav-night p,html.jnav-night li,html.jnav-night small,html.jnav-night .eyebrow,
     html.jnav-night .section-kicker,html.jnav-night .kicker,html.jnav-night .subtitle,
     html.jnav-night .intro,html.jnav-night .hero-sub,html.jnav-night .card-desc,html.jnav-night .btn-desc,
@@ -520,6 +592,8 @@
       </div>
       <div class="jnav-sec-title">Chapters</div>
       <div class="jnav-sections">${sectionsHtml}</div>
+      <div class="jnav-sec-title">Celestial Theme (Global)</div>
+      <div class="jnav-theme-row" id="jnavThemeRow"></div>
       <div class="jnav-results" id="jnavResults"></div>
     </div>
   `;
@@ -1269,7 +1343,7 @@
     #ocjtNowPlaying {
       position: fixed;
       left: 50%;
-      bottom: 16px;
+      bottom: 72px;
       transform: translateX(-50%) translateY(20px);
       z-index: 9990;
       display: flex;
@@ -1356,4 +1430,159 @@
   if (tlFilter) window.ocjtAttachTabGlider(tlFilter, ".filter-btn", ".filter-btn.active", "linear-gradient(135deg, rgba(214,89,146,.16), rgba(126,107,200,.14))");
   const m17Tabs = document.querySelector(".tabs-nav");
   if (m17Tabs) window.ocjtAttachTabGlider(m17Tabs, ".tab-pill", ".tab-pill.active", "linear-gradient(135deg, rgba(242,196,141,.28), rgba(240,141,168,.24))");
+
+  // 1. Mobile Bottom Floating Dock
+  const DOCK_ITEMS = [
+    { icon: "🏡", label: "Home", href: "index.html" },
+    { icon: "🗺️", label: "Timeline", href: "timeline.html" },
+    { icon: "📷", label: "Gallery", href: "gallery.html" },
+    { icon: "📖", label: "Book", href: "our-love-book.html" },
+    { icon: "💌", label: "Jar", href: "love-corner.html" },
+  ];
+  const dock = document.createElement("nav");
+  dock.id = "jnavDock";
+  dock.setAttribute("aria-label", "Quick mobile dock");
+  dock.innerHTML = DOCK_ITEMS.map((d) =>
+    `<a class="jnav-dock-a${d.href === rel ? " active" : ""}" href="${u(d.href)}"><span>${d.icon}</span>${d.label}</a>`
+  ).join("");
+  document.body.appendChild(dock);
+
+  // 2. Global 6-Theme Celestial Engine + Ambient Particle Canvas
+  const CELESTIAL_KEY = "bugu_celestial_theme_v1";
+  const CELESTIAL_THEMES = [
+    { key: "midnight", name: "Midnight", swatch: "linear-gradient(135deg,#ffd6a5,#8a5cff)", dark: true,  meta: "#090514", fx: "stars",     colors: ["#ffd6a5","#ff9ec7","#ffffff"], wash: "radial-gradient(circle at 18% 18%,rgba(123,79,255,.16),transparent 42%),radial-gradient(circle at 84% 80%,rgba(255,140,190,.14),transparent 42%)" },
+    { key: "blush",    name: "Blush",    swatch: "linear-gradient(135deg,#ff4d8d,#9b6bff)", dark: false, meta: "#fce8f3", fx: "petals",    colors: ["#ff6fa5","#ffb3cf","#c79eff"], wash: "radial-gradient(circle at 16% 16%,rgba(255,92,151,.14),transparent 40%),radial-gradient(circle at 84% 82%,rgba(155,107,255,.12),transparent 40%)" },
+    { key: "vanilla",  name: "Vanilla",  swatch: "linear-gradient(135deg,#ffbe55,#d95e1a)", dark: false, meta: "#fdf3e1", fx: "bokeh",     colors: ["#ffd27d","#ff9d5c","#ffe9b8"], wash: "radial-gradient(circle at 18% 18%,rgba(255,190,85,.16),transparent 42%),radial-gradient(circle at 84% 82%,rgba(255,140,90,.12),transparent 42%)" },
+    { key: "matcha",   name: "Matcha",   swatch: "linear-gradient(135deg,#2dd483,#0f8a52)", dark: false, meta: "#e6faee", fx: "fireflies", colors: ["#4ade80","#a7f3d0","#2dd4bf"], wash: "radial-gradient(circle at 18% 18%,rgba(45,212,131,.14),transparent 42%),radial-gradient(circle at 84% 82%,rgba(45,212,191,.12),transparent 42%)" },
+    { key: "peach",    name: "Peach",    swatch: "linear-gradient(135deg,#ff8c61,#e63946)", dark: false, meta: "#ffece4", fx: "embers",    colors: ["#ff8c61","#ffb570","#ff5c77"], wash: "radial-gradient(circle at 18% 18%,rgba(255,120,79,.15),transparent 42%),radial-gradient(circle at 84% 82%,rgba(255,180,95,.13),transparent 42%)" },
+    { key: "lavender", name: "Lavender", swatch: "linear-gradient(135deg,#c79eff,#ff85c8)", dark: true,  meta: "#110924", fx: "stars",     colors: ["#ff85c8","#c79eff","#93c5fd"], wash: "radial-gradient(circle at 18% 18%,rgba(167,130,255,.18),transparent 42%),radial-gradient(circle at 84% 82%,rgba(255,133,200,.14),transparent 42%)" },
+  ];
+
+  let celestialMode = "auto";
+  try { celestialMode = localStorage.getItem(CELESTIAL_KEY) || "auto"; } catch {}
+
+  function getIstThemeKey() {
+    const h = Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata", hour: "2-digit", hour12: false })) % 24;
+    return CELESTIAL_THEMES[Math.floor(h / 4) % 6].key;
+  }
+
+  let activeCelestial = null;
+  function applyCelestial(mode) {
+    celestialMode = mode;
+    try { localStorage.setItem(CELESTIAL_KEY, mode); } catch {}
+    const row = document.getElementById("jnavThemeRow");
+    if (mode === "off") {
+      activeCelestial = null;
+      document.documentElement.removeAttribute("data-celestial");
+      document.documentElement.style.removeProperty("--celestial-wash");
+    } else {
+      const k = mode === "auto" ? getIstThemeKey() : mode;
+      const t = CELESTIAL_THEMES.find((x) => x.key === k) || CELESTIAL_THEMES[1];
+      activeCelestial = t;
+      document.documentElement.setAttribute("data-celestial", t.key);
+      document.documentElement.style.setProperty("--celestial-wash", t.wash);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && !dark) meta.setAttribute("content", t.meta);
+      if (!dark && nightBtn) {
+        const shouldNight = t.dark;
+        if (shouldNight !== nightOn) {
+          nightOn = shouldNight;
+          document.documentElement.classList.toggle("jnav-night", nightOn);
+          nightBtn.textContent = nightOn ? "☀️" : "🌙";
+          nightBtn.classList.toggle("active", nightOn);
+        }
+      }
+    }
+    if (row) {
+      row.querySelectorAll(".jnav-tchip").forEach((b) => b.classList.toggle("active", b.dataset.cmode === mode));
+    }
+  }
+
+  const themeRow = document.getElementById("jnavThemeRow");
+  if (themeRow) {
+    const items = [
+      { mode: "auto", label: "⏱ Auto (IST 4h)", swatch: "linear-gradient(135deg,#ff5c97,#ffd6a5,#8a5cff)" },
+      ...CELESTIAL_THEMES.map((t) => ({ mode: t.key, label: t.name, swatch: t.swatch })),
+      { mode: "off", label: "Classic", swatch: "#d8ccd4" },
+    ];
+    items.forEach((it) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "jnav-tchip";
+      btn.dataset.cmode = it.mode;
+      btn.innerHTML = `<span class="jnav-tdot" style="background:${it.swatch}"></span>${it.label}`;
+      btn.addEventListener("click", () => {
+        applyCelestial(it.mode);
+        if (window.ocjtToast) window.ocjtToast(`Theme: ${it.label}`, "✨");
+      });
+      themeRow.appendChild(btn);
+    });
+  }
+
+  const fxCanvas = document.createElement("canvas");
+  fxCanvas.id = "jnavFxCanvas";
+  fxCanvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(fxCanvas);
+  const fxCtx = fxCanvas.getContext("2d");
+  const fxParts = Array.from({ length: 22 }, () => ({
+    x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 2.5,
+    vx: (Math.random() - 0.5) * 0.0005, vy: -0.0003 - Math.random() * 0.0006,
+    phase: Math.random() * 6.28, ci: Math.floor(Math.random() * 3),
+  }));
+  function sizeFx() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxCanvas.width = window.innerWidth * dpr;
+    fxCanvas.height = window.innerHeight * dpr;
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeFx();
+  window.addEventListener("resize", sizeFx, { passive: true });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    (function loopFx() {
+      const cw = window.innerWidth, ch = window.innerHeight;
+      fxCtx.clearRect(0, 0, cw, ch);
+      if (activeCelestial) {
+        const fx = activeCelestial.fx;
+        for (const p of fxParts) {
+          p.phase += 0.02;
+          if (fx === "petals") { p.y += 0.0007; p.x += Math.sin(p.phase) * 0.0005; if (p.y > 1.04) { p.y = -0.04; p.x = Math.random(); } }
+          else { p.x += p.vx; p.y += p.vy * 0.6; if (p.y < -0.04) p.y = 1.04; if (p.x < -0.04) p.x = 1.04; if (p.x > 1.04) p.x = -0.04; }
+          fxCtx.save();
+          fxCtx.globalAlpha = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(p.phase));
+          fxCtx.fillStyle = activeCelestial.colors[p.ci % activeCelestial.colors.length];
+          fxCtx.beginPath();
+          fxCtx.arc(p.x * cw, p.y * ch, p.r, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+      }
+      requestAnimationFrame(loopFx);
+    })();
+  }
+  applyCelestial(celestialMode);
+
+  // 3. Double-Tap Heart Burst on Photos & Cards
+  function spawnBurst(x, y) {
+    const icons = ["♥", "✦", "♡", "✨"];
+    const cols = activeCelestial ? activeCelestial.colors : ["#ff4d8d", "#9b6bff", "#ffd6a5"];
+    for (let i = 0; i < 7; i++) {
+      const el = document.createElement("span");
+      el.className = "ocjt-burst";
+      el.textContent = icons[i % icons.length];
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.style.color = cols[i % cols.length];
+      el.style.setProperty("--dx", (Math.random() * 84 - 42).toFixed(0) + "px");
+      el.style.setProperty("--dy", (-32 - Math.random() * 60).toFixed(0) + "px");
+      el.style.setProperty("--rot", (Math.random() * 50 - 25).toFixed(0) + "deg");
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 920);
+    }
+  }
+  document.addEventListener("dblclick", (e) => {
+    if (e.target.closest("img, .card, .memory-card, .counter-wrap, .hero")) {
+      spawnBurst(e.clientX, e.clientY);
+    }
+  });
 })();

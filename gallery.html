@@ -396,40 +396,46 @@ html.jnav-night .card-count{background:rgba(240,141,168,.18);color:#f2b8d5}
     <h1>Photo <em>Gallery</em> 📸</h1>
     <p class="subtitle">Choose what you want to relive today…</p>
     <button type="button" class="surprise-trigger cta-gold" id="surpriseBtn">🎲 Surprise Memory</button>
+    <div id="galFilters" style="display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px">
+      <button type="button" class="g-fbtn active" data-gf="all" style="appearance:none;border:1px solid rgba(182,79,131,.24);background:linear-gradient(135deg,#e06aa5,#7e6bc7);color:#fff;padding:6px 13px;border-radius:999px;font:700 .7rem 'DM Sans',sans-serif;cursor:pointer">✨ All (7)</button>
+      <button type="button" class="g-fbtn" data-gf="us" style="appearance:none;border:1px solid rgba(182,79,131,.24);background:rgba(255,255,255,.72);color:#6b3550;padding:6px 13px;border-radius:999px;font:700 .7rem 'DM Sans',sans-serif;cursor:pointer">💞 Us &amp; Selfies</button>
+      <button type="button" class="g-fbtn" data-gf="fest" style="appearance:none;border:1px solid rgba(182,79,131,.24);background:rgba(255,255,255,.72);color:#6b3550;padding:6px 13px;border-radius:999px;font:700 .7rem 'DM Sans',sans-serif;cursor:pointer">🎉 Celebrations</button>
+      <button type="button" class="g-fbtn" data-gf="calls" style="appearance:none;border:1px solid rgba(182,79,131,.24);background:rgba(255,255,255,.72);color:#6b3550;padding:6px 13px;border-radius:999px;font:700 .7rem 'DM Sans',sans-serif;cursor:pointer">📱 Calls &amp; Random</button>
+    </div>
   </header>
 
   <section class="gallery-grid" aria-label="Photo gallery categories">
-    <a href="gallery/gallery_selfies.html" class="gallery-card card-one">
+    <a href="gallery/gallery_selfies.html" class="gallery-card card-one" data-gcat="us">
       <img class="gallery-thumb" src="gallery/photos/selfies/selfie_m17.webp" alt="Selfies preview" loading="lazy">
       <div class="card-copy"><span class="card-label">Memories</span><div class="card-title">Selfies</div><span class="card-count">17 Photos</span></div>
       <span class="card-arrow">↗</span>
     </a>
-    <a href="gallery/gallery_birthdays.html" class="gallery-card card-two">
+    <a href="gallery/gallery_birthdays.html" class="gallery-card card-two" data-gcat="fest">
       <img class="gallery-thumb" src="gallery/birthday/birthday4.webp" alt="Birthdays preview" loading="lazy">
       <div class="card-copy"><span class="card-label">Celebrations</span><div class="card-title">Birthdays</div><span class="card-count">6 Photos</span></div>
       <span class="card-arrow">↗</span>
     </a>
-    <a href="gallery/gallery_traditional.html" class="gallery-card card-three">
+    <a href="gallery/gallery_traditional.html" class="gallery-card card-three" data-gcat="fest">
       <img class="gallery-thumb" src="gallery/photos/traditional/traditional_12.webp" alt="Traditional preview" loading="lazy">
       <div class="card-copy"><span class="card-label">Beautiful Moments</span><div class="card-title">Traditional Dress</div><span class="card-count">12 Photos</span></div>
       <span class="card-arrow">↗</span>
     </a>
-    <a href="gallery/gallery_festivals.html" class="gallery-card card-four">
+    <a href="gallery/gallery_festivals.html" class="gallery-card card-four" data-gcat="fest">
       <img class="gallery-thumb" src="gallery/photos/festivals/festival_09.webp" alt="Festivals preview" loading="lazy">
       <div class="card-copy"><span class="card-label">Special Moments</span><div class="card-title">Festival / Occasion</div><span class="card-count">9 Photos</span></div>
       <span class="card-arrow">↗</span>
     </a>
-    <a href="gallery/gallery_videocall.html" class="gallery-card card-five">
+    <a href="gallery/gallery_videocall.html" class="gallery-card card-five" data-gcat="calls">
       <img class="gallery-thumb" src="gallery/photos/videocall/videocall_m17.webp" alt="Video Calls preview" loading="lazy">
       <div class="card-copy"><span class="card-label">Together</span><div class="card-title">Video Call Screenshots</div><span class="card-count">17 Photos</span></div>
       <span class="card-arrow">↗</span>
     </a>
-    <a href="gallery/gallery_random.html" class="gallery-card card-six">
+    <a href="gallery/gallery_random.html" class="gallery-card card-six" data-gcat="calls">
       <img class="gallery-thumb" src="gallery/photos/random/random_m17_end.webp" alt="Random preview" loading="lazy">
       <div class="card-copy"><span class="card-label">Little Things</span><div class="card-title">Random Monthly Photos</div><span class="card-count">17 Photos</span></div>
       <span class="card-arrow">↗</span>
     </a>
-    <a href="gallery/gallery_moments.html" class="gallery-card card-seven">
+    <a href="gallery/gallery_moments.html" class="gallery-card card-seven" data-gcat="us">
       <img class="gallery-thumb" src="gallery/photos/moments/moment_m16.webp" alt="Our Moments preview" loading="lazy">
       <div class="card-copy"><span class="card-label">Our Story</span><div class="card-title">Our Relationship Moments</div><span class="card-count">16 Photos</span></div>
       <span class="card-arrow">↗</span>
@@ -524,5 +530,25 @@ html.jnav-night .card-count{background:rgba(240,141,168,.18);color:#f2b8d5}
 </script>
 
 <script defer src="site-nav.js"></script>
+<script>
+  (() => {
+    const bar = document.getElementById("galFilters");
+    if (!bar) return;
+    bar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".g-fbtn");
+      if (!btn) return;
+      const f = btn.dataset.gf;
+      bar.querySelectorAll(".g-fbtn").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.style.background = on ? "linear-gradient(135deg,#e06aa5,#7e6bc7)" : "rgba(255,255,255,.72)";
+        b.style.color = on ? "#fff" : "#6b3550";
+      });
+      document.querySelectorAll(".gallery-card").forEach((c) => {
+        c.style.display = (f === "all" || c.dataset.gcat === f) ? "" : "none";
+      });
+    });
+  })();
+</script>
 </body>
 </html>

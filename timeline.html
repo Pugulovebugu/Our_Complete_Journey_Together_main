@@ -88,7 +88,13 @@ h1 em{
 .timeline-wrap{position:relative;max-width:740px;margin:34px auto 0;padding-left:28px;text-align:left}
 .timeline-wrap:before{
   content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;
-  background:linear-gradient(180deg,rgba(200,90,145,.55),rgba(129,112,201,.48),rgba(111,160,216,.38))
+  background:rgba(200,90,145,.16)
+}
+#tlThreadGlow{
+  position:absolute;left:10px;top:12px;width:4px;height:0%;border-radius:999px;
+  background:linear-gradient(180deg,#ff5c97,#ffd6a5,#8b73d0);
+  box-shadow:0 0 12px rgba(255,92,151,.5);
+  pointer-events:none;transition:height .12s linear;
 }
 .t-item{
   position:relative;margin-bottom:18px;padding:19px 22px;border-radius:24px;
@@ -185,7 +191,8 @@ h1 em{
     </div>
   </header>
 
-  <section class="timeline-wrap" aria-label="Chronological journey timeline">
+  <section class="timeline-wrap" id="timelineWrap" aria-label="Chronological journey timeline">
+    <div id="tlThreadGlow" aria-hidden="true"></div>
     <a class="t-item" data-cat="early" href="anniversaries/1st/1year/8months/1stmeet/1stmeet.html">
       <span class="t-dot"></span>
       <div class="t-copy">
@@ -413,5 +420,21 @@ h1 em{
 })();
 </script>
 <script defer src="site-nav.js"></script>
+<script>
+  (() => {
+    const wrap = document.getElementById("timelineWrap");
+    const glow = document.getElementById("tlThreadGlow");
+    if (!wrap || !glow) return;
+    function updateThread() {
+      const r = wrap.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const pct = Math.max(0, Math.min(100, ((vh * 0.65 - r.top) / Math.max(1, r.height)) * 100));
+      glow.style.height = pct.toFixed(1) + "%";
+    }
+    window.addEventListener("scroll", updateThread, { passive: true });
+    window.addEventListener("resize", updateThread, { passive: true });
+    updateThread();
+  })();
+</script>
 </body>
 </html>

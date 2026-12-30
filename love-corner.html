@@ -250,6 +250,39 @@ h1 em{
       <div class="jar-meta" id="jarMeta">Saved favorites stay right here on your device.</div>
       <div class="fav-list" id="favList"></div>
     </div>
+
+    <!-- WAX-SEAL INTERACTIVE ENVELOPE -->
+    <div class="seal-card" id="sealCard" style="margin-top:18px;padding:20px 18px;border-radius:24px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,232,244,.52));box-shadow:0 16px 38px rgba(72,49,65,.08);text-align:center;backdrop-filter:blur(16px)">
+      <div style="font-size:.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#b64f83;margin-bottom:8px">✉️ Wax-Seal Surprise Letter</div>
+      <button type="button" id="sealBtn" style="width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:radial-gradient(circle at 32% 32%,#ff7eb3,#c83771);color:#fff;font-size:1.35rem;cursor:pointer;box-shadow:0 10px 26px rgba(200,55,113,.38);transition:transform .28s ease">♥</button>
+      <div id="sealHint" style="margin-top:8px;font-size:.72rem;color:#8c6a7b;font-weight:600">Tap the wax seal to break &amp; read</div>
+      <div id="sealMsg" style="display:none;margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.82);border:1px dashed rgba(200,90,145,.32);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.12rem;line-height:1.45;color:#4a2337"></div>
+    </div>
+    <script>
+    (() => {
+      const notes = [
+        "No matter how busy a day gets, you are still the very first thought I smile at before I sleep.",
+        "22 July 2025 at 12:27 AM didn’t just start our relationship — it started my favorite version of life.",
+        "Even through screens, miles, and late-night calls, nobody has ever felt closer to my heart than you, Bugu.",
+        "If I had to choose again in every lifetime, I would still find you and say ‘Hey Meow’ all over again."
+      ];
+      let idx = 0, opened = false;
+      const btn = document.getElementById("sealBtn");
+      const hint = document.getElementById("sealHint");
+      const msg = document.getElementById("sealMsg");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        opened = true;
+        btn.style.transform = "scale(1.12) rotate(12deg)";
+        setTimeout(() => { btn.style.transform = ""; }, 260);
+        btn.textContent = "💌";
+        hint.textContent = "Tap again for another sealed note ✨";
+        msg.style.display = "block";
+        msg.textContent = "“" + notes[idx % notes.length] + "”";
+        idx++;
+      });
+    })();
+    </script>
   </section>
 
   <!-- PANEL 2: REDEEMABLE LOVE COUPONS -->
