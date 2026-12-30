@@ -107,7 +107,7 @@ h1 em{
 .t-item:hover{transform:translateY(-4px);box-shadow:0 24px 54px rgba(72,49,65,.12);border-color:white}
 .t-item.is-hidden{display:none}
 .t-dot{
-  position:absolute;left:-24px;top:50%;transform:translateY(-50%);
+  position:absolute;left:-24px;top:50%;transform:translateY(-50%);z-index:2;
   width:16px;height:16px;border-radius:50%;
   background:linear-gradient(135deg,#e36fa8,#8b73d0);
   border:3px solid #fff;box-shadow:0 0 0 4px rgba(200,90,145,.16)
@@ -154,6 +154,7 @@ h1 em{
   .stat-pill span{font-size:.49rem;letter-spacing:1px}
   .timeline-wrap{padding-left:22px;margin-top:26px}
   .timeline-wrap:before{left:7px}
+  #tlThreadGlow{left:6px;width:4px}
   .t-dot{left:-21px;width:13px;height:13px}
   .t-item{padding:15px 15px;border-radius:19px}
   .t-title{font-size:1.32rem}
