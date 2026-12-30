@@ -164,6 +164,46 @@ body{overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;backgrou
   <div class="eyebrow"><span></span> A little place to breathe <span></span></div>
   <h1>Emotional <em>Support</em> 💗</h1>
   <p class="subtitle">For the moments when you need a little extra warmth, comfort, and reassurance…</p>
+  <div id="breatheBox" style="margin:18px auto 4px;max-width:320px;padding:14px 18px;border-radius:24px;border:1px solid rgba(255,255,255,.82);background:rgba(255,255,255,.42);backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(84,51,73,.07);text-align:center">
+    <button type="button" id="breatheBtn" style="width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:radial-gradient(circle at 35% 30%,#ff9ec7,#9b6bff);color:#fff;font:700 .72rem 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 0 0 8px rgba(255,158,199,.18);transition:transform 4s ease-in-out,box-shadow 4s ease-in-out">Breathe ♡</button>
+    <div id="breatheStatus" style="margin-top:9px;font-size:.74rem;font-weight:700;color:#7a4b63;letter-spacing:.4px">Tap circle for 4-4-4 calm breathing</div>
+  </div>
+  <script>
+  (() => {
+    const btn = document.getElementById("breatheBtn");
+    const st = document.getElementById("breatheStatus");
+    if (!btn) return;
+    let running = false, timer = null;
+    const phases = [
+      { label: "Inhale slowly… (4s)", scale: "scale(1.24)", glow: "0 0 0 18px rgba(255,158,199,.28)" },
+      { label: "Hold gently… (4s)",   scale: "scale(1.24)", glow: "0 0 0 22px rgba(155,107,255,.26)" },
+      { label: "Exhale softly… (4s)", scale: "scale(0.96)", glow: "0 0 0 6px rgba(255,158,199,.14)" }
+    ];
+    let step = 0;
+    function tickPhase() {
+      const p = phases[step % 3];
+      btn.style.transform = p.scale;
+      btn.style.boxShadow = p.glow;
+      st.textContent = p.label;
+      step++;
+    }
+    btn.addEventListener("click", () => {
+      running = !running;
+      if (running) {
+        step = 0;
+        btn.textContent = "Pause";
+        tickPhase();
+        timer = setInterval(tickPhase, 4000);
+      } else {
+        clearInterval(timer);
+        btn.textContent = "Breathe ♡";
+        btn.style.transform = "scale(1)";
+        btn.style.boxShadow = "0 0 0 8px rgba(255,158,199,.18)";
+        st.textContent = "Tap circle for 4-4-4 calm breathing";
+      }
+    });
+  })();
+  </script>
 </header>
 
 <section class="support-grid" aria-label="Emotional support">

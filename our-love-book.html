@@ -481,6 +481,11 @@ body{font-family:'DM Sans',sans-serif;background:#f7f2f6;color:#3a3038}
       <button class="bar-btn" type="button" id="closeBookBtn" aria-label="Close book">✕</button>
     </div>
     <div class="bar-hint" id="barHint">Tap any page to zoom &amp; swipe to turn</div>
+    <div id="bookScrubWrap" style="display:none;align-items:center;gap:10px;width:min(100%,340px);margin:10px auto 0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(12px)">
+      <span style="font-size:.66rem;font-weight:700;color:#8a4a68">Jump</span>
+      <input type="range" id="bookScrubber" min="0" max="66" value="0" aria-label="Jump to book page" style="flex:1;accent-color:#d65992;cursor:pointer">
+      <span id="scrubPageLbl" style="font-size:.66rem;font-weight:700;color:#6b3550;min-width:34px;text-align:right">p.2</span>
+    </div>
 
   </section>
 
@@ -553,6 +558,10 @@ body{font-family:'DM Sans',sans-serif;background:#f7f2f6;color:#3a3038}
     rightImg.src = pageUrl(p2);
     rightImg.alt = `Love Book Page ${p2}`;
     indicator.textContent = `${p1}–${p2} / ${TOTAL_PAGES}`;
+    const scrub = document.getElementById("bookScrubber");
+    const scrubLbl = document.getElementById("scrubPageLbl");
+    if (scrub) scrub.value = s;
+    if (scrubLbl) scrubLbl.textContent = `p.${p1}`;
     preload(p1 + 2);
     preload(p2 + 2);
     preload(p1 - 2);
@@ -569,6 +578,8 @@ body{font-family:'DM Sans',sans-serif;background:#f7f2f6;color:#3a3038}
       bookOpen.classList.add("is-open");
       bookBar.classList.add("visible");
       barHint.classList.add("visible");
+      const sw = document.getElementById("bookScrubWrap");
+      if (sw) sw.style.display = "flex";
     }, 240);
   }
 
@@ -576,7 +587,18 @@ body{font-family:'DM Sans',sans-serif;background:#f7f2f6;color:#3a3038}
     bookOpen.classList.remove("is-open");
     bookBar.classList.remove("visible");
     barHint.classList.remove("visible");
+    const sw = document.getElementById("bookScrubWrap");
+    if (sw) sw.style.display = "none";
     bookClosed.style.display = "";
+  }
+
+  const bookScrubber = document.getElementById("bookScrubber");
+  if (bookScrubber) {
+    bookScrubber.max = TOTAL_SPREADS - 1;
+    bookScrubber.addEventListener("input", (e) => {
+      currentSpread = Number(e.target.value);
+      renderSpread(currentSpread);
+    });
   }
 
   function turnSpread(dir) {

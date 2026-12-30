@@ -531,6 +531,13 @@
     @media(prefers-reduced-motion:reduce){
       #jnavPill,.jnav-ico,.jnav-chip,#jnavModal,#jnavSheet{transition:none!important}
     }
+    html.ocjt-masonry .gallery{display:block!important;columns:3;column-gap:16px}
+    html.ocjt-masonry .gallery > *{break-inside:avoid;margin-bottom:16px;display:block}
+    html.ocjt-masonry .gallery img{aspect-ratio:auto!important;height:auto!important;width:100%;object-fit:cover}
+    @media(max-width:760px){
+      html.ocjt-masonry .gallery{columns:2;column-gap:10px}
+      html.ocjt-masonry .gallery > *{margin-bottom:10px}
+    }
   `;
   document.head.appendChild(style);
 
@@ -1585,4 +1592,7 @@
       spawnBurst(e.clientX, e.clientY);
     }
   });
+  if (rel.startsWith("gallery/gallery_") && document.querySelector(".gallery")) {
+    document.documentElement.classList.add("ocjt-masonry");
+  }
 })();

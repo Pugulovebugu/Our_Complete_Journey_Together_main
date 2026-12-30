@@ -134,6 +134,7 @@
     <div class="jlb-top">
       <div class="jlb-pill" id="jlbCounter" style="cursor:default">1 / 1</div>
       <div class="jlb-actions">
+        <a class="jlb-pill" id="jlbSaveBtn" download aria-label="Save photo" title="Save photo" style="text-decoration:none">↓</a>
         <button type="button" class="jlb-pill" id="jlbPlayBtn" aria-label="Toggle slideshow">▶</button>
         <button type="button" class="jlb-pill" id="jlbZoomBtn" aria-label="Toggle zoom">1×</button>
         <button type="button" class="jlb-pill jlb-close" id="jlbCloseBtn" aria-label="Close photo">×</button>
@@ -156,6 +157,7 @@
   const prevBtn = document.getElementById("jlbPrevBtn");
   const nextBtn = document.getElementById("jlbNextBtn");
   const closeBtn = document.getElementById("jlbCloseBtn");
+  const saveBtn = document.getElementById("jlbSaveBtn");
 
   let curIdx = 0;
   let scale = 1;
@@ -203,6 +205,7 @@
     imgEl.src = item.src;
     imgEl.alt = item.caption || "Memory photo";
     captionEl.textContent = item.caption || "";
+    if (saveBtn) saveBtn.href = item.src;
     counterEl.textContent = `${curIdx + 1} / ${items.length}`;
     const single = items.length <= 1;
     prevBtn.classList.toggle("hidden", single);
@@ -230,6 +233,7 @@
       } else {
         resetZoom();
         imgEl.src = resolvedDirect;
+        if (saveBtn) saveBtn.href = resolvedDirect;
         captionEl.textContent = directCaption || "";
         counterEl.textContent = "1 / 1";
         prevBtn.classList.add("hidden");
