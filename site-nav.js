@@ -409,8 +409,8 @@
       }
       .jnav-dock-a span{font-size:14px;line-height:1}
       .jnav-dock-a.active{
-        background:linear-gradient(135deg,rgba(255,92,151,.18),rgba(155,107,255,.16));
-        color:${dark ? "#ff9fd0" : "#c83e7b"};
+        background:rgba(184,76,124,.14);
+        color:${dark ? "#ff9fd0" : "#b84c7c"};
       }
       .jnav-dock-a:active{transform:scale(.92)}
     }

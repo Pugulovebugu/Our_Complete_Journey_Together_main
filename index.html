@@ -27,29 +27,22 @@ document.documentElement.classList.add("fonts-loading");
 
 <style>
 :root{
- --ink:#3a3038;--muted:#8d7984;--pink:#c85a91;--violet:#8170c9;
- --blue:#6fa0d8;--peach:#e8a078;--mint:#79bca9;
+ --ink:#35272e;--muted:#7a626d;--pink:#b84c7c;--violet:#7b68bd;
+ --surface:rgba(255,255,255,.74);--hairline:rgba(168,68,110,.14);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-gutter:stable;overflow-x:hidden;overflow-x:clip}
 body{
  margin:0;min-height:100vh;overflow-x:hidden;overflow-x:clip;font-family:'DM Sans',sans-serif;color:var(--ink);
- background:#f7f2f6;
+ background:#faf4f7;
 }
 body:before{
- content:"";position:fixed;inset:-25%;z-index:-10;pointer-events:none;
- background:
- radial-gradient(circle at 12% 18%,rgba(255,132,190,.32),transparent 22%),
- radial-gradient(circle at 85% 12%,rgba(130,116,224,.30),transparent 24%),
- radial-gradient(circle at 91% 76%,rgba(99,174,226,.28),transparent 23%),
- radial-gradient(circle at 22% 88%,rgba(255,180,119,.22),transparent 22%),
- radial-gradient(circle at 50% 48%,rgba(255,255,255,.75),transparent 38%);
- animation:aurora 20s ease-in-out infinite alternate;
+ content:"";position:fixed;inset:0;z-index:-10;pointer-events:none;
+ background:radial-gradient(circle at 14% 14%,rgba(240,120,175,.18),transparent 36%),
+            radial-gradient(circle at 86% 16%,rgba(140,120,220,.15),transparent 36%),
+            radial-gradient(circle at 50% 88%,rgba(255,175,135,.12),transparent 38%);
 }
-body:after{
- content:"";position:fixed;inset:0;z-index:-9;pointer-events:none;
- background:linear-gradient(120deg,rgba(255,255,255,.45),transparent 45%,rgba(255,255,255,.25));
-}
+body:after{display:none}
 a{text-decoration:none;color:inherit}
 .page{width:min(100%,1140px);margin:auto;padding:20px 28px 72px;position:relative;z-index:1;transition:opacity .18s ease}
 .fonts-loading .page{opacity:0}
@@ -160,47 +153,37 @@ h1 em{
 }
 .milestone-fill{
   height:100%;width:0%;border-radius:999px;
-  background:linear-gradient(90deg,#e06aa5,#7e6bc7);
-  box-shadow:0 0 12px rgba(224,106,165,.45);
-  position:relative;overflow:hidden;
-  transition:width .6s ease
+  background:linear-gradient(90deg,#d85d95,#7b68bd);
+  transition:width .5s ease
 }
-.milestone-fill::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
-  animation:barShimmer 2.2s ease-in-out infinite;
-}
-@keyframes barShimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.ecg-home{width:min(100%,210px);height:22px;margin:10px auto 2px;display:block;opacity:.88}
+.ecg-home{width:min(100%,190px);height:20px;margin:10px auto 0;display:block;opacity:.82}
 .ecg-home path{
-  fill:none;stroke:#d65992;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:260;stroke-dashoffset:260;animation:ecgDraw 2.8s linear infinite;
-  filter:drop-shadow(0 0 5px rgba(214,89,146,.45));
+  fill:none;stroke:#c85a91;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:260;stroke-dashoffset:260;animation:ecgDraw 3s linear infinite;
 }
 @keyframes ecgDraw{0%{stroke-dashoffset:260;opacity:.35}50%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-260;opacity:.35}}
 .bento-spot{
-  width:min(100%,760px);margin:0 auto 38px;
+  width:min(100%,760px);margin:0 auto 36px;
   display:grid;grid-template-columns:1.25fr 1fr;gap:12px;
-  animation:fadeUp .9s .42s both;
+  animation:fadeUp .7s .3s both;
 }
 .bento-card{
-  position:relative;overflow:hidden;padding:16px 18px;border-radius:22px;text-align:left;
-  border:1px solid rgba(255,255,255,.78);
-  background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.24));
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  box-shadow:0 16px 40px rgba(72,49,65,.075),inset 0 1px 0 #fff;
-  transition:transform .28s ease,box-shadow .28s ease;
+  position:relative;overflow:hidden;padding:18px 20px;border-radius:18px;text-align:left;
+  border:1px solid rgba(255,255,255,.88);
+  background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 10px 28px rgba(72,49,65,.055),inset 0 1px 0 #fff;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
 }
-.bento-card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(72,49,65,.12)}
-.bento-kicker{font-size:.54rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#b64f83;margin-bottom:6px}
-.bento-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#493941;line-height:1.15;margin-bottom:4px}
-.bento-sub{font-size:.7rem;line-height:1.45;color:#8e7280}
-.bento-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bento-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(72,49,65,.09)}
+.bento-kicker{font-size:.66rem;font-weight:700;letter-spacing:.04em;color:#b64f83;margin-bottom:5px}
+.bento-title{font-family:'Cormorant Garamond',serif;font-size:1.32rem;font-weight:600;color:var(--ink);line-height:1.15;margin-bottom:4px}
+.bento-sub{font-size:.74rem;line-height:1.5;color:var(--muted)}
+.bento-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .bento-chip{
-  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
-  font-size:.66rem;font-weight:700;color:#5a2a42;text-decoration:none;
-  background:rgba(255,255,255,.75);border:1px solid rgba(182,79,131,.2);
-  transition:transform .2s ease,background .2s ease;
+  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:10px;
+  font-size:.7rem;font-weight:600;color:#5a2a42;text-decoration:none;
+  background:rgba(255,255,255,.82);border:1px solid rgba(182,79,131,.18);
+  transition:transform .18s ease,background .18s ease;
 }
 .bento-chip:hover{transform:translateY(-1px);background:#fff}
 @media(max-width:680px){.bento-spot{grid-template-columns:1fr;margin-bottom:28px}}
@@ -360,7 +343,7 @@ h1 em{
 </section>
 
   <section class="counter-wrap" aria-label="Live relationship counter">
-    <div class="counter-heading">Together for...</div>
+    <div class="counter-heading">Together since 22 July 2025</div>
     <div class="counter">
       <div class="unit"><div class="number" id="relYears">0</div><div class="label">Years</div></div>
       <div class="unit"><div class="number" id="relMonths">0</div><div class="label">Months</div></div>
