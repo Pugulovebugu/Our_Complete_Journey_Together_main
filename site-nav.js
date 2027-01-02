@@ -369,14 +369,14 @@
     }
     .jnav-tchip:hover{transform:translateY(-1px)}
     .jnav-tchip.active{
-      background:#a8446e;color:#fff;border-color:transparent;
-      box-shadow:0 4px 12px rgba(53,39,46,.14);
+      background:linear-gradient(135deg,#ff5c97,#9b6bff);color:#fff;border-color:transparent;
+      box-shadow:0 6px 16px rgba(182,79,131,.28);
     }
     .jnav-tdot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
 
     /* Ambient Celestial Overlay & Particle Canvas */
     #jnavFxCanvas{
-      position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.28;
+      position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.65;
     }
     html[data-celestial]::before{
       content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -409,8 +409,8 @@
       }
       .jnav-dock-a span{font-size:14px;line-height:1}
       .jnav-dock-a.active{
-        background:rgba(168,68,110,.12);
-        color:${dark ? "#ff9fd0" : "#a8446e"};
+        background:linear-gradient(135deg,rgba(255,92,151,.18),rgba(155,107,255,.16));
+        color:${dark ? "#ff9fd0" : "#c83e7b"};
       }
       .jnav-dock-a:active{transform:scale(.92)}
     }
